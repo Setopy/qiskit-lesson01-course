@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01 · Sitting 1</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #f1efe9; --ink: #1c1d21; --muted: #5d6068; --rule: #d9d5cc;
+    --keep: #0f766e; --keep-soft: #d5efeb;      /* teal: outcome 0 / kept part / Π0 */
+    --other: #b45309; --other-soft: #f8e5cf;    /* amber: outcome 1 / Π1 */
+    --gate: #2557c7; --gate-soft: #e3eafb;      /* blue: gates and given state */
+    --faint: #b8b4aa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+      --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+      --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+    --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+    --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font: 600 1.9rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 6px; }
+  h2 { font: 600 1.35rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 44px 0 10px;
+       padding-top: 14px; border-top: 1px solid var(--rule); }
+  h3 { font: 600 1.08rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 26px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  p, li { overflow-wrap: anywhere; }
+  code { font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel);
+         padding: 1px 4px; border-radius: 4px; }
+  .box { background: var(--panel); border-left: 4px solid var(--gate); padding: 10px 14px; margin: 16px 0;
+         border-radius: 0 6px 6px 0; }
+  .box.keep { border-left-color: var(--keep); }
+  .box.other { border-left-color: var(--other); }
+  .takeaway { font-style: italic; }
+  .math-scroll { overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 20px 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tbl { overflow-x: auto; }
+  details { background: var(--panel); border-radius: 6px; padding: 10px 14px; margin-top: 14px; }
+  summary { cursor: pointer; font: 600 1rem system-ui, -apple-system, sans-serif; }
+  ol.steps li, ul li { margin: 4px 0; }
+  /* SVG classes: colours come from the tokens above */
+  .s-ink { fill: var(--ink); } .s-muted { fill: var(--muted); }
+  .s-keep { fill: var(--keep); } .s-other { fill: var(--other); } .s-gate { fill: var(--gate); }
+  .f-bg { fill: var(--bg); } .f-panel { fill: var(--panel); }
+  .f-keep-soft { fill: var(--keep-soft); } .f-other-soft { fill: var(--other-soft); } .f-gate-soft { fill: var(--gate-soft); }
+  .l-ink { stroke: var(--ink); fill: none; } .l-faint { stroke: var(--faint); fill: none; }
+  .l-keep { stroke: var(--keep); fill: none; } .l-other { stroke: var(--other); fill: none; }
+  .l-gate { stroke: var(--gate); fill: none; } .l-muted { stroke: var(--muted); fill: none; }
+  .t { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .ts { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* ---------- paced steps ---------- */
+  section.step { margin-top: 44px; padding-top: 10px; border-top: 2px solid var(--rule); }
+  section.step > h2 { border-top: 0; margin-top: 4px; padding-top: 0; }
+  .part { font: 600 0.78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.06em;
+          text-transform: uppercase; color: var(--muted); margin: 28px 0 4px; }
+  .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+              font: 600 0.9rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .dots { display: none; flex-wrap: wrap; gap: 2px; }
+  .dot { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer;
+         display: inline-flex; align-items: center; justify-content: center; }
+  .dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+                 border: 2px solid var(--faint); background: transparent; }
+  .dot.final::before { border-radius: 3px; }
+  .dot.is-open::before { border-color: var(--keep); background: var(--keep-soft); }
+  .dot.is-here::before { border-color: var(--keep); background: var(--keep); }
+  .dot:disabled { cursor: default; }
+  .dot:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; border-radius: 4px; }
+  .checkpoint { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--other);
+                border-radius: 0 8px 8px 0; padding: 4px 16px 14px; margin: 30px 0 10px; }
+  .checkpoint > h3 { margin-top: 14px; }
+  .checkpoint details { background: var(--bg); }
+  .cp-controls { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px;
+                 font: 0.95rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-controls label { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cp-input { width: 9.5em; font: 1rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 5px 8px;
+              background: var(--bg); color: var(--ink); border: 1px solid var(--faint); border-radius: 6px; }
+  .btn { font: 600 0.92rem system-ui, -apple-system, "Segoe UI", sans-serif; padding: 6px 12px; border-radius: 6px;
+         border: 1px solid var(--gate); background: var(--gate-soft); color: var(--ink); cursor: pointer; }
+  .btn.quiet { background: transparent; border-color: var(--faint); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn:focus-visible, .cp-input:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; }
+  .cp-feedback { min-height: 1.2em; margin: 6px 0 0; font: 0.95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-feedback.ok { color: var(--keep); } .cp-feedback.no { color: var(--other); }
+  .stepnav { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+             margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .nav-status { flex: 1 1 200px; color: var(--muted); font: 0.9rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .paced-only { display: none; }
+  .paced .paced-only { display: block; }
+  .paced .dots { display: inline-flex; }
+  .paced .cp-controls, .paced .stepnav { display: flex; }
+  .paced section.step { display: none; border-top: 0; margin-top: 28px; }
+  .paced section.step.is-current { display: block; }
+</style>
+<style>mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}mjx-assistive-mml{max-width:100%!important}</style>
+
+<style id="code-blocks">
+details.codeblock { margin: 18px 0 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+details.codeblock > summary { cursor: pointer; padding: 10px 14px; font: 600 0.92rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-tag { display: inline-block; font-size: 0.72rem; letter-spacing: .02em; padding: 2px 7px; border-radius: 6px; margin-right: 6px;
+  background: var(--gate-soft); color: var(--gate); }
+.code-note { margin: 0 14px 8px; font-size: 0.85rem; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-wrap { position: relative; margin: 0 10px 10px; }
+pre.hl { margin: 0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; max-width: 100%;
+  font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #ffffff; border: 1px solid var(--rule); }
+pre.hl code { font: inherit; background: none; border: 0; padding: 0; }
+.copy-code { position: absolute; top: 6px; right: 6px; font: 0.75rem -apple-system, sans-serif; padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+details.code-out { margin: 0 10px 12px; }
+details.code-out > summary { cursor: pointer; font: 0.85rem -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); padding: 4px 2px; }
+pre.out { margin: 6px 0; padding: 10px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto;
+  font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; border-radius: 0; }
+div.out-math { margin: 6px 0; padding: 4px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f8f8f8; }
+.hl .c { color: #3D7B7B; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #008000; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #9C6500 } /* Comment.Preproc */
+.hl .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.hl .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #E40000 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #008400 } /* Generic.Inserted */
+.hl .go { color: #717171 } /* Generic.Output */
+.hl .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #008000 } /* Keyword.Pseudo */
+.hl .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #B00040 } /* Keyword.Type */
+.hl .m { color: #666 } /* Literal.Number */
+.hl .s { color: #BA2121 } /* Literal.String */
+.hl .na { color: #687822 } /* Name.Attribute */
+.hl .nb { color: #008000 } /* Name.Builtin */
+.hl .nc { color: #00F; font-weight: bold } /* Name.Class */
+.hl .no { color: #800 } /* Name.Constant */
+.hl .nd { color: #A2F } /* Name.Decorator */
+.hl .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #00F } /* Name.Function */
+.hl .nl { color: #767600 } /* Name.Label */
+.hl .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #19177C } /* Name.Variable */
+.hl .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #666 } /* Literal.Number.Bin */
+.hl .mf { color: #666 } /* Literal.Number.Float */
+.hl .mh { color: #666 } /* Literal.Number.Hex */
+.hl .mi { color: #666 } /* Literal.Number.Integer */
+.hl .mo { color: #666 } /* Literal.Number.Oct */
+.hl .sa { color: #BA2121 } /* Literal.String.Affix */
+.hl .sb { color: #BA2121 } /* Literal.String.Backtick */
+.hl .sc { color: #BA2121 } /* Literal.String.Char */
+.hl .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.hl .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #BA2121 } /* Literal.String.Double */
+.hl .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.hl .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.hl .sx { color: #008000 } /* Literal.String.Other */
+.hl .sr { color: #A45A77 } /* Literal.String.Regex */
+.hl .s1 { color: #BA2121 } /* Literal.String.Single */
+.hl .ss { color: #19177C } /* Literal.String.Symbol */
+.hl .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #00F } /* Name.Function.Magic */
+.hl .vc { color: #19177C } /* Name.Variable.Class */
+.hl .vg { color: #19177C } /* Name.Variable.Global */
+.hl .vi { color: #19177C } /* Name.Variable.Instance */
+.hl .vm { color: #19177C } /* Name.Variable.Magic */
+.hl .il { color: #666 } /* Literal.Number.Integer.Long */
+.hl { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .hl .hll { background-color: #49483e }
+:root:not([data-theme="light"]) .hl { background: #272822; color: #F8F8F2 }
+:root:not([data-theme="light"]) .hl .c { color: #959077 } /* Comment */
+:root:not([data-theme="light"]) .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root:not([data-theme="light"]) .hl .esc { color: #F8F8F2 } /* Escape */
+:root:not([data-theme="light"]) .hl .g { color: #F8F8F2 } /* Generic */
+:root:not([data-theme="light"]) .hl .k { color: #66D9EF } /* Keyword */
+:root:not([data-theme="light"]) .hl .l { color: #AE81FF } /* Literal */
+:root:not([data-theme="light"]) .hl .n { color: #F8F8F2 } /* Name */
+:root:not([data-theme="light"]) .hl .o { color: #FF4689 } /* Operator */
+:root:not([data-theme="light"]) .hl .x { color: #F8F8F2 } /* Other */
+:root:not([data-theme="light"]) .hl .p { color: #F8F8F2 } /* Punctuation */
+:root:not([data-theme="light"]) .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .hl .cm { color: #959077 } /* Comment.Multiline */
+:root:not([data-theme="light"]) .hl .cp { color: #959077 } /* Comment.Preproc */
+:root:not([data-theme="light"]) .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .hl .c1 { color: #959077 } /* Comment.Single */
+:root:not([data-theme="light"]) .hl .cs { color: #959077 } /* Comment.Special */
+:root:not([data-theme="light"]) .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root:not([data-theme="light"]) .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root:not([data-theme="light"]) .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root:not([data-theme="light"]) .hl .go { color: #66D9EF } /* Generic.Output */
+:root:not([data-theme="light"]) .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root:not([data-theme="light"]) .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .hl .gu { color: #959077 } /* Generic.Subheading */
+:root:not([data-theme="light"]) .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root:not([data-theme="light"]) .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root:not([data-theme="light"]) .hl .m { color: #AE81FF } /* Literal.Number */
+:root:not([data-theme="light"]) .hl .s { color: #E6DB74 } /* Literal.String */
+:root:not([data-theme="light"]) .hl .na { color: #A6E22E } /* Name.Attribute */
+:root:not([data-theme="light"]) .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root:not([data-theme="light"]) .hl .nc { color: #A6E22E } /* Name.Class */
+:root:not([data-theme="light"]) .hl .no { color: #66D9EF } /* Name.Constant */
+:root:not([data-theme="light"]) .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root:not([data-theme="light"]) .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root:not([data-theme="light"]) .hl .ne { color: #A6E22E } /* Name.Exception */
+:root:not([data-theme="light"]) .hl .nf { color: #A6E22E } /* Name.Function */
+:root:not([data-theme="light"]) .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root:not([data-theme="light"]) .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root:not([data-theme="light"]) .hl .nx { color: #A6E22E } /* Name.Other */
+:root:not([data-theme="light"]) .hl .py { color: #F8F8F2 } /* Name.Property */
+:root:not([data-theme="light"]) .hl .nt { color: #FF4689 } /* Name.Tag */
+:root:not([data-theme="light"]) .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root:not([data-theme="light"]) .hl .ow { color: #FF4689 } /* Operator.Word */
+:root:not([data-theme="light"]) .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root:not([data-theme="light"]) .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root:not([data-theme="light"]) .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root:not([data-theme="light"]) .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root:not([data-theme="light"]) .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .hl .hll { background-color: #49483e }
+:root[data-theme="dark"] .hl { background: #272822; color: #F8F8F2 }
+:root[data-theme="dark"] .hl .c { color: #959077 } /* Comment */
+:root[data-theme="dark"] .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root[data-theme="dark"] .hl .esc { color: #F8F8F2 } /* Escape */
+:root[data-theme="dark"] .hl .g { color: #F8F8F2 } /* Generic */
+:root[data-theme="dark"] .hl .k { color: #66D9EF } /* Keyword */
+:root[data-theme="dark"] .hl .l { color: #AE81FF } /* Literal */
+:root[data-theme="dark"] .hl .n { color: #F8F8F2 } /* Name */
+:root[data-theme="dark"] .hl .o { color: #FF4689 } /* Operator */
+:root[data-theme="dark"] .hl .x { color: #F8F8F2 } /* Other */
+:root[data-theme="dark"] .hl .p { color: #F8F8F2 } /* Punctuation */
+:root[data-theme="dark"] .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root[data-theme="dark"] .hl .cm { color: #959077 } /* Comment.Multiline */
+:root[data-theme="dark"] .hl .cp { color: #959077 } /* Comment.Preproc */
+:root[data-theme="dark"] .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root[data-theme="dark"] .hl .c1 { color: #959077 } /* Comment.Single */
+:root[data-theme="dark"] .hl .cs { color: #959077 } /* Comment.Special */
+:root[data-theme="dark"] .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root[data-theme="dark"] .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root[data-theme="dark"] .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root[data-theme="dark"] .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root[data-theme="dark"] .hl .go { color: #66D9EF } /* Generic.Output */
+:root[data-theme="dark"] .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root[data-theme="dark"] .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .hl .gu { color: #959077 } /* Generic.Subheading */
+:root[data-theme="dark"] .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root[data-theme="dark"] .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root[data-theme="dark"] .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root[data-theme="dark"] .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root[data-theme="dark"] .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root[data-theme="dark"] .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root[data-theme="dark"] .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root[data-theme="dark"] .hl .m { color: #AE81FF } /* Literal.Number */
+:root[data-theme="dark"] .hl .s { color: #E6DB74 } /* Literal.String */
+:root[data-theme="dark"] .hl .na { color: #A6E22E } /* Name.Attribute */
+:root[data-theme="dark"] .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root[data-theme="dark"] .hl .nc { color: #A6E22E } /* Name.Class */
+:root[data-theme="dark"] .hl .no { color: #66D9EF } /* Name.Constant */
+:root[data-theme="dark"] .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root[data-theme="dark"] .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root[data-theme="dark"] .hl .ne { color: #A6E22E } /* Name.Exception */
+:root[data-theme="dark"] .hl .nf { color: #A6E22E } /* Name.Function */
+:root[data-theme="dark"] .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root[data-theme="dark"] .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root[data-theme="dark"] .hl .nx { color: #A6E22E } /* Name.Other */
+:root[data-theme="dark"] .hl .py { color: #F8F8F2 } /* Name.Property */
+:root[data-theme="dark"] .hl .nt { color: #FF4689 } /* Name.Tag */
+:root[data-theme="dark"] .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root[data-theme="dark"] .hl .ow { color: #FF4689 } /* Operator.Word */
+:root[data-theme="dark"] .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root[data-theme="dark"] .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root[data-theme="dark"] .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root[data-theme="dark"] .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root[data-theme="dark"] .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root[data-theme="dark"] .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root[data-theme="dark"] .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root[data-theme="dark"] .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root[data-theme="dark"] .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root[data-theme="dark"] .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root[data-theme="dark"] .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root[data-theme="dark"] .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root[data-theme="dark"] .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root[data-theme="dark"] .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root[data-theme="dark"] .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root[data-theme="dark"] .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root[data-theme="dark"] .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root[data-theme="dark"] .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+<main>
+
+<h1>Sitting 1: Classical states and probability vectors</h1>
+<p class="sub"><a href="index.html">← Lesson 01 course</a> · Lesson 01 (Watrous), “Introduction” and the classical-information sections “Classical states and probability vectors” and “Measuring probabilistic states”. These sections have no figures of their own; every diagram here is new and checked against the code.</p>
+
+<div class="box">
+  <strong>Where we start.</strong> This is the first sitting of the course, so nothing from earlier sittings is assumed. The lesson as a whole builds the quantum description of a <em>single</em> system (states as vectors, measurements, unitary operations). It begins with classical information on purpose: the mathematics of the two is close, and the classical version is the reference point we will compare against all the way through.
+</div>
+
+<h3>Where we are going</h3>
+<p>One question runs through the sitting: <em>how do we write down what we know about a system that stores information, and what happens to that description when we look at the system?</em> We take it in five steps, one idea each:</p>
+<ol class="steps">
+  <li><strong>Classical state sets.</strong> A system \(\mathsf{X}\) and its finite list \(\Sigma\) of classical states.</li>
+  <li><strong>Probabilistic states as probability vectors.</strong> Uncertain knowledge becomes a column of probabilities, one entry per element of \(\Sigma\).</li>
+  <li><strong>Dirac notation.</strong> Kets \(|a\rangle\), bras \(\langle a|\), the number \(\langle a|b\rangle\), and \(v = \sum_a v_a|a\rangle\).</li>
+  <li><strong>Measuring a probabilistic state.</strong> Outcome \(a\) with probability \(v_a\); afterwards our description is \(|a\rangle\).</li>
+  <li><strong>Why vectors at all.</strong> Mixing descriptions is adding vectors with weights, the linear structure the next sittings reuse.</li>
+</ol>
+
+<h3>What we need</h3>
+<ul>
+  <li>A <strong>column vector</strong> is a list of numbers written top to bottom; a <strong>row vector</strong> is written left to right.</li>
+  <li>A row times a column of the same length gives one number: multiply matching entries and add, e.g. \(\begin{pmatrix}1 & 2\end{pmatrix}\begin{pmatrix}3\\4\end{pmatrix} = 1\cdot 3 + 2\cdot 4 = 11\).</li>
+  <li>A <strong>probability</strong> is a number between 0 and 1, and the probabilities of a complete list of mutually exclusive possibilities add to 1.</li>
+</ul>
+
+<div class="box keep paced-only">
+  <strong>How this page works.</strong> You see one step at a time. Each step ends with a checkpoint: predict the answer, then type it and press <em>Check</em> (or work it on paper and press <em>I've tried it</em>). That opens the next step. The working stays folded until you open it. You can go back to any earlier step with <em>Back</em> or the dots.
+</div>
+
+<!-- ======================================================= -->
+<section class="step" id="step-1" aria-labelledby="h-step-1">
+<div class="progress"><span class="plabel">Step 1 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-1" tabindex="-1">Step 1: Classical state sets</h2>
+
+<p class="part">Intuition</p>
+<p>A <strong>system</strong> here means anything that stores information: a bit in a memory chip, a die on a table, the switch on an electric fan. At any moment such a system is in one configuration that we could recognise and name without ambiguity. Those configurations are its <strong>classical states</strong>. Before we can say anything about a system, we have to list them. In fact the list <em>is</em> the definition: a bit is, by definition, a system whose classical states are 0 and 1.</p>
+
+<p class="part">The concrete case</p>
+<p>Four systems and their lists. Each grey chip is one classical state; the teal chip marks the one state the system is in right now, in a case where we happen to know it.</p>
+<figure>
+<svg viewBox="0 0 600 290" role="img" aria-label="Four classical state sets drawn as rows of chips: a bit with 0 and 1, a suit with clubs diamonds hearts spades, a die with faces 1 to 6, and a fan switch with high medium low off; one chip in each row is teal">
+  <!-- bit -->
+  <text x="16" y="42" class="ts s-ink" font-size="16" font-weight="600">bit</text>
+  <text x="16" y="62" class="t s-muted" font-size="14">|Σ| = 2</text>
+  <rect x="170" y="27" width="44" height="36" rx="8" class="f-keep-soft l-keep" stroke-width="2"/>
+  <text x="192" y="51" class="t s-keep" font-size="17" text-anchor="middle" font-weight="600">0</text>
+  <rect x="224" y="27" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="246" y="51" class="t s-ink" font-size="17" text-anchor="middle">1</text>
+  <!-- suit -->
+  <text x="16" y="112" class="ts s-ink" font-size="16" font-weight="600">suit of a card</text>
+  <text x="16" y="132" class="t s-muted" font-size="14">|Σ| = 4</text>
+  <rect x="170" y="97" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="192" y="122" class="t s-ink" font-size="19" text-anchor="middle">♣</text>
+  <rect x="224" y="97" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="246" y="122" class="t s-ink" font-size="19" text-anchor="middle">♦</text>
+  <rect x="278" y="97" width="44" height="36" rx="8" class="f-keep-soft l-keep" stroke-width="2"/>
+  <text x="300" y="122" class="t s-keep" font-size="19" text-anchor="middle">♥</text>
+  <rect x="332" y="97" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="354" y="122" class="t s-ink" font-size="19" text-anchor="middle">♠</text>
+  <!-- die -->
+  <text x="16" y="182" class="ts s-ink" font-size="16" font-weight="600">six-sided die</text>
+  <text x="16" y="202" class="t s-muted" font-size="14">|Σ| = 6</text>
+  <rect x="170" y="167" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="192" y="191" class="t s-ink" font-size="17" text-anchor="middle">1</text>
+  <rect x="224" y="167" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="246" y="191" class="t s-ink" font-size="17" text-anchor="middle">2</text>
+  <rect x="278" y="167" width="44" height="36" rx="8" class="f-keep-soft l-keep" stroke-width="2"/>
+  <text x="300" y="191" class="t s-keep" font-size="17" text-anchor="middle" font-weight="600">3</text>
+  <rect x="332" y="167" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="354" y="191" class="t s-ink" font-size="17" text-anchor="middle">4</text>
+  <rect x="386" y="167" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="408" y="191" class="t s-ink" font-size="17" text-anchor="middle">5</text>
+  <rect x="440" y="167" width="44" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="462" y="191" class="t s-ink" font-size="17" text-anchor="middle">6</text>
+  <!-- fan -->
+  <text x="16" y="252" class="ts s-ink" font-size="16" font-weight="600">fan switch</text>
+  <text x="16" y="272" class="t s-muted" font-size="14">|Σ| = 4</text>
+  <rect x="170" y="237" width="80" height="36" rx="8" class="f-keep-soft l-keep" stroke-width="2"/>
+  <text x="210" y="261" class="t s-keep" font-size="15" text-anchor="middle" font-weight="600">high</text>
+  <rect x="258" y="237" width="80" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="298" y="261" class="t s-ink" font-size="15" text-anchor="middle">medium</text>
+  <rect x="346" y="237" width="80" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="386" y="261" class="t s-ink" font-size="15" text-anchor="middle">low</text>
+  <rect x="434" y="237" width="80" height="36" rx="8" class="f-panel l-faint" stroke-width="1.5"/>
+  <text x="474" y="261" class="t s-ink" font-size="15" text-anchor="middle">off</text>
+</svg>
+<figcaption>Each row is one system's classical state set \(\Sigma\). Grey: a possible classical state. Teal: the state the system is in, when we know it (exactly one chip per row can be teal at a time).</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>Call the system \(\mathsf{X}\). Its <strong>classical state set</strong> is the set \(\Sigma\) of all its classical states, and we always assume \(\Sigma\) is</p>
+<ul>
+  <li><strong>finite</strong>: systems with infinitely many classical states exist in mathematics and physics, but this course leaves them out;</li>
+  <li><strong>nonempty</strong>: a system with no states at all could not be in any configuration, which makes no sense.</li>
+</ul>
+<p>So in this course “classical state set” simply means “a finite, nonempty set”. We write \(|\Sigma|\) for the number of elements. Examples: a bit has \(\Sigma = \{0,1\}\) (the <em>binary alphabet</em>), \(|\Sigma| = 2\); a die has \(\Sigma = \{1,2,3,4,5,6\}\), \(|\Sigma| = 6\); a DNA base has \(\Sigma = \{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}\), \(|\Sigma| = 4\).</p>
+
+<p class="part">Derivation: how to build \(\Sigma\) for a new system</p>
+<ol>
+  <li><strong>List</strong> every configuration you could recognise. For the fan: high, medium, low, off.</li>
+  <li><strong>Check exclusiveness:</strong> no two items can hold at once. High and low cannot both be set, so far so good.</li>
+  <li><strong>Check completeness:</strong> at every moment at least one item holds. The switch is always in one of the four positions.</li>
+  <li>Together, steps 2 and 3 say: <em>at every moment exactly one element of \(\Sigma\) describes the system.</em> That sentence is what the rows of chips in the figure show.</li>
+</ol>
+<p>A tempting mistake is to add “on” to the fan's list. “On” is not one more classical state: it holds exactly when the switch is high, medium or low, so it overlaps three elements and breaks step 2. “On” is an <em>event</em>, a subset \(\{\mathrm{high},\mathrm{medium},\mathrm{low}\}\subseteq\Sigma\). We will meet events again in Step 3.</p>
+
+<p class="part">Verification</p>
+<p>The die: six faces, exactly one is on top at a time (exclusive), and some face is always on top (complete), so \(\Sigma = \{1,\dots,6\}\) is a valid classical state set with \(|\Sigma| = 6\). By contrast \(\{1,2,3,4,5,6,\text{even}\}\) fails: when face 4 is up, both “4” and “even” hold.</p>
+
+<p class="part">What it means</p>
+<p><strong>Knowing the state</strong> of \(\mathsf{X}\) means being able to point at one element of \(\Sigma\). Sometimes that is all we need: if we know the fan is set to <em>high</em>, we might decide to turn it down to <em>medium</em>. The states can carry meaning (a 1 might mean “alarm”), but the mathematics only needs the list. Very often, though, we do <em>not</em> know which element is the right one. That is the next step.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: a system is specified by its classical state set \(\Sigma\), a finite, nonempty list of recognisable configurations of which exactly one holds at any moment; knowing the state means naming that one element.</p>
+
+<div class="checkpoint" data-answer="36" data-tol="0.01">
+  <h3>Checkpoint</h3>
+  <p>Roll a red die and a blue die, and treat the pair as <em>one</em> system \(\mathsf{X}\) whose classical state records both faces, written (red, blue), e.g. (3, 5). How many classical states does \(\mathsf{X}\) have, that is, what is \(|\Sigma|\)?</p>
+  <div class="cp-controls">
+    <label>|Σ| = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 12"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(|\Sigma| = 36\).</strong></p>
+<figure>
+<svg viewBox="0 0 600 270" role="img" aria-label="A 6 by 6 grid of (red, blue) pairs; the cell (3, 5) is teal and the cell (5, 3) is amber; 36 cells in all">
+<text x="110" y="22" class="ts s-ink" font-size="14" font-weight="600">blue face →</text>
+<text x="16" y="38" class="ts s-ink" font-size="14" font-weight="600">red face ↓</text>
+<text x="127" y="38" class="t s-muted" font-size="13" text-anchor="middle">1</text>
+<text x="161" y="38" class="t s-muted" font-size="13" text-anchor="middle">2</text>
+<text x="195" y="38" class="t s-muted" font-size="13" text-anchor="middle">3</text>
+<text x="229" y="38" class="t s-muted" font-size="13" text-anchor="middle">4</text>
+<text x="263" y="38" class="t s-muted" font-size="13" text-anchor="middle">5</text>
+<text x="297" y="38" class="t s-muted" font-size="13" text-anchor="middle">6</text>
+<text x="96" y="68" class="t s-muted" font-size="13" text-anchor="middle">1</text>
+<rect x="110" y="46" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="127" y="67" class="t s-muted" font-size="11" text-anchor="middle">1,1</text>
+<rect x="144" y="46" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="161" y="67" class="t s-muted" font-size="11" text-anchor="middle">1,2</text>
+<rect x="178" y="46" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="195" y="67" class="t s-muted" font-size="11" text-anchor="middle">1,3</text>
+<rect x="212" y="46" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="229" y="67" class="t s-muted" font-size="11" text-anchor="middle">1,4</text>
+<rect x="246" y="46" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="263" y="67" class="t s-muted" font-size="11" text-anchor="middle">1,5</text>
+<rect x="280" y="46" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="297" y="67" class="t s-muted" font-size="11" text-anchor="middle">1,6</text>
+<text x="96" y="102" class="t s-muted" font-size="13" text-anchor="middle">2</text>
+<rect x="110" y="80" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="127" y="101" class="t s-muted" font-size="11" text-anchor="middle">2,1</text>
+<rect x="144" y="80" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="161" y="101" class="t s-muted" font-size="11" text-anchor="middle">2,2</text>
+<rect x="178" y="80" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="195" y="101" class="t s-muted" font-size="11" text-anchor="middle">2,3</text>
+<rect x="212" y="80" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="229" y="101" class="t s-muted" font-size="11" text-anchor="middle">2,4</text>
+<rect x="246" y="80" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="263" y="101" class="t s-muted" font-size="11" text-anchor="middle">2,5</text>
+<rect x="280" y="80" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="297" y="101" class="t s-muted" font-size="11" text-anchor="middle">2,6</text>
+<text x="96" y="136" class="t s-muted" font-size="13" text-anchor="middle">3</text>
+<rect x="110" y="114" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="127" y="135" class="t s-muted" font-size="11" text-anchor="middle">3,1</text>
+<rect x="144" y="114" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="161" y="135" class="t s-muted" font-size="11" text-anchor="middle">3,2</text>
+<rect x="178" y="114" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="195" y="135" class="t s-muted" font-size="11" text-anchor="middle">3,3</text>
+<rect x="212" y="114" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="229" y="135" class="t s-muted" font-size="11" text-anchor="middle">3,4</text>
+<rect x="246" y="114" width="34" height="34" class="f-keep-soft l-keep" stroke-width="1.2"/>
+<text x="263" y="135" class="t s-keep" font-size="11" text-anchor="middle">3,5</text>
+<rect x="280" y="114" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="297" y="135" class="t s-muted" font-size="11" text-anchor="middle">3,6</text>
+<text x="96" y="170" class="t s-muted" font-size="13" text-anchor="middle">4</text>
+<rect x="110" y="148" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="127" y="169" class="t s-muted" font-size="11" text-anchor="middle">4,1</text>
+<rect x="144" y="148" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="161" y="169" class="t s-muted" font-size="11" text-anchor="middle">4,2</text>
+<rect x="178" y="148" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="195" y="169" class="t s-muted" font-size="11" text-anchor="middle">4,3</text>
+<rect x="212" y="148" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="229" y="169" class="t s-muted" font-size="11" text-anchor="middle">4,4</text>
+<rect x="246" y="148" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="263" y="169" class="t s-muted" font-size="11" text-anchor="middle">4,5</text>
+<rect x="280" y="148" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="297" y="169" class="t s-muted" font-size="11" text-anchor="middle">4,6</text>
+<text x="96" y="204" class="t s-muted" font-size="13" text-anchor="middle">5</text>
+<rect x="110" y="182" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="127" y="203" class="t s-muted" font-size="11" text-anchor="middle">5,1</text>
+<rect x="144" y="182" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="161" y="203" class="t s-muted" font-size="11" text-anchor="middle">5,2</text>
+<rect x="178" y="182" width="34" height="34" class="f-other-soft l-other" stroke-width="1.2"/>
+<text x="195" y="203" class="t s-other" font-size="11" text-anchor="middle">5,3</text>
+<rect x="212" y="182" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="229" y="203" class="t s-muted" font-size="11" text-anchor="middle">5,4</text>
+<rect x="246" y="182" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="263" y="203" class="t s-muted" font-size="11" text-anchor="middle">5,5</text>
+<rect x="280" y="182" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="297" y="203" class="t s-muted" font-size="11" text-anchor="middle">5,6</text>
+<text x="96" y="238" class="t s-muted" font-size="13" text-anchor="middle">6</text>
+<rect x="110" y="216" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="127" y="237" class="t s-muted" font-size="11" text-anchor="middle">6,1</text>
+<rect x="144" y="216" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="161" y="237" class="t s-muted" font-size="11" text-anchor="middle">6,2</text>
+<rect x="178" y="216" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="195" y="237" class="t s-muted" font-size="11" text-anchor="middle">6,3</text>
+<rect x="212" y="216" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="229" y="237" class="t s-muted" font-size="11" text-anchor="middle">6,4</text>
+<rect x="246" y="216" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="263" y="237" class="t s-muted" font-size="11" text-anchor="middle">6,5</text>
+<rect x="280" y="216" width="34" height="34" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="297" y="237" class="t s-muted" font-size="11" text-anchor="middle">6,6</text>
+<text x="340" y="80" class="ts s-ink" font-size="14">6 rows × 6 columns</text>
+<text x="340" y="106" class="ts s-ink" font-size="14">= 36 classical states</text>
+<text x="340" y="132" class="ts s-keep" font-size="14">teal (3, 5): red 3, blue 5</text>
+<text x="340" y="158" class="ts s-other" font-size="14">amber (5, 3): red 5, blue 3</text>
+<text x="340" y="184" class="ts s-muted" font-size="14">different cells, different states</text>
+</svg>
+<figcaption>One cell per classical state (red, blue). Teal and amber: two cells that use the same two numbers in opposite roles.</figcaption>
+</figure>
+    <p>A state is a pair (red face, blue face). For each of the 6 red faces there are 6 blue faces, so there are \(6 \times 6 = 36\) pairs, one cell each in the grid. Check the two conditions from the derivation: exactly one cell describes any throw (exclusive and complete).</p>
+    <p>Because the dice have colours, (3, 5) and (5, 3) are different cells (teal and amber). If the dice could not be told apart, those two would merge and there would be only 21 classical states (6 doubles + 15 unordered pairs). Lesson 2 will see this \(\mathsf{X}\) as <em>two</em> systems with a combined state set; here it is simply one system with a bigger \(\Sigma\).</p>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 1</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting1.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 1: classical states and probability vectors</span>
+<span class="c1"># (runs after setup.py; uses only numpy, itertools and Statevector)</span>
+<span class="c1"># ============================================================</span>
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 1: Classical state sets</span><span class="se">\n</span><span class="s2">        a system X and its finite, nonempty set Σ of classical states&quot;</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span> <span class="k">as</span> <span class="n">s1_product</span>
+
+<span class="n">s1_bit</span>   <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">s1_suits</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;♣&#39;</span><span class="p">,</span> <span class="s1">&#39;♦&#39;</span><span class="p">,</span> <span class="s1">&#39;♥&#39;</span><span class="p">,</span> <span class="s1">&#39;♠&#39;</span><span class="p">]</span>
+<span class="n">s1_die</span>   <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+<span class="n">s1_fan</span>   <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;high&#39;</span><span class="p">,</span> <span class="s1">&#39;medium&#39;</span><span class="p">,</span> <span class="s1">&#39;low&#39;</span><span class="p">,</span> <span class="s1">&#39;off&#39;</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">s1_name</span><span class="p">,</span> <span class="n">s1_S</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;bit&quot;</span><span class="p">,</span> <span class="n">s1_bit</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;suit&quot;</span><span class="p">,</span> <span class="n">s1_suits</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;die&quot;</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;fan switch&quot;</span><span class="p">,</span> <span class="n">s1_fan</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s1_name</span><span class="si">:</span><span class="s2">11s</span><span class="si">}</span><span class="s2"> Σ = </span><span class="si">{</span><span class="n">s1_S</span><span class="si">}</span><span class="s2">   |Σ| = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">s1_S</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># &#39;on&#39; is not a classical state of the fan: it overlaps high, medium and low.</span>
+<span class="c1"># It is an EVENT (a subset of Σ), not one more element.</span>
+<span class="n">s1_on</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;high&#39;</span><span class="p">,</span> <span class="s1">&#39;medium&#39;</span><span class="p">,</span> <span class="s1">&#39;low&#39;</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&#39;on&#39; as a subset of the fan&#39;s Σ:&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">s1_fan</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">s1_on</span><span class="p">],</span> <span class="s2">&quot;-&gt; 3 states, not a new one&quot;</span><span class="p">)</span>
+
+<span class="c1"># checkpoint: a red die and a blue die, viewed as ONE system whose state is (red, blue)</span>
+<span class="n">s1_pair</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">s1_product</span><span class="p">(</span><span class="n">s1_die</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(red, blue) dice as one system: |Σ| =&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">s1_pair</span><span class="p">),</span> <span class="s2">&quot;= 6 × 6;  first three:&quot;</span><span class="p">,</span> <span class="n">s1_pair</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(3, 5) and (5, 3) are different states?&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;if the dice could not be told apart: |Σ| would be&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">({</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="p">))</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">s1_pair</span><span class="p">}))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 1: Classical state sets
+        a system X and its finite, nonempty set Σ of classical states
+============================================================
+bit         Σ = [0, 1]   |Σ| = 2
+suit        Σ = [&#x27;♣&#x27;, &#x27;♦&#x27;, &#x27;♥&#x27;, &#x27;♠&#x27;]   |Σ| = 4
+die         Σ = [1, 2, 3, 4, 5, 6]   |Σ| = 6
+fan switch  Σ = [&#x27;high&#x27;, &#x27;medium&#x27;, &#x27;low&#x27;, &#x27;off&#x27;]   |Σ| = 4
+&#x27;on&#x27; as a subset of the fan&#x27;s Σ: [&#x27;high&#x27;, &#x27;medium&#x27;, &#x27;low&#x27;] -&gt; 3 states, not a new one
+(red, blue) dice as one system: |Σ| = 36 = 6 × 6;  first three: [(1, 1), (1, 2), (1, 3)]
+(3, 5) and (5, 3) are different states? True
+if the dice could not be told apart: |Σ| would be 21
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-2" aria-labelledby="h-step-2">
+<div class="progress"><span class="plabel">Step 2 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-2" tabindex="-1">Step 2: Probabilistic states as probability vectors</h2>
+
+<p class="part">Intuition</p>
+<p>Usually our knowledge is incomplete. We cannot point to one chip, but we can say how likely each chip is. Suppose a bit \(\mathsf{X}\) has been through some process, and from what we know of it we believe it is 0 with probability \(3/4\) and 1 with probability \(1/4\). That assignment of probabilities to the classical states is a <strong>probabilistic state</strong>. The tidy way to store it is a column of numbers, one per classical state.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 600 350" role="img" aria-label="Top: a bit with bars of length three quarters for 0 and one quarter for 1, stacked into the column vector three quarters over one quarter. Bottom: a suit with bars one quarter, one third, unknown, one sixth, stacked into a column with a question mark in the heart entry">
+  <text x="16" y="24" class="ts s-ink" font-size="15" font-weight="600">A bit, Σ = {0, 1}, usual order 0 then 1</text>
+  <text x="16" y="66" class="t s-ink" font-size="14">Pr(X = 0)</text>
+  <rect x="120" y="50" width="200" height="24" class="f-panel"/>
+  <rect x="120" y="50" width="150" height="24" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="278" y="67" class="t s-keep" font-size="14">3/4</text>
+  <text x="16" y="104" class="t s-ink" font-size="14">Pr(X = 1)</text>
+  <rect x="120" y="88" width="200" height="24" class="f-panel"/>
+  <rect x="120" y="88" width="50" height="24" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="178" y="105" class="t s-keep" font-size="14">1/4</text>
+  <line x1="340" y1="81" x2="380" y2="81" class="l-muted" stroke-width="1.5"/>
+  <path d="M374,76 L381,81 L374,86" class="l-muted" stroke-width="1.5"/>
+  <text x="392" y="86" class="t s-ink" font-size="16">v =</text>
+  <path d="M438,46 L430,46 L430,116 L438,116" class="l-ink" stroke-width="1.5"/>
+  <path d="M492,46 L500,46 L500,116 L492,116" class="l-ink" stroke-width="1.5"/>
+  <text x="465" y="68" class="t s-keep" font-size="16" text-anchor="middle">3/4</text>
+  <text x="465" y="106" class="t s-keep" font-size="16" text-anchor="middle">1/4</text>
+  <text x="510" y="68" class="t s-muted" font-size="12">← entry 0</text>
+  <text x="510" y="106" class="t s-muted" font-size="12">← entry 1</text>
+  <line x1="10" y1="138" x2="590" y2="138" class="l-faint" stroke-width="1"/>
+  <text x="16" y="164" class="ts s-ink" font-size="15" font-weight="600">A suit, Σ in the order ♣, ♦, ♥, ♠</text>
+  <text x="16" y="200" class="t s-ink" font-size="14">Pr(X = ♣)</text>
+  <rect x="120" y="184" width="200" height="22" class="f-panel"/>
+  <rect x="120" y="184" width="50" height="22" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="178" y="200" class="t s-keep" font-size="14">1/4</text>
+  <text x="16" y="234" class="t s-ink" font-size="14">Pr(X = ♦)</text>
+  <rect x="120" y="218" width="200" height="22" class="f-panel"/>
+  <rect x="120" y="218" width="66.7" height="22" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="194" y="234" class="t s-keep" font-size="14">1/3</text>
+  <text x="16" y="268" class="t s-ink" font-size="14">Pr(X = ♥)</text>
+  <rect x="120" y="252" width="200" height="22" class="f-panel"/>
+  <rect x="120" y="252" width="34" height="22" class="f-other-soft l-other" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="137" y="268" class="t s-other" font-size="15" text-anchor="middle" font-weight="600">?</text>
+  <text x="16" y="302" class="t s-ink" font-size="14">Pr(X = ♠)</text>
+  <rect x="120" y="286" width="200" height="22" class="f-panel"/>
+  <rect x="120" y="286" width="33.3" height="22" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="161" y="302" class="t s-keep" font-size="14">1/6</text>
+  <line x1="340" y1="246" x2="380" y2="246" class="l-muted" stroke-width="1.5"/>
+  <path d="M374,241 L381,246 L374,251" class="l-muted" stroke-width="1.5"/>
+  <text x="392" y="251" class="t s-ink" font-size="16">v =</text>
+  <path d="M438,180 L430,180 L430,312 L438,312" class="l-ink" stroke-width="1.5"/>
+  <path d="M492,180 L500,180 L500,312 L492,312" class="l-ink" stroke-width="1.5"/>
+  <text x="465" y="201" class="t s-keep" font-size="16" text-anchor="middle">1/4</text>
+  <text x="465" y="235" class="t s-keep" font-size="16" text-anchor="middle">1/3</text>
+  <text x="465" y="269" class="t s-other" font-size="16" text-anchor="middle" font-weight="600">?</text>
+  <text x="465" y="303" class="t s-keep" font-size="16" text-anchor="middle">1/6</text>
+  <text x="16" y="338" class="ts s-muted" font-size="13">Each bar's full grey track is probability 1. The column lists the bars in the order fixed for Σ.</text>
+</svg>
+<figcaption>Teal: a known probability, drawn as a bar and copied into the column in the order of \(\Sigma\). Amber “?”: the entry you will predict at the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>Fix an order for the elements of \(\Sigma\) (for \(\{0,1\}\) the usual order is 0 then 1). A probabilistic state of \(\mathsf{X}\) is represented by the column vector \(v\) with \(|\Sigma|\) entries whose entry at position \(a\) is</p>
+<div class="math-scroll">\[ v_a = \Pr(\mathsf{X} = a), \qquad a \in \Sigma . \]</div>
+<p>A column vector is a <strong>probability vector</strong> when</p>
+<ol>
+  <li>every entry is a <strong>nonnegative real number</strong>: \(v_a \ge 0\) for all \(a\in\Sigma\);</li>
+  <li>the entries <strong>add to 1</strong>: \(\sum_{a\in\Sigma} v_a = 1\).</li>
+</ol>
+<p>Every probabilistic state gives a probability vector, and, the other way round, every probability vector can be read as a probabilistic state.</p>
+
+<p class="part">Derivation</p>
+<h3>From two sentences to one column</h3>
+<ol>
+  <li>Start with the beliefs \(\Pr(\mathsf{X}=0) = \tfrac34\) and \(\Pr(\mathsf{X}=1) = \tfrac14\).</li>
+  <li>The order is 0 first, so \(\tfrac34\) goes in the top entry and \(\tfrac14\) in the bottom entry:</li>
+</ol>
+<div class="math-scroll">\[ v = \begin{pmatrix} \tfrac34 \\[1mm] \tfrac14 \end{pmatrix}. \]</div>
+<h3>Why the two conditions, and not others</h3>
+<ol>
+  <li>Condition 1 is just the fact that a probability is never negative (and is a real number).</li>
+  <li>Condition 2 comes from Step 1. The events “\(\mathsf{X}=a\)” for the different \(a\in\Sigma\) are exclusive (no two at once) and complete (one always holds). Probabilities of exclusive events add, and the probability that <em>some</em> classical state holds is 1. So \(\sum_a \Pr(\mathsf{X}=a) = 1\).</li>
+  <li>Nothing else is needed: an entry can never exceed 1, but that already follows from 1 and 2 (the other entries are \(\ge 0\) and the total is 1).</li>
+</ol>
+<p><strong>The order matters.</strong> With the order “1 then 0” the very same knowledge would be the column \(\big(\tfrac14, \tfrac34\big)\). A column is meaningless until the order of \(\Sigma\) is fixed, so we fix it once and keep it.</p>
+
+<p class="part">Verification</p>
+<ul>
+  <li>\(v = (\tfrac34, \tfrac14)\): both entries \(\ge 0\), and \(\tfrac34 + \tfrac14 = 1\). A probability vector.</li>
+  <li>Certainty is a special case: “we know \(\mathsf{X} = 0\)” is \((1, 0)\), which also passes both tests.</li>
+  <li>\((\tfrac12, \tfrac23)\) fails condition 2: the entries add to \(\tfrac76\).</li>
+  <li>\((\tfrac54, -\tfrac14)\) adds to 1 but fails condition 1: a negative entry.</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>The vector describes <em>our knowledge</em> of \(\mathsf{X}\), not some physical “three-quarters-zero” condition. The bit really is 0 or really is 1; \((\tfrac34, \tfrac14)\) records how strongly we expect each. Someone with different information could rightly use a different vector for the same bit.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: a probabilistic state is a column with one entry \(v_a = \Pr(\mathsf{X}=a)\) per classical state, in a fixed order; it must have nonnegative entries that add to 1.</p>
+
+<div class="checkpoint" data-answer="0.25" data-tol="0.002">
+  <h3>Checkpoint</h3>
+  <p>For the suit in the figure, with \(\Sigma\) ordered \((\clubsuit, \diamondsuit, \heartsuit, \spadesuit)\), the probabilistic state is \(v = \big(\tfrac14, \tfrac13, \;?\;, \tfrac16\big)\). What must the \(\heartsuit\) entry be?</p>
+  <div class="cp-controls">
+    <label>v<sub>♥</sub> = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1/5"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(v_\heartsuit = \tfrac14 = 0.25\).</strong></p>
+    <p>Condition 2 forces the missing entry. Put everything over 12:</p>
+    <div class="math-scroll">\[ v_\heartsuit = 1 - \Big(\tfrac14 + \tfrac13 + \tfrac16\Big) = 1 - \Big(\tfrac{3}{12} + \tfrac{4}{12} + \tfrac{2}{12}\Big) = 1 - \tfrac{9}{12} = \tfrac{3}{12} = \tfrac14 . \]</div>
+    <p>Condition 1 is then satisfied too, since \(\tfrac14 \ge 0\). So \(v = \big(\tfrac14, \tfrac13, \tfrac14, \tfrac16\big)\), and the amber bar in the figure has the same length as the ♣ bar. Had the three known entries added to more than 1, no choice of “?” would work: the column could not be a probability vector at all.</p>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 2</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting1.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 2: Probabilistic states as probability vectors</span><span class="se">\n</span><span class="s2">        entries ≥ 0 and entries add to 1, ordered by Σ&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s1_is_prob</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+    <span class="c1"># a probability vector: real, every entry &gt;= 0, entries add to 1</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">v</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="mf">1e-12</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mf">1.0</span><span class="p">))</span>
+
+<span class="n">s1_v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">])</span>          <span class="c1"># Pr(X=0) = 3/4 on top, Pr(X=1) = 1/4 below</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;v =&quot;</span><span class="p">,</span> <span class="n">s1_v</span><span class="p">,</span> <span class="s2">&quot;  probability vector?&quot;</span><span class="p">,</span> <span class="n">s1_is_prob</span><span class="p">(</span><span class="n">s1_v</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;same knowledge with the order (1, 0):&quot;</span><span class="p">,</span> <span class="n">s1_v</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot; &lt;- the order must be fixed first&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s1_bad</span> <span class="ow">in</span> <span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="o">/</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">]):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">s1_bad</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; sum =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">s1_bad</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  probability vector?&quot;</span><span class="p">,</span> <span class="n">s1_is_prob</span><span class="p">(</span><span class="n">s1_bad</span><span class="p">))</span>
+
+<span class="c1"># checkpoint: suits in the order (♣, ♦, ♥, ♠), v = (1/4, 1/3, ?, 1/6)</span>
+<span class="n">s1_known</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">6</span><span class="p">]</span>
+<span class="n">s1_heart</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s1_known</span><span class="p">)</span>
+<span class="n">s1_vs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="n">s1_heart</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">6</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;missing ♥ entry = 1 − (1/4 + 1/3 + 1/6) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s1_heart</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;suit vector&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">s1_vs</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  probability vector?&quot;</span><span class="p">,</span> <span class="n">s1_is_prob</span><span class="p">(</span><span class="n">s1_vs</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 2: Probabilistic states as probability vectors
+        entries ≥ 0 and entries add to 1, ordered by Σ
+============================================================
+v = [0.75 0.25]   probability vector? True
+same knowledge with the order (1, 0): [0.25 0.75]  &lt;- the order must be fixed first
+[0.5    0.6667]  sum = 1.1667   probability vector? False
+[ 1.25 -0.25]  sum = 1.0   probability vector? False
+missing ♥ entry = 1 − (1/4 + 1/3 + 1/6) = 0.25
+suit vector [0.25   0.3333 0.25   0.1667]   probability vector? True
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-3" aria-labelledby="h-step-3">
+<div class="progress"><span class="plabel">Step 3 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-3" tabindex="-1">Step 3: Dirac notation for classical states</h2>
+
+<p class="part">Intuition</p>
+<p>Among all probability vectors, a few are special: the ones that say “certainly \(a\)”, with a single 1 and zeros elsewhere. They get their own short name, \(|a\rangle\). Every other column is a weighted sum of them. A matching set of <em>rows</em>, written \(\langle a|\), does the opposite job: multiplied onto a column, \(\langle a|\) reads off the entry at \(a\). This notation is due to Paul Dirac, and the course uses it for every vector from here on, classical and quantum.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 600 395" role="img" aria-label="Three panels. One: three quarters times ket 0 plus one quarter times ket 1 equals the column three quarters over one quarter. Two: the row bra 1, which is 0 1, times v gives 0 times three quarters plus 1 times one quarter equals one quarter. Three: shapes; a row times a column is a 1 by 1 number, a column times a row is a 2 by 2 matrix, shown for ket 0 bra 1 with a single 1 in row 0 column 1">
+  <text x="16" y="22" class="ts s-ink" font-size="15" font-weight="600">1 · build v from kets</text>
+  <text x="16" y="82" class="t s-ink" font-size="16">3/4 ·</text>
+  <path d="M78,52 L71,52 L71,108 L78,108" class="l-ink" stroke-width="1.5"/>
+  <path d="M104,52 L111,52 L111,108 L104,108" class="l-ink" stroke-width="1.5"/>
+  <text x="91" y="73" class="t s-keep" font-size="16" text-anchor="middle" font-weight="600">1</text>
+  <text x="91" y="100" class="t s-muted" font-size="16" text-anchor="middle">0</text>
+  <text x="91" y="128" class="t s-muted" font-size="13" text-anchor="middle">|0⟩</text>
+  <text x="128" y="82" class="t s-ink" font-size="16">+</text>
+  <text x="150" y="82" class="t s-ink" font-size="16">1/4 ·</text>
+  <path d="M212,52 L205,52 L205,108 L212,108" class="l-ink" stroke-width="1.5"/>
+  <path d="M238,52 L245,52 L245,108 L238,108" class="l-ink" stroke-width="1.5"/>
+  <text x="225" y="73" class="t s-muted" font-size="16" text-anchor="middle">0</text>
+  <text x="225" y="100" class="t s-keep" font-size="16" text-anchor="middle" font-weight="600">1</text>
+  <text x="225" y="128" class="t s-muted" font-size="13" text-anchor="middle">|1⟩</text>
+  <text x="262" y="82" class="t s-ink" font-size="16">=</text>
+  <path d="M296,52 L289,52 L289,108 L296,108" class="l-ink" stroke-width="1.5"/>
+  <path d="M338,52 L345,52 L345,108 L338,108" class="l-ink" stroke-width="1.5"/>
+  <text x="317" y="73" class="t s-keep" font-size="16" text-anchor="middle">3/4</text>
+  <text x="317" y="100" class="t s-keep" font-size="16" text-anchor="middle">1/4</text>
+  <text x="317" y="128" class="t s-muted" font-size="13" text-anchor="middle">v</text>
+  <text x="370" y="73" class="ts s-muted" font-size="13">each ket puts its weight</text>
+  <text x="370" y="91" class="ts s-muted" font-size="13">into exactly one entry</text>
+  <line x1="10" y1="146" x2="590" y2="146" class="l-faint" stroke-width="1"/>
+  <text x="16" y="170" class="ts s-ink" font-size="15" font-weight="600">2 · a bra reads one entry</text>
+  <path d="M22,190 L16,190 L16,214 L22,214" class="l-gate" stroke-width="1.5"/>
+  <path d="M84,190 L90,190 L90,214 L84,214" class="l-gate" stroke-width="1.5"/>
+  <text x="36" y="208" class="t s-muted" font-size="16" text-anchor="middle">0</text>
+  <text x="70" y="208" class="t s-gate" font-size="16" text-anchor="middle" font-weight="600">1</text>
+  <text x="53" y="236" class="t s-gate" font-size="13" text-anchor="middle">⟨1|</text>
+  <path d="M118,176 L111,176 L111,232 L118,232" class="l-ink" stroke-width="1.5"/>
+  <path d="M160,176 L167,176 L167,232 L160,232" class="l-ink" stroke-width="1.5"/>
+  <text x="139" y="197" class="t s-keep" font-size="16" text-anchor="middle">3/4</text>
+  <text x="139" y="224" class="t s-keep" font-size="16" text-anchor="middle">1/4</text>
+  <text x="139" y="252" class="t s-muted" font-size="13" text-anchor="middle">v</text>
+  <text x="182" y="210" class="t s-ink" font-size="16">=</text>
+  <text x="204" y="210" class="t s-ink" font-size="16">0·(3/4) + <tspan class="s-gate" font-weight="600">1</tspan>·(1/4) = 1/4</text>
+  <text x="204" y="236" class="ts s-muted" font-size="13">the 1 in ⟨1| sits under entry 1, so only v₁ survives</text>
+  <line x1="10" y1="264" x2="590" y2="264" class="l-faint" stroke-width="1"/>
+  <text x="16" y="288" class="ts s-ink" font-size="15" font-weight="600">3 · shapes</text>
+  <rect x="16" y="318" width="56" height="20" class="f-gate-soft l-gate" stroke-width="1.5"/>
+  <text x="80" y="333" class="t s-ink" font-size="15">×</text>
+  <rect x="98" y="300" width="20" height="56" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="128" y="333" class="t s-ink" font-size="15">=</text>
+  <rect x="146" y="318" width="20" height="20" class="f-panel l-ink" stroke-width="1.5"/>
+  <text x="16" y="378" class="ts s-muted" font-size="13">⟨a| |b⟩ = ⟨a|b⟩: 1×2 times 2×1 = 1×1, a number</text>
+  <rect x="330" y="300" width="20" height="56" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="358" y="333" class="t s-ink" font-size="15">×</text>
+  <rect x="376" y="318" width="56" height="20" class="f-gate-soft l-gate" stroke-width="1.5"/>
+  <text x="440" y="333" class="t s-ink" font-size="15">=</text>
+  <rect x="458" y="298" width="60" height="60" class="f-panel l-ink" stroke-width="1.5"/>
+  <line x1="488" y1="298" x2="488" y2="358" class="l-faint" stroke-width="1"/>
+  <line x1="458" y1="328" x2="518" y2="328" class="l-faint" stroke-width="1"/>
+  <text x="473" y="319" class="t s-muted" font-size="15" text-anchor="middle">0</text>
+  <text x="503" y="319" class="t s-other" font-size="15" text-anchor="middle" font-weight="600">1</text>
+  <text x="473" y="349" class="t s-muted" font-size="15" text-anchor="middle">0</text>
+  <text x="503" y="349" class="t s-muted" font-size="15" text-anchor="middle">0</text>
+  <text x="330" y="378" class="ts s-muted" font-size="13">|0⟩⟨1|: 2×1 times 1×2 = 2×2, one 1 at (0, 1)</text>
+</svg>
+<figcaption>Teal: kets and columns. Blue: bras (rows). Panel 1 builds \(v\) from the two kets. Panel 2 shows \(\langle 1|\) picking out entry 1 of \(v\). Panel 3 compares shapes: row × column is one number; column × row is a square matrix (amber: its single 1).</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<ul>
+  <li><strong>Ket.</strong> For \(a\in\Sigma\), \(|a\rangle\) (“ket \(a\)”) is the column vector with a 1 in the entry for \(a\) and 0 in every other entry. These are the <strong>standard basis vectors</strong>. For a bit: \(|0\rangle = \begin{pmatrix}1\\0\end{pmatrix}\), \(|1\rangle = \begin{pmatrix}0\\1\end{pmatrix}\).</li>
+  <li><strong>Bra.</strong> \(\langle a|\) (“bra \(a\)”) is the <em>row</em> vector with a 1 in the entry for \(a\) and 0 elsewhere: \(\langle 0| = \begin{pmatrix}1 & 0\end{pmatrix}\), \(\langle 1| = \begin{pmatrix}0 & 1\end{pmatrix}\). (Here it is the transpose of \(|a\rangle\); in Sitting 3, with complex entries, a bra will be the <em>conjugate</em> transpose.)</li>
+  <li><strong>Bracket.</strong> \(\langle a|b\rangle\) is short for the product \(\langle a|\,|b\rangle\) of a \(1\times|\Sigma|\) row and a \(|\Sigma|\times 1\) column: a \(1\times 1\) matrix, which we treat as a number. “Bra” + “ket” = “bracket”.</li>
+  <li><strong>Outer product</strong> (shape only for now). \(|a\rangle\langle b|\) is a column times a row: a \(|\Sigma|\times|\Sigma|\) matrix with a single 1 in row \(a\), column \(b\). Sitting 2 builds operations out of these.</li>
+</ul>
+
+<p class="part">Derivation</p>
+<ol>
+  <li><strong>\(\langle a|b\rangle\) is 1 or 0.</strong> The row \(\langle a|\) and the column \(|b\rangle\) each have one 1. Multiplying entry by entry and adding gives 1 if the two 1s are in the same position (\(a=b\)) and 0 otherwise:
+  <div class="math-scroll">\[ \langle a|b\rangle = \begin{cases} 1 & a = b\\ 0 & a\neq b. \end{cases} \]</div></li>
+  <li><strong>Every column is a combination of kets.</strong> Claim: \(v = \sum_{a\in\Sigma} v_a\,|a\rangle\). Look at entry \(b\) of the right-hand side. The ket \(|a\rangle\) contributes \(v_a\times(\text{entry } b \text{ of } |a\rangle)\), which is \(v_a\) when \(a=b\) and 0 otherwise. Only the \(a=b\) term survives, so entry \(b\) is \(v_b\), the same as on the left. For our bit:
+  <div class="math-scroll">\[ \begin{pmatrix}\tfrac34\\[1mm] \tfrac14\end{pmatrix} = \tfrac34\begin{pmatrix}1\\0\end{pmatrix} + \tfrac14\begin{pmatrix}0\\1\end{pmatrix} = \tfrac34|0\rangle + \tfrac14|1\rangle . \]</div></li>
+  <li><strong>A bra reads one entry.</strong> Multiply \(v = \sum_a v_a|a\rangle\) on the left by \(\langle b|\). Matrix multiplication distributes over the sum and lets numbers move out front:
+  <div class="math-scroll">\[ \langle b|v\rangle = \sum_{a\in\Sigma} v_a\,\langle b|a\rangle = v_b . \]</div>
+  By item 1, every term with \(a \ne b\) is zero. So \(\langle b|v\rangle = v_b = \Pr(\mathsf{X}=b)\).</li>
+  <li><strong>Sums of bras give events.</strong> Adding bras before multiplying adds the entries they read: for an event \(E\subseteq\Sigma\),
+  <div class="math-scroll">\[ \Big(\sum_{b\in E}\langle b|\Big)\, v = \sum_{b\in E} v_b = \Pr(\mathsf{X}\in E). \]</div>
+  With \(E = \Sigma\) (all states) this is condition 2 of Step 2 in Dirac form: \(\big(\langle 0| + \langle 1|\big)v = 1\).</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li>\(\langle 0|1\rangle = \begin{pmatrix}1&0\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix} = 1\cdot0 + 0\cdot1 = 0\), and \(\langle 1|1\rangle = 0\cdot 0 + 1\cdot 1 = 1\), as item 1 says.</li>
+  <li>\(\langle 1|v\rangle = 0\cdot\tfrac34 + 1\cdot\tfrac14 = \tfrac14 = v_1\) (panel 2 of the figure).</li>
+  <li>\(\big(\langle 0|+\langle 1|\big)v = \begin{pmatrix}1&1\end{pmatrix}\begin{pmatrix}3/4\\1/4\end{pmatrix} = 1\).</li>
+  <li>\(|0\rangle\langle 1| = \begin{pmatrix}1\\0\end{pmatrix}\begin{pmatrix}0&1\end{pmatrix} = \begin{pmatrix}1\cdot0 & 1\cdot1\\ 0\cdot0 & 0\cdot1\end{pmatrix} = \begin{pmatrix}0&1\\0&0\end{pmatrix}\): one 1, in row 0 and column 1 (panel 3).</li>
+  <li>Qiskit uses the same columns: <code>Statevector.from_label('0')</code> holds \([1, 0]\) and <code>'1'</code> holds \([0, 1]\) (in the code below).</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>A ket \(|a\rangle\) is the description “certainly \(a\)”. Writing \(v = \sum_a v_a|a\rangle\) reads as “a weighted list of certainties”. A bra \(\langle a|\) is a question put to a description: “what probability do you give to \(a\)?”. Nothing here is specific to quantum information; it is notation for vectors indexed by \(\Sigma\).</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: \(|a\rangle\) is the column that is 1 at \(a\), \(\langle a|\) the matching row; \(\langle a|b\rangle\) is 1 or 0, so \(v = \sum_a v_a|a\rangle\) and \(\langle a|v\rangle = v_a\).</p>
+
+<div class="checkpoint" data-answer="0.7" data-tol="0.002">
+  <h3>Checkpoint</h3>
+  <p>A loaded die \(\mathsf{X}\), \(\Sigma = \{1,\dots,6\}\), is described by</p>
+  <div class="math-scroll">\[ v = \tfrac12\,|6\rangle + \tfrac1{10}\big(|1\rangle + |2\rangle + |3\rangle + |4\rangle + |5\rangle\big). \]</div>
+  <p>Compute \(\big(\langle 2| + \langle 4| + \langle 6|\big)\,v\). What does the number mean?</p>
+  <div class="cp-controls">
+    <label>value = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 0.3"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(0.7\): the probability that the face is even.</strong></p>
+    <ol>
+      <li>Read off the entries: \(v_1 = \dots = v_5 = \tfrac1{10}\), \(v_6 = \tfrac12\). Check: \(5\cdot\tfrac1{10} + \tfrac12 = 1\).</li>
+      <li>Each bra reads one entry: \(\langle 2|v\rangle = \tfrac1{10}\), \(\langle 4|v\rangle = \tfrac1{10}\), \(\langle 6|v\rangle = \tfrac12\).</li>
+      <li>Add: \(\tfrac1{10} + \tfrac1{10} + \tfrac12 = \tfrac{7}{10} = 0.7\).</li>
+    </ol>
+    <p>As a single row: \(\langle 2|+\langle 4|+\langle 6| = \begin{pmatrix}0&1&0&1&0&1\end{pmatrix}\), and \(\begin{pmatrix}0&1&0&1&0&1\end{pmatrix}\big(\tfrac1{10},\tfrac1{10},\tfrac1{10},\tfrac1{10},\tfrac1{10},\tfrac12\big)^{\mathsf T} = 0.7\). This is item 4 of the derivation with the event \(E = \{2,4,6\}\), “the face is even”. Common slip: using \(\tfrac16\) per face, which describes a fair die, not this one.</p>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 3</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting1.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 3: Dirac notation for classical states</span><span class="se">\n</span><span class="s2">        |a&gt; = column with a 1 in entry a,  &lt;a| = the matching row&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s1_ket</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">Sigma</span><span class="p">):</span>
+    <span class="c1"># |a&gt;: a column (n × 1) with 1 in the entry of a, 0 elsewhere</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">Sigma</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">k</span><span class="p">[</span><span class="n">Sigma</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">k</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s1_bra</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">Sigma</span><span class="p">):</span>
+    <span class="c1"># &lt;a|: the row (1 × n) with 1 in the entry of a</span>
+    <span class="k">return</span> <span class="n">s1_ket</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">Sigma</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+
+<span class="n">s1_k0</span><span class="p">,</span> <span class="n">s1_k1</span> <span class="o">=</span> <span class="n">s1_ket</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">s1_bit</span><span class="p">),</span> <span class="n">s1_ket</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">s1_bit</span><span class="p">)</span>
+<span class="n">s1_b0</span><span class="p">,</span> <span class="n">s1_b1</span> <span class="o">=</span> <span class="n">s1_bra</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">s1_bit</span><span class="p">),</span> <span class="n">s1_bra</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">s1_bit</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;|0&gt; =&quot;</span><span class="p">,</span> <span class="n">s1_k0</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="s2">&quot; shape&quot;</span><span class="p">,</span> <span class="n">s1_k0</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">&quot;   &lt;0| =&quot;</span><span class="p">,</span> <span class="n">s1_b0</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="s2">&quot; shape&quot;</span><span class="p">,</span> <span class="n">s1_b0</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s1_a</span><span class="p">,</span> <span class="n">s1_ba</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="n">s1_b0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">s1_b1</span><span class="p">)]:</span>
+    <span class="k">for</span> <span class="n">s1_b</span><span class="p">,</span> <span class="n">s1_kb</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="n">s1_k0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">s1_k1</span><span class="p">)]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&lt;</span><span class="si">{</span><span class="n">s1_a</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">s1_b</span><span class="si">}</span><span class="s2">&gt; =&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">s1_ba</span> <span class="o">@</span> <span class="n">s1_kb</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="s2">&quot; (a 1×1 matrix, i.e. a number)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;|0&gt;&lt;1| =</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">s1_k0</span> <span class="o">@</span> <span class="n">s1_b1</span><span class="p">,</span> <span class="s2">&quot;  shape&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">s1_k0</span> <span class="o">@</span> <span class="n">s1_b1</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="n">s1_v_col</span> <span class="o">=</span> <span class="mi">3</span><span class="o">/</span><span class="mi">4</span> <span class="o">*</span> <span class="n">s1_k0</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span> <span class="o">*</span> <span class="n">s1_k1</span>           <span class="c1"># v = (3/4)|0&gt; + (1/4)|1&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(3/4)|0&gt; + (1/4)|1&gt; =&quot;</span><span class="p">,</span> <span class="n">s1_v_col</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&lt;1|v&gt; =&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">s1_b1</span> <span class="o">@</span> <span class="n">s1_v_col</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="s2">&quot;   (&lt;0| + &lt;1|) v =&quot;</span><span class="p">,</span> <span class="p">((</span><span class="n">s1_b0</span> <span class="o">+</span> <span class="n">s1_b1</span><span class="p">)</span> <span class="o">@</span> <span class="n">s1_v_col</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Qiskit&#39;s |0&gt; and |1&gt; are the same columns:&quot;</span><span class="p">,</span>
+      <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s1">&#39;0&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s1">&#39;1&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>
+
+<span class="c1"># checkpoint: a die with v = (1/2)|6&gt; + (1/10)(|1&gt; + |2&gt; + |3&gt; + |4&gt; + |5&gt;)</span>
+<span class="n">s1_v_die</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="o">*</span> <span class="n">s1_ket</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">)</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">10</span> <span class="o">*</span> <span class="n">s1_ket</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">s1_even_row</span> <span class="o">=</span> <span class="n">s1_bra</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">)</span> <span class="o">+</span> <span class="n">s1_bra</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">)</span> <span class="o">+</span> <span class="n">s1_bra</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;die v =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">s1_v_die</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  probability vector?&quot;</span><span class="p">,</span> <span class="n">s1_is_prob</span><span class="p">(</span><span class="n">s1_v_die</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(&lt;2| + &lt;4| + &lt;6|) v =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="n">s1_even_row</span> <span class="o">@</span> <span class="n">s1_v_die</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; = Pr(even face)&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 3: Dirac notation for classical states
+        |a&gt; = column with a 1 in entry a,  &lt;a| = the matching row
+============================================================
+|0&gt; = [1. 0.]  shape (2, 1)    &lt;0| = [1. 0.]  shape (1, 2)
+&lt;0|0&gt; = 1.0  (a 1×1 matrix, i.e. a number)
+&lt;0|1&gt; = 0.0  (a 1×1 matrix, i.e. a number)
+&lt;1|0&gt; = 0.0  (a 1×1 matrix, i.e. a number)
+&lt;1|1&gt; = 1.0  (a 1×1 matrix, i.e. a number)
+|0&gt;&lt;1| =
+ [[0. 1.]
+ [0. 0.]]   shape (2, 2)
+(3/4)|0&gt; + (1/4)|1&gt; = [0.75 0.25]
+&lt;1|v&gt; = 0.25    (&lt;0| + &lt;1|) v = 1.0
+Qiskit&#x27;s |0&gt; and |1&gt; are the same columns: [1. 0.] [0. 1.]
+die v = [0.1 0.1 0.1 0.1 0.1 0.5]   probability vector? True
+(&lt;2| + &lt;4| + &lt;6|) v = 0.7  = Pr(even face)
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-4" aria-labelledby="h-step-4">
+<div class="progress"><span class="plabel">Step 4 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-4" tabindex="-1">Step 4: Measuring a probabilistic state</h2>
+
+<p class="part">Intuition</p>
+<p>To <strong>measure</strong> a classical system just means to look at it and recognise which classical state it is in. You never “see” the vector \((\tfrac34,\tfrac14)\); you see a 0 or a 1. What the vector tells you is how likely each sight is. And once you have seen, your knowledge has changed, so your vector must change too: it becomes the certainty \(|a\rangle\) for the state you saw.</p>
+
+<p class="part">The concrete case</p>
+<p>The bit \(v = \tfrac34|0\rangle + \tfrac14|1\rangle\). Look once, write down the new description, then (with nothing done to the bit in between) look a second time.</p>
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Probability tree: from v the first look gives 0 with probability 3/4 and 1 with probability 1/4; after seeing a the description is ket a; the second-look probabilities are question marks">
+<rect x="10" y="120" width="130" height="60" rx="8" class="f-gate-soft l-gate" stroke-width="1.5"/>
+<text x="75" y="145" class="t s-gate" font-size="15" text-anchor="middle">v =</text>
+<text x="75" y="167" class="t s-gate" font-size="15" text-anchor="middle">(3/4, 1/4)</text>
+<text x="75" y="205" class="ts s-muted" font-size="12" text-anchor="middle">before looking</text>
+<line x1="140" y1="150" x2="200" y2="63" class="l-keep" stroke-width="2.5"/>
+<text x="150" y="100" class="t s-keep" font-size="15" font-weight="600">3/4</text>
+<rect x="200" y="35" width="170" height="56" rx="8" class="f-keep-soft l-keep" stroke-width="1.5"/>
+<text x="285" y="57" class="ts s-keep" font-size="14" text-anchor="middle" font-weight="600">first look: see 0</text>
+<text x="285" y="79" class="t s-ink" font-size="14" text-anchor="middle">now |0⟩ = (1, 0)</text>
+<line x1="370" y1="63" x2="450" y2="26" class="l-keep" stroke-width="1.5"/>
+<text x="412" y="38" class="t s-keep" font-size="14" font-weight="600" text-anchor="middle">?</text>
+<rect x="450" y="10" width="140" height="32" rx="6" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="520" y="31" class="t s-ink" font-size="13" text-anchor="middle">0 then 0</text>
+<line x1="370" y1="63" x2="450" y2="100" class="l-keep" stroke-width="1.5"/>
+<text x="412" y="75" class="t s-keep" font-size="14" font-weight="600" text-anchor="middle">?</text>
+<rect x="450" y="84" width="140" height="32" rx="6" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="520" y="105" class="t s-ink" font-size="13" text-anchor="middle">0 then 1</text>
+<line x1="140" y1="150" x2="200" y2="237" class="l-other" stroke-width="2.5"/>
+<text x="150" y="212" class="t s-other" font-size="15" font-weight="600">1/4</text>
+<rect x="200" y="209" width="170" height="56" rx="8" class="f-other-soft l-other" stroke-width="1.5"/>
+<text x="285" y="231" class="ts s-other" font-size="14" text-anchor="middle" font-weight="600">first look: see 1</text>
+<text x="285" y="253" class="t s-ink" font-size="14" text-anchor="middle">now |1⟩ = (0, 1)</text>
+<line x1="370" y1="237" x2="450" y2="200" class="l-other" stroke-width="1.5"/>
+<text x="412" y="212" class="t s-other" font-size="14" font-weight="600" text-anchor="middle">?</text>
+<rect x="450" y="184" width="140" height="32" rx="6" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="520" y="205" class="t s-ink" font-size="13" text-anchor="middle">1 then 0</text>
+<line x1="370" y1="237" x2="450" y2="274" class="l-other" stroke-width="1.5"/>
+<text x="412" y="249" class="t s-other" font-size="14" font-weight="600" text-anchor="middle">?</text>
+<rect x="450" y="258" width="140" height="32" rx="6" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="520" y="279" class="t s-ink" font-size="13" text-anchor="middle">1 then 1</text>
+</svg>
+<figcaption>Read left to right. Teal: the path where we see 0 first; amber: the path where we see 1 first. After the first look the description is a ket. The second-look probabilities are left as “?” for the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>Let \(\mathsf{X}\) be in the probabilistic state \(v\). <strong>Measuring</strong> \(\mathsf{X}\) means recognising its classical state. Then:</p>
+<ol>
+  <li>the outcome is \(a\in\Sigma\) with probability \(v_a = \langle a|v\rangle\);</li>
+  <li>after seeing \(a\), the probabilistic state that describes our knowledge is \(|a\rangle\).</li>
+</ol>
+
+<p class="part">Derivation</p>
+<ol>
+  <li><strong>Outcome probabilities.</strong> The outcome is \(a\) exactly when \(\mathsf{X}=a\), and \(\Pr(\mathsf{X}=a) = v_a\) by definition of \(v\) (Step 2), which is \(\langle a|v\rangle\) (Step 3). They add to 1, so exactly one outcome occurs.</li>
+  <li><strong>The update.</strong> Having seen \(a\), we know \(\mathsf{X}=a\): \(\Pr(\mathsf{X}=a)\) is now 1 and every other entry is 0. The column with a 1 at \(a\) and 0 elsewhere is, by definition, \(|a\rangle\). (In probability language this is conditioning: \(\Pr(\mathsf{X}=b \mid \text{saw } a)\) is 1 if \(b=a\) and 0 otherwise.)</li>
+  <li><strong>Looking again.</strong> Apply rule 1 to the new description \(|a\rangle\): outcome \(b\) has probability \(\langle b|a\rangle\), which is 1 for \(b=a\) and 0 for \(b\neq a\). The second look repeats the first.</li>
+  <li><strong>Both looks together.</strong> Multiply along the path: \(\Pr(\text{first } a,\ \text{second } b) = v_a\,\langle b|a\rangle\).</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li>The four path probabilities \(v_a\langle b|a\rangle\) add to \(\sum_a v_a\sum_b\langle b|a\rangle = \sum_a v_a \cdot 1 = 1\). Good: they are a complete set of probabilities.</li>
+  <li>The coin. Flip a fair coin and cover it: with \(\Sigma = \{\text{heads}, \text{tails}\}\) in that order, the state is \(\tfrac12|\text{heads}\rangle + \tfrac12|\text{tails}\rangle = (\tfrac12,\tfrac12)\). Uncover it and see tails: the description becomes \(|\text{tails}\rangle = (0,1)\). Cover and uncover again: still tails, as \(|\text{tails}\rangle\) predicts.</li>
+  <li>The code below simulates 10,000 double looks and finds the second look always agrees with the first.</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>Measuring changed our <em>knowledge</em>, not the coin. Before we looked, the coin was already heads or tails; we just did not know which. A friend who did not see it uncovered still correctly uses \((\tfrac12,\tfrac12)\). Different people with different information use different vectors for the same system, and nothing is contradictory about that. The quantum rules in Sitting 4 have the same shape (an outcome with some probability, then a new description), and seeing the classical version first makes that shape look less strange.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: measuring \(v\) gives \(a\) with probability \(v_a\), after which our description is \(|a\rangle\), so an immediate second look gives \(a\) again; the jump is an update of knowledge.</p>
+
+<div class="checkpoint" data-answer="0.75" data-tol="0.002">
+  <h3>Checkpoint</h3>
+  <p>The bit is in \(v = \tfrac34|0\rangle + \tfrac14|1\rangle\). You look, cover it, and look again; nothing happens to the bit in between. What is the probability that you see 0 <em>both</em> times?</p>
+  <div class="cp-controls">
+    <label>Pr(0, then 0) = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 0.5"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(\tfrac34 = 0.75\).</strong></p>
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Probability tree: from v the first look gives 0 with probability 3/4 and 1 with probability 1/4; after seeing 0 the description is ket 0 and the second look gives 0 with probability 1 and 1 with probability 0; after seeing 1 it gives 1 with probability 1. Pr(0 then 0) = 3/4.">
+<rect x="10" y="120" width="130" height="60" rx="8" class="f-gate-soft l-gate" stroke-width="1.5"/>
+<text x="75" y="145" class="t s-gate" font-size="15" text-anchor="middle">v =</text>
+<text x="75" y="167" class="t s-gate" font-size="15" text-anchor="middle">(3/4, 1/4)</text>
+<text x="75" y="205" class="ts s-muted" font-size="12" text-anchor="middle">before looking</text>
+<line x1="140" y1="150" x2="200" y2="63" class="l-keep" stroke-width="2.5"/>
+<text x="150" y="100" class="t s-keep" font-size="15" font-weight="600">3/4</text>
+<rect x="200" y="35" width="170" height="56" rx="8" class="f-keep-soft l-keep" stroke-width="1.5"/>
+<text x="285" y="57" class="ts s-keep" font-size="14" text-anchor="middle" font-weight="600">first look: see 0</text>
+<text x="285" y="79" class="t s-ink" font-size="14" text-anchor="middle">now |0⟩ = (1, 0)</text>
+<line x1="370" y1="63" x2="450" y2="26" class="l-keep" stroke-width="2.5"/>
+<text x="412" y="38" class="t s-keep" font-size="14" font-weight="600" text-anchor="middle">1</text>
+<rect x="450" y="10" width="140" height="32" rx="6" class="f-panel l-keep" stroke-width="1.2"/>
+<text x="520" y="31" class="t s-keep" font-size="13" text-anchor="middle">0 then 0: 3/4</text>
+<line x1="370" y1="63" x2="450" y2="100" class="l-faint" stroke-width="1.5"/>
+<text x="412" y="75" class="t s-muted" font-size="14" font-weight="600" text-anchor="middle">0</text>
+<rect x="450" y="84" width="140" height="32" rx="6" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="520" y="105" class="t s-ink" font-size="13" text-anchor="middle">0 then 1: 0</text>
+<line x1="140" y1="150" x2="200" y2="237" class="l-other" stroke-width="2.5"/>
+<text x="150" y="212" class="t s-other" font-size="15" font-weight="600">1/4</text>
+<rect x="200" y="209" width="170" height="56" rx="8" class="f-other-soft l-other" stroke-width="1.5"/>
+<text x="285" y="231" class="ts s-other" font-size="14" text-anchor="middle" font-weight="600">first look: see 1</text>
+<text x="285" y="253" class="t s-ink" font-size="14" text-anchor="middle">now |1⟩ = (0, 1)</text>
+<line x1="370" y1="237" x2="450" y2="200" class="l-faint" stroke-width="1.5"/>
+<text x="412" y="212" class="t s-muted" font-size="14" font-weight="600" text-anchor="middle">0</text>
+<rect x="450" y="184" width="140" height="32" rx="6" class="f-panel l-faint" stroke-width="1.2"/>
+<text x="520" y="205" class="t s-ink" font-size="13" text-anchor="middle">1 then 0: 0</text>
+<line x1="370" y1="237" x2="450" y2="274" class="l-other" stroke-width="2.5"/>
+<text x="412" y="249" class="t s-other" font-size="14" font-weight="600" text-anchor="middle">1</text>
+<rect x="450" y="258" width="140" height="32" rx="6" class="f-panel l-other" stroke-width="1.2"/>
+<text x="520" y="279" class="t s-other" font-size="13" text-anchor="middle">1 then 1: 1/4</text>
+</svg>
+<figcaption>Bold paths are the ones that can happen. After seeing \(a\) the description is \(|a\rangle\), so the second look repeats \(a\) with probability 1. Leaf values multiply along the path.</figcaption>
+</figure>
+    <p>Follow the top path: the first look gives 0 with probability \(\langle 0|v\rangle = \tfrac34\); the description becomes \(|0\rangle\); the second look gives 0 with probability \(\langle 0|0\rangle = 1\). So \(\Pr(0,\text{ then }0) = \tfrac34\times 1 = \tfrac34\).</p>
+    <p><strong>The common mistake</strong> is \(\tfrac34\times\tfrac34 = \tfrac{9}{16} = 0.5625\). That would be right for <em>two separate</em> bits, each freshly described by \(v\). But we looked at the same bit twice, and after the first look \(v\) is no longer our description.</p>
+<figure>
+<svg viewBox="0 0 600 130" role="img" aria-label="Two bars: the same bit looked at twice gives 3/4 times 1 equals 0.75; two fresh bits would give 3/4 times 3/4 equals 0.5625">
+  <text x="16" y="24" class="ts s-ink" font-size="14" font-weight="600">same bit, two looks (our case)</text>
+  <rect x="16" y="34" width="400" height="26" class="f-panel"/>
+  <rect x="16" y="34" width="300" height="26" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="326" y="52" class="t s-keep" font-size="14">3/4 × 1 = 0.75</text>
+  <text x="16" y="88" class="ts s-ink" font-size="14" font-weight="600">two fresh bits (a different situation)</text>
+  <rect x="16" y="98" width="400" height="26" class="f-panel"/>
+  <rect x="16" y="98" width="225" height="26" class="f-other-soft l-other" stroke-width="1.5"/>
+  <text x="251" y="116" class="t s-other" font-size="14">3/4 × 3/4 = 0.5625</text>
+</svg>
+<figcaption>Teal: the correct answer for one bit looked at twice. Amber: what two independent fresh bits would give. The full grey track is probability 1.</figcaption>
+</figure>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 4</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting1.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 4: Measuring a probabilistic state</span><span class="se">\n</span><span class="s2">        outcome a with probability v_a; afterwards the description is |a&gt;&quot;</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s1_look</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+    <span class="c1"># one look at X: returns the index of the classical state we see</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="n">p</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s1_after</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="c1"># the description after seeing the state with index a: the standard basis vector |a&gt;</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">);</span> <span class="n">e</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">e</span>
+
+<span class="n">s1_vb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">])</span>
+<span class="n">s1_N</span> <span class="o">=</span> <span class="mi">10000</span>
+<span class="n">s1_both0</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">s1_wrong_both0</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">s1_differ</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">s1_N</span><span class="p">):</span>
+    <span class="n">s1_first</span> <span class="o">=</span> <span class="n">s1_look</span><span class="p">(</span><span class="n">s1_vb</span><span class="p">)</span>
+    <span class="n">s1_second</span> <span class="o">=</span> <span class="n">s1_look</span><span class="p">(</span><span class="n">s1_after</span><span class="p">(</span><span class="n">s1_first</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>      <span class="c1"># look again: same bit, updated description</span>
+    <span class="n">s1_both0</span> <span class="o">+=</span> <span class="p">(</span><span class="n">s1_first</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">s1_second</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">s1_differ</span> <span class="o">+=</span> <span class="p">(</span><span class="n">s1_first</span> <span class="o">!=</span> <span class="n">s1_second</span><span class="p">)</span>
+    <span class="n">s1_wrong_both0</span> <span class="o">+=</span> <span class="p">(</span><span class="n">s1_look</span><span class="p">(</span><span class="n">s1_vb</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">s1_look</span><span class="p">(</span><span class="n">s1_vb</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>   <span class="c1"># two FRESH bits (not our situation)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;after seeing 0 the description is&quot;</span><span class="p">,</span> <span class="n">s1_after</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">&quot;; after seeing 1 it is&quot;</span><span class="p">,</span> <span class="n">s1_after</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;second look differed from the first in&quot;</span><span class="p">,</span> <span class="n">s1_differ</span><span class="p">,</span> <span class="s2">&quot;of&quot;</span><span class="p">,</span> <span class="n">s1_N</span><span class="p">,</span> <span class="s2">&quot;double looks&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pr(see 0, then 0 again): exact 3/4 × 1 = </span><span class="si">{</span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">, simulated </span><span class="si">{</span><span class="n">s1_both0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s1_N</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;two independent fresh bits instead:   3/4 × 3/4 = </span><span class="si">{</span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="si">}</span><span class="s2">, simulated </span><span class="si">{</span><span class="n">s1_wrong_both0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s1_N</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># the fair coin, ordered (heads, tails): before looking (1/2, 1/2); after seeing tails |tails&gt;</span>
+<span class="n">s1_coin</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;heads&#39;</span><span class="p">,</span> <span class="s1">&#39;tails&#39;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;coin before:&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">],</span> <span class="s2">&quot;  after seeing tails:&quot;</span><span class="p">,</span> <span class="n">s1_ket</span><span class="p">(</span><span class="s1">&#39;tails&#39;</span><span class="p">,</span> <span class="n">s1_coin</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span>
+      <span class="s2">&quot;  (someone who did not look still uses [0.5, 0.5])&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 4: Measuring a probabilistic state
+        outcome a with probability v_a; afterwards the description is |a&gt;
+============================================================
+after seeing 0 the description is [1. 0.] ; after seeing 1 it is [0. 1.]
+second look differed from the first in 0 of 10000 double looks
+Pr(see 0, then 0 again): exact 3/4 × 1 = 0.75, simulated 0.7475
+two independent fresh bits instead:   3/4 × 3/4 = 0.5625, simulated 0.5644
+coin before: [0.5, 0.5]   after seeing tails: [0. 1.]   (someone who did not look still uses [0.5, 0.5])
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-5" aria-labelledby="h-step-5">
+<div class="progress"><span class="plabel">Step 5 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-5" tabindex="-1">Step 5: Why vectors at all</h2>
+
+<p class="part">Intuition</p>
+<p>A table of probabilities would hold the same numbers, so why insist on <em>vectors</em>? Because the ways descriptions combine are the operations of vectors. Suppose we are unsure even about which description applies: half the time the bit was prepared one way, half the time another. The right overall description turns out to be the average of the two vectors. Weighted sums of vectors are exactly what linear algebra handles, and the next sittings lean on the same structure.</p>
+
+<p class="part">The concrete case</p>
+<p>Every probability vector of a bit is a point \((v_0, v_1)\) in the plane. Conditions 1 and 2 of Step 2 confine it to one line segment.</p>
+<figure>
+<svg viewBox="0 0 600 400" role="img" aria-label="The probability vectors of a bit form the segment from ket 0 at (1,0) to ket 1 at (0,1). v = (3/4, 1/4) and w = ket 1 lie on it; their 50/50 mixture is marked with a question mark. (1/2, 2/3) lies above the segment and (5/4, -1/4) beyond its end.">
+<line x1="40" y1="320" x2="440" y2="320" class="l-faint" stroke-width="1"/>
+<line x1="70" y1="390" x2="70" y2="30" class="l-faint" stroke-width="1"/>
+<text x="446" y="325" class="t s-muted" font-size="14">v₀</text>
+<text x="78" y="36" class="t s-muted" font-size="14">v₁</text>
+<text x="310" y="340" class="t s-muted" font-size="13" text-anchor="middle">1</text>
+<text x="58" y="85" class="t s-muted" font-size="13" text-anchor="end">1</text>
+<text x="58" y="325" class="t s-muted" font-size="13" text-anchor="end">0</text>
+<line x1="310" y1="320" x2="70" y2="80" class="l-keep" stroke-width="5"/>
+<line x1="250" y1="260" x2="70" y2="80" class="l-gate" stroke-width="2"/>
+<circle cx="310" cy="320" r="5" class="s-keep"/>
+<text x="318" y="306" class="t s-keep" font-size="14">|0⟩ = (1, 0)</text>
+<circle cx="70" cy="80" r="6" class="s-gate"/>
+<text x="84" y="70" class="t s-gate" font-size="14">w = |1⟩ = (0, 1)</text>
+<circle cx="250" cy="260" r="6" class="s-gate"/>
+<text x="260" y="252" class="t s-gate" font-size="14">v = (3/4, 1/4)</text>
+<circle cx="160" cy="170" r="6" class="f-bg l-gate" stroke-width="2.5"/>
+<text x="150" y="192" class="t s-gate" font-size="14" text-anchor="end" font-weight="600">½v + ½w = ?</text>
+<path d="M184,154 L196,166 M184,166 L196,154" class="l-other" stroke-width="2.5"/>
+<path d="M364,374 L376,386 M364,386 L376,374" class="l-other" stroke-width="2.5"/>
+<text x="202" y="154" class="t s-other" font-size="13">(1/2, 2/3): adds to 7/6</text>
+<text x="358" y="385" class="t s-other" font-size="13" text-anchor="end">(5/4, −1/4): negative entry</text>
+<text x="420" y="150" class="ts s-keep" font-size="14">teal segment:</text>
+<text x="420" y="170" class="ts s-keep" font-size="14">v₀ + v₁ = 1</text>
+<text x="420" y="190" class="ts s-keep" font-size="14">and v₀, v₁ ≥ 0</text>
+</svg>
+<figcaption>Teal segment: all probability vectors of a bit (\(v_0+v_1=1\), both \(\ge 0\)); its ends are \(|0\rangle\) and \(|1\rangle\). Blue: the two descriptions \(v\) and \(w = |1\rangle\), the stretch between them, and their 50/50 mixture (its position is the checkpoint). Amber crosses: two columns from Step 2 that are not probability vectors.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>A <strong>mixture</strong> (or <strong>convex combination</strong>) of two probability vectors \(v\) and \(w\) with weight \(q\), where \(0\le q\le 1\), is</p>
+<div class="math-scroll">\[ u = q\,v + (1-q)\,w . \]</div>
+<p>It describes the situation “with probability \(q\) the description \(v\) applies, and with probability \(1-q\) the description \(w\) applies”.</p>
+
+<p class="part">Derivation</p>
+<ol>
+  <li><strong>One entry at a time.</strong> Fix \(a\in\Sigma\). Split \(\Pr(\mathsf{X}=a)\) by which case holds (the law of total probability):
+  <div class="math-scroll">\[ \Pr(\mathsf{X}=a) = \Pr(\text{case }v)\Pr(\mathsf{X}=a\mid\text{case }v) + \Pr(\text{case }w)\Pr(\mathsf{X}=a\mid\text{case }w) = q\,v_a + (1-q)\,w_a . \]</div></li>
+  <li><strong>Stack the entries.</strong> Writing that for every \(a\) at once is the vector equation \(u = q\,v + (1-q)\,w\).</li>
+  <li><strong>Example.</strong> \(q = \tfrac13\), \(v = (\tfrac34,\tfrac14)\), \(w = (\tfrac14,\tfrac34)\):
+  <div class="math-scroll">\[ u = \tfrac13\begin{pmatrix}3/4\\1/4\end{pmatrix} + \tfrac23\begin{pmatrix}1/4\\3/4\end{pmatrix} = \begin{pmatrix}\tfrac14 + \tfrac16\\[1mm] \tfrac1{12} + \tfrac12\end{pmatrix} = \begin{pmatrix}5/12\\7/12\end{pmatrix}. \]</div></li>
+  <li><strong>Step 3 read again.</strong> \(v = \sum_a v_a|a\rangle\) is itself a mixture: “with probability \(v_a\), \(\mathsf{X}\) is certainly \(a\)”. In the figure every point of the teal segment is a mixture of its two ends.</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li>Entries of \(u\) are \(\ge 0\): each is a sum of products of nonnegative numbers.</li>
+  <li>Entries of \(u\) add to 1: \(\sum_a u_a = q\sum_a v_a + (1-q)\sum_a w_a = q + (1-q) = 1\). So a mixture of probability vectors is always a probability vector; in the figure, a mixture of two points of the segment lies on the stretch between them and never leaves the segment.</li>
+  <li>The example: \(\tfrac5{12} + \tfrac7{12} = 1\).</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>The vector is bookkeeping for uncertainty, and the bookkeeping is <em>linear</em>: uncertainty about which description applies is handled by weighted sums. That is why the next sittings can use matrices:</p>
+<ul>
+  <li><strong>Sitting 2 (classical operations).</strong> An operation will act as \(v\mapsto Mv\) for a matrix \(M\). Because \(M(qv + (1-q)w) = qMv + (1-q)Mw\), “mix, then operate” and “operate, then mix” agree, which is what common sense demands. (The code below checks this for the NOT operation, which swaps the two entries.)</li>
+  <li><strong>Sitting 3 (quantum states).</strong> A quantum state will again be a column indexed by \(\Sigma\), written \(\sum_a \alpha_a|a\rangle\), with the same kets and bras, but its entries are complex numbers and the condition “entries add to 1” becomes “squared absolute values add to 1”.</li>
+</ul>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: a probabilistic state is a description of knowledge, and mixing descriptions is the weighted sum \(q\,v + (1-q)\,w\); this linear structure is the reason states are vectors and operations will be matrices.</p>
+
+<div class="checkpoint" data-answer="0.375" data-tol="0.002">
+  <h3>Checkpoint</h3>
+  <p>With probability \(\tfrac12\) the bit is described by \(v = (\tfrac34, \tfrac14)\), and with probability \(\tfrac12\) we know it is 1, that is \(w = |1\rangle\). What is \(\Pr(\mathsf{X} = 0)\) overall?</p>
+  <div class="cp-controls">
+    <label>Pr(X = 0) = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1/3"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(\tfrac38 = 0.375\)</strong>, and the whole mixture is \(u = (\tfrac38, \tfrac58)\).</p>
+<figure>
+<svg viewBox="0 0 600 400" role="img" aria-label="The probability vectors of a bit form the segment from ket 0 at (1,0) to ket 1 at (0,1). v = (3/4, 1/4) and w = ket 1 lie on it; their 50/50 mixture u = (3/8, 5/8) is halfway between, on the segment. (1/2, 2/3) lies above the segment and (5/4, -1/4) beyond its end.">
+<line x1="40" y1="320" x2="440" y2="320" class="l-faint" stroke-width="1"/>
+<line x1="70" y1="390" x2="70" y2="30" class="l-faint" stroke-width="1"/>
+<text x="446" y="325" class="t s-muted" font-size="14">v₀</text>
+<text x="78" y="36" class="t s-muted" font-size="14">v₁</text>
+<text x="310" y="340" class="t s-muted" font-size="13" text-anchor="middle">1</text>
+<text x="58" y="85" class="t s-muted" font-size="13" text-anchor="end">1</text>
+<text x="58" y="325" class="t s-muted" font-size="13" text-anchor="end">0</text>
+<line x1="310" y1="320" x2="70" y2="80" class="l-keep" stroke-width="5"/>
+<line x1="250" y1="260" x2="70" y2="80" class="l-gate" stroke-width="2"/>
+<circle cx="310" cy="320" r="5" class="s-keep"/>
+<text x="318" y="306" class="t s-keep" font-size="14">|0⟩ = (1, 0)</text>
+<circle cx="70" cy="80" r="6" class="s-gate"/>
+<text x="84" y="70" class="t s-gate" font-size="14">w = |1⟩ = (0, 1)</text>
+<circle cx="250" cy="260" r="6" class="s-gate"/>
+<text x="260" y="252" class="t s-gate" font-size="14">v = (3/4, 1/4)</text>
+<circle cx="160" cy="170" r="6" class="f-bg l-gate" stroke-width="2.5"/>
+<text x="150" y="192" class="t s-gate" font-size="14" text-anchor="end" font-weight="600">u = (3/8, 5/8)</text>
+<path d="M184,154 L196,166 M184,166 L196,154" class="l-other" stroke-width="2.5"/>
+<path d="M364,374 L376,386 M364,386 L376,374" class="l-other" stroke-width="2.5"/>
+<text x="202" y="154" class="t s-other" font-size="13">(1/2, 2/3): adds to 7/6</text>
+<text x="358" y="385" class="t s-other" font-size="13" text-anchor="end">(5/4, −1/4): negative entry</text>
+<text x="420" y="150" class="ts s-keep" font-size="14">teal segment:</text>
+<text x="420" y="170" class="ts s-keep" font-size="14">v₀ + v₁ = 1</text>
+<text x="420" y="190" class="ts s-keep" font-size="14">and v₀, v₁ ≥ 0</text>
+<text x="420" y="230" class="ts s-gate" font-size="14">u is halfway</text>
+<text x="420" y="250" class="ts s-gate" font-size="14">from v to w</text>
+</svg>
+<figcaption>The mixture \(u = (3/8, 5/8)\) sits halfway along the blue stretch from \(v\) to \(w = |1\rangle\), on the teal segment.</figcaption>
+</figure>
+    <div class="math-scroll">\[ u = \tfrac12\begin{pmatrix}3/4\\1/4\end{pmatrix} + \tfrac12\begin{pmatrix}0\\1\end{pmatrix} = \begin{pmatrix}3/8 + 0\\ 1/8 + 1/2\end{pmatrix} = \begin{pmatrix}3/8\\5/8\end{pmatrix}. \]</div>
+    <p>Entry 0 by the law of total probability: \(\tfrac12\cdot\tfrac34 + \tfrac12\cdot 0 = \tfrac38\). Check: \(\tfrac38+\tfrac58 = 1\). In the figure \(u\) is halfway along the blue stretch from \(v\) to \(|1\rangle\), still on the teal segment. A simulation in the code (pick the case, then look at the bit) gives about 0.374.</p>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 5</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting1.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 5: Why vectors at all</span><span class="se">\n</span><span class="s2">        a mixture of descriptions is the same mixture of vectors&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s1_mix</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
+    <span class="c1"># with probability q the description is v, with probability 1 − q it is w</span>
+    <span class="k">return</span> <span class="n">q</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">q</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+<span class="n">s1_u</span> <span class="o">=</span> <span class="n">s1_mix</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="p">[</span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(1/3)(3/4, 1/4) + (2/3)(1/4, 3/4) =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">s1_u</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;= (5/12, 7/12)?&quot;</span><span class="p">,</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s1_u</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="o">/</span><span class="mi">12</span><span class="p">,</span> <span class="mi">7</span><span class="o">/</span><span class="mi">12</span><span class="p">]),</span> <span class="s2">&quot;  probability vector?&quot;</span><span class="p">,</span> <span class="n">s1_is_prob</span><span class="p">(</span><span class="n">s1_u</span><span class="p">))</span>
+
+<span class="c1"># checkpoint: with probability 1/2 the bit is described by v = (3/4, 1/4), with 1/2 by |1&gt;</span>
+<span class="n">s1_u_cp</span> <span class="o">=</span> <span class="n">s1_mix</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(1/2)v + (1/2)|1&gt; =&quot;</span><span class="p">,</span> <span class="n">s1_u_cp</span><span class="p">,</span> <span class="s2">&quot;  probability vector?&quot;</span><span class="p">,</span> <span class="n">s1_is_prob</span><span class="p">(</span><span class="n">s1_u_cp</span><span class="p">))</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">s1_hits</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">s1_N</span><span class="p">):</span>
+    <span class="n">s1_desc</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">]</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="k">else</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>   <span class="c1"># first: which description holds</span>
+    <span class="n">s1_hits</span> <span class="o">+=</span> <span class="p">(</span><span class="n">s1_look</span><span class="p">(</span><span class="n">s1_desc</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>                          <span class="c1"># then: look at the bit</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;simulated Pr(X=0) = </span><span class="si">{</span><span class="n">s1_hits</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s1_N</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">   (exact 3/8 = </span><span class="si">{</span><span class="mi">3</span><span class="o">/</span><span class="mi">8</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+
+<span class="c1"># preview of sitting 2: NOT is the matrix that swaps the two entries.</span>
+<span class="c1"># Mixing then applying it equals applying it then mixing (linearity).</span>
+<span class="n">s1_NOT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;NOT(mix) =&quot;</span><span class="p">,</span> <span class="n">s1_NOT</span> <span class="o">@</span> <span class="n">s1_u_cp</span><span class="p">,</span> <span class="s2">&quot;  mix(NOT v, NOT |1&gt;) =&quot;</span><span class="p">,</span> <span class="n">s1_mix</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">s1_NOT</span> <span class="o">@</span> <span class="p">[</span><span class="mi">3</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">],</span> <span class="n">s1_NOT</span> <span class="o">@</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 5: Why vectors at all
+        a mixture of descriptions is the same mixture of vectors
+============================================================
+(1/3)(3/4, 1/4) + (2/3)(1/4, 3/4) = [0.4167 0.5833] = (5/12, 7/12)? True   probability vector? True
+(1/2)v + (1/2)|1&gt; = [0.375 0.625]   probability vector? True
+simulated Pr(X=0) = 0.3738   (exact 3/8 = 0.375)
+NOT(mix) = [0.625 0.375]   mix(NOT v, NOT |1&gt;) = [0.625 0.375]
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="consolidation" aria-labelledby="h-consolidation">
+<div class="progress"><span class="plabel">Consolidation</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-consolidation" tabindex="-1">Consolidation</h2>
+
+<h3>Digest of the sitting</h3>
+<ul>
+  <li>A system \(\mathsf{X}\) is specified by its classical state set \(\Sigma\): finite, nonempty, and exactly one element holds at any moment.</li>
+  <li>A probabilistic state is a probability vector \(v\) with \(v_a = \Pr(\mathsf{X}=a)\), in a fixed order of \(\Sigma\): entries \(\ge 0\) that add to 1.</li>
+  <li>Dirac notation: \(|a\rangle\) is the column with a 1 at \(a\), \(\langle a|\) the matching row, \(\langle a|b\rangle\) is 1 if \(a=b\) and 0 otherwise; hence \(v = \sum_a v_a|a\rangle\) and \(\langle a|v\rangle = v_a\).</li>
+  <li>Measuring gives \(a\) with probability \(v_a\), after which the description is \(|a\rangle\); a repeat look repeats the outcome.</li>
+  <li>Mixing descriptions is the weighted sum \(q\,v+(1-q)\,w\), still a probability vector: the linear structure the rest of the lesson builds on.</li>
+</ul>
+<p><strong>The distinction to keep:</strong> a probability vector describes <em>knowledge</em> about a system that is really in one classical state; measuring updates that knowledge to \(|a\rangle\) without changing the system.</p>
+
+<h3>Check questions</h3>
+<p>Work them by hand first. The code box below has matching fill-in variables (<code>my_1a</code>, <code>my_1b</code>, <code>my_1c</code>).</p>
+<ol type="a">
+  <li>A DNA base \(\mathsf{X}\) has \(\Sigma = \{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}\) in that order and \(v = (0.1,\ 0.4,\ ?,\ 0.3)\). Compute \(\big(\langle \mathrm{C}| + \langle \mathrm{G}|\big)\,v\).</li>
+  <li>A bit is in \(v = 0.3\,|0\rangle + 0.7\,|1\rangle\). You look, cover it, and look again, with nothing happening in between. What is the probability that the two looks give <em>different</em> results?</li>
+  <li>With probability \(\tfrac14\) a die is fair, and with probability \(\tfrac34\) it is a trick die that always shows 6. What is \(\Pr(\mathsf{X}=6)\)?</li>
+</ol>
+
+<details>
+  <summary>Answer key (open after trying)</summary>
+  <h3>(a) \(0.6\)</h3>
+  <p>First the missing entry, from “entries add to 1”: \(v_\mathrm{G} = 1 - (0.1 + 0.4 + 0.3) = 0.2\). Then each bra reads its entry: \(\langle\mathrm{C}|v\rangle = 0.4\), \(\langle\mathrm{G}|v\rangle = 0.2\), so the sum is \(0.6 = \Pr(\mathsf{X}\in\{\mathrm{C},\mathrm{G}\})\). As a single row: \(\begin{pmatrix}0&1&1&0\end{pmatrix}(0.1, 0.4, 0.2, 0.3)^{\mathsf T} = 0.6\).</p>
+
+  <h3>(b) \(0\)</h3>
+  <p>\(\Pr(\text{first } a,\ \text{second } b) = v_a\,\langle b|a\rangle\), and \(\langle b|a\rangle = 0\) whenever \(b\neq a\). So</p>
+  <div class="math-scroll">\[ \Pr(\text{differ}) = v_0\langle 1|0\rangle + v_1\langle 0|1\rangle = 0.3\cdot 0 + 0.7\cdot 0 = 0 . \]</div>
+  <p>The numbers 0.3 and 0.7 do not matter: after the first look the description is \(|0\rangle\) or \(|1\rangle\), and a ket predicts its own outcome with certainty. (The tempting answer \(2\times0.3\times0.7 = 0.42\) treats the two looks as two fresh bits.)</p>
+
+  <h3>(c) \(\tfrac{19}{24} \approx 0.792\)</h3>
+  <p>The fair die is \(f = \tfrac16(|1\rangle+\dots+|6\rangle)\), the trick die is \(|6\rangle\). The mixture is \(u = \tfrac14 f + \tfrac34|6\rangle\), and its entry 6 is</p>
+  <div class="math-scroll">\[ u_6 = \tfrac14\cdot\tfrac16 + \tfrac34\cdot 1 = \tfrac{1}{24} + \tfrac{18}{24} = \tfrac{19}{24} \approx 0.7917 . \]</div>
+  <p>Check: each other face has \(\tfrac14\cdot\tfrac16 = \tfrac1{24}\), and \(5\cdot\tfrac1{24} + \tfrac{19}{24} = 1\).</p>
+</details>
+
+<details class="codeblock" open><summary><span class="code-tag">Python</span> Check questions in code (fill in your answers, then run)</summary><p class="code-note">Replace each <code>None</code> with your answer (a number or a fraction such as <code>5/12</code>) and run. Set the <code>SHOW_ANSWERS_1</code> switch to <code>True</code> to print the key.</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 1 CHECK QUESTIONS</span>
+<span class="c1">#   (a) A DNA base X with Σ = {A, C, G, T} in that order and</span>
+<span class="c1">#       v = (0.1, 0.4, ?, 0.3). Compute (&lt;C| + &lt;G|) v.</span>
+<span class="c1">#   (b) A bit in v = 0.3|0&gt; + 0.7|1&gt;. You look, cover it, and look again</span>
+<span class="c1">#       (nothing happens in between). Probability the two looks DIFFER?</span>
+<span class="c1">#   (c) With probability 1/4 a die is fair, with probability 3/4 it is a</span>
+<span class="c1">#       trick die that always shows 6. Pr(X = 6)?</span>
+<span class="c1"># Replace each None with your answer, then run.</span>
+<span class="c1"># ============================================================</span>
+<span class="n">my_1a</span> <span class="o">=</span> <span class="kc">None</span>        <span class="c1"># a number, e.g. 0.25</span>
+<span class="n">my_1b</span> <span class="o">=</span> <span class="kc">None</span>        <span class="c1"># a number, e.g. 0.25</span>
+<span class="n">my_1c</span> <span class="o">=</span> <span class="kc">None</span>        <span class="c1"># a number or fraction, e.g. 5/12</span>
+<span class="n">SHOW_ANSWERS_1</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s1_check</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">mine</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">mine</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;: not answered&quot;</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">key</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="mf">5e-3</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="s2">&quot;correct&quot;</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">&quot;not yet, try again&quot;</span><span class="p">)</span>
+
+<span class="n">s1_DNA</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="s1">&#39;T&#39;</span><span class="p">]</span>
+<span class="n">s1_vD</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="o">+</span> <span class="mf">0.3</span><span class="p">),</span> <span class="mf">0.3</span><span class="p">])</span>
+<span class="n">s1_key_a</span> <span class="o">=</span> <span class="p">((</span><span class="n">s1_bra</span><span class="p">(</span><span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="n">s1_DNA</span><span class="p">)</span> <span class="o">+</span> <span class="n">s1_bra</span><span class="p">(</span><span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="n">s1_DNA</span><span class="p">))</span> <span class="o">@</span> <span class="n">s1_vD</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">s1_v2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">])</span>
+<span class="n">s1_key_b</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s1_v2</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">*</span> <span class="n">s1_after</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[</span><span class="n">b</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span> <span class="o">!=</span> <span class="n">b</span><span class="p">)</span>
+<span class="n">s1_key_c</span> <span class="o">=</span> <span class="n">s1_mix</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">6</span><span class="p">),</span> <span class="n">s1_ket</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())[</span><span class="mi">5</span><span class="p">]</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Checking your sitting 1 answers&quot;</span><span class="p">)</span>
+<span class="n">s1_check</span><span class="p">(</span><span class="s2">&quot;(a)&quot;</span><span class="p">,</span> <span class="n">my_1a</span><span class="p">,</span> <span class="n">s1_key_a</span><span class="p">)</span>
+<span class="n">s1_check</span><span class="p">(</span><span class="s2">&quot;(b)&quot;</span><span class="p">,</span> <span class="n">my_1b</span><span class="p">,</span> <span class="n">s1_key_b</span><span class="p">)</span>
+<span class="n">s1_check</span><span class="p">(</span><span class="s2">&quot;(c)&quot;</span><span class="p">,</span> <span class="n">my_1c</span><span class="p">,</span> <span class="n">s1_key_c</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">SHOW_ANSWERS_1</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">ANSWER KEY&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(a) missing G entry = 1 − (0.1 + 0.4 + 0.3) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s1_vD</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    (&lt;C| + &lt;G|) v = v_C + v_G = 0.4 + 0.2 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s1_key_a</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; = Pr(X is C or G)&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(b) Pr(first a, second b) = v_a × &lt;b|a&gt;, and &lt;b|a&gt; = 0 when b ≠ a,&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    so Pr(differ) = 0.3 × 0 + 0.7 × 0 =&quot;</span><span class="p">,</span> <span class="n">s1_key_b</span><span class="p">,</span> <span class="s2">&quot; (the second look repeats the first)&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(c) mixture (1/4)(1/6, ..., 1/6) + (3/4)|6&gt;: entry 6 = 1/24 + 18/24 = 19/24 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s1_key_c</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    whole vector:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">s1_mix</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">6</span><span class="p">),</span> <span class="n">s1_ket</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">s1_die</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()),</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Checking your sitting 1 answers
+============================================================
+(a) : not answered
+(b) : not answered
+(c) : not answered
+</pre></details></details>
+
+<h3>Next</h3>
+<p><strong>Next (<a href="sitting2_classical_operations.html">Sitting 2: Classical operations</a>):</strong> what we can <em>do</em> to a classical system. The four functions on a bit become matrices acting on probability vectors, built from the outer products \(|a\rangle\langle b|\) whose shape we met in Step 3.</p>
+
+<p class="sub" style="margin-top:40px">Source: John Watrous, <em>Basics of quantum information</em>, Lesson 1 “Single systems” (Introduction; Classical information: “Classical states and probability vectors” and “Measuring probabilistic states”), IBM Quantum Learning. Explanations, diagrams, worked numbers and code on this page are written for this course. Back to the <a href="index.html">Lesson 01 course</a>.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var panels = Array.prototype.slice.call(document.querySelectorAll('section.step'));
+    if (panels.length < 2) return;
+    var LAST = panels.length - 1;            /* the consolidation panel */
+    var KEY = 'lesson01-sitting1-progress-v1';
+    var unlocked = 0, current = 0;           /* unlocked = highest panel index the learner may open */
+
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved.u === 'number' && typeof saved.c === 'number') {
+        unlocked = Math.max(0, Math.min(LAST, Math.floor(saved.u)));
+        current = Math.max(0, Math.min(unlocked, Math.floor(saved.c)));
+      }
+    } catch (e) {}
+    function save() {
+      try { window.localStorage.setItem(KEY, JSON.stringify({ u: unlocked, c: current })); } catch (e) {}
+    }
+
+    /* small arithmetic parser: numbers, + - * /, parentheses, √ or sqrt */
+    function evaluate(raw) {
+      var s = String(raw).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·]/g, '*')
+                         .replace(/sqrt/g, '√').replace(/\s+/g, '').replace(/°$/, '');
+      if (!s) return null;
+      var i = 0;
+      function peek() { return s.charAt(i); }
+      function num() {
+        var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+        if (!m) throw new Error('bad');
+        i += m[0].length; return parseFloat(m[0]);
+      }
+      function factor() {
+        var c = peek();
+        if (c === '+') { i++; return factor(); }
+        if (c === '-') { i++; return -factor(); }
+        if (c === '√') { i++; return Math.sqrt(factor()); }
+        if (c === '(') { i++; var v = expr(); if (peek() !== ')') throw new Error('bad'); i++; return v; }
+        return num();
+      }
+      function term() {
+        var v = factor();
+        for (;;) {
+          var c = peek();
+          if (c === '*' || c === '/') { i++; var w = factor(); v = (c === '*') ? v * w : v / w; }
+          else if (c === '√' || c === '(') { v = v * factor(); }
+          else return v;
+        }
+      }
+      function expr() {
+        var v = term();
+        for (;;) {
+          var c = peek();
+          if (c === '+' || c === '-') { i++; var w = term(); v = (c === '+') ? v + w : v - w; }
+          else return v;
+        }
+      }
+      try { var v = expr(); return (i === s.length && isFinite(v)) ? v : null; } catch (e) { return null; }
+    }
+
+    /* progress dots and Back / Next controls in every panel */
+    panels.forEach(function (panel, idx) {
+      var dots = panel.querySelector('.dots');
+      if (dots) {
+        panels.forEach(function (_, j) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot' + (j === LAST ? ' final' : '');
+          b.setAttribute('data-go', String(j));
+          b.setAttribute('aria-label', j === LAST ? 'Consolidation' : 'Step ' + (j + 1));
+          b.addEventListener('click', function () { go(j, true); });
+          dots.appendChild(b);
+        });
+      }
+      var nav = document.createElement('div');
+      nav.className = 'stepnav';
+      nav.innerHTML = '<button type="button" class="btn quiet nav-back">← Back</button>' +
+                      '<span class="nav-status" aria-live="polite"></span>' +
+                      (idx < LAST ? '<button type="button" class="btn nav-next">' +
+                        (idx === LAST - 1 ? 'Go to consolidation →' : 'Next step →') + '</button>' : '');
+      panel.appendChild(nav);
+      nav.querySelector('.nav-back').addEventListener('click', function () { go(idx - 1, true); });
+      var nx = nav.querySelector('.nav-next');
+      if (nx) nx.addEventListener('click', function () { go(idx + 1, true); });
+    });
+
+    /* checkpoints: committing (a typed answer or "I've tried it") unlocks the next panel */
+    Array.prototype.slice.call(document.querySelectorAll('.checkpoint')).forEach(function (cp) {
+      var panel = cp.closest('section.step');
+      var idx = panels.indexOf(panel);
+      var input = cp.querySelector('.cp-input');
+      var fb = cp.querySelector('.cp-feedback');
+      var target = parseFloat(cp.getAttribute('data-answer'));
+      var tol = parseFloat(cp.getAttribute('data-tol') || '0.005');
+      var alts = (cp.getAttribute('data-alt') || '').split('|').filter(Boolean).map(function (a) {
+        return a.toLowerCase().replace(/\s+/g, '');
+      });
+      function say(text, cls) { fb.textContent = text; fb.className = 'cp-feedback' + (cls ? ' ' + cls : ''); }
+      cp.querySelector('.cp-check').addEventListener('click', function () {
+        var raw = input.value;
+        var key = raw.toLowerCase().replace(/\s+/g, '').replace(/−/g, '-');
+        var ok;
+        if (alts.indexOf(key) !== -1) { ok = true; }
+        else {
+          var v = evaluate(raw);
+          if (v === null) {
+            say('Type a number (for example 0.5, 1/2, -1 or (2+√3)/4), or press “I’ve tried it”.', '');
+            return;
+          }
+          ok = Math.abs(v - target) <= tol;
+        }
+        if (ok) say('Correct. Open the working below to compare your reasoning; the next step is now open.', 'ok');
+        else say('Not yet. Your answer is recorded and the next step is open, but first open the working below to see where it differs.', 'no');
+        commit(idx);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); cp.querySelector('.cp-check').click(); }
+      });
+      cp.querySelector('.cp-tried').addEventListener('click', function () {
+        say('Noted. Open the working below and compare it with what you wrote; the next step is now open.', '');
+        commit(idx);
+      });
+    });
+
+    function commit(idx) {
+      if (unlocked < idx + 1) unlocked = Math.min(LAST, idx + 1);
+      save(); render();
+    }
+
+    function go(j, user) {
+      if (j < 0 || j > unlocked || j > LAST) return;
+      current = j; save(); render();
+      if (user) {
+        var top = panels[j].getBoundingClientRect().top + window.pageYOffset - 8;
+        window.scrollTo(0, Math.max(0, top));
+        var h = panels[j].querySelector('h2');
+        if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+      }
+    }
+
+    function render() {
+      panels.forEach(function (panel, idx) {
+        panel.classList.toggle('is-current', idx === current);
+        Array.prototype.slice.call(panel.querySelectorAll('.dot')).forEach(function (d) {
+          var j = parseInt(d.getAttribute('data-go'), 10);
+          d.classList.toggle('is-here', j === current);
+          d.classList.toggle('is-open', j <= unlocked);
+          d.disabled = j > unlocked;
+          if (j === current) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+        });
+        var back = panel.querySelector('.nav-back');
+        if (back) back.disabled = idx === 0;
+        var nx = panel.querySelector('.nav-next');
+        if (nx) nx.disabled = idx >= unlocked;
+        var st = panel.querySelector('.nav-status');
+        if (st) {
+          st.textContent = (idx < LAST && idx >= unlocked)
+            ? 'Answer the checkpoint, or press “I’ve tried it”, to open the next step.'
+            : (idx === LAST ? 'All five steps done.' : '');
+        }
+      });
+    }
+
+    render();
+    root.classList.add('paced');
+  } catch (err) {
+    root.classList.remove('paced');   /* fall back to showing every step */
+  }
+})();
+</script>
+
+<script id="code-copy">
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.copy-code'); if (!b) return;
+  var t = b.parentNode.querySelector('pre.hl').innerText;
+  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); };
+  try { navigator.clipboard.writeText(t).then(done, done); } catch (err) { done(); }
+});
+</script>
+</body>
+</html>

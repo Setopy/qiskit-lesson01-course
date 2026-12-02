@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01 · Sitting 5</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #f1efe9; --ink: #1c1d21; --muted: #5d6068; --rule: #d9d5cc;
+    --keep: #0f766e; --keep-soft: #d5efeb;      /* teal: outcome 0 / kept part / Π0 */
+    --other: #b45309; --other-soft: #f8e5cf;    /* amber: outcome 1 / Π1 */
+    --gate: #2557c7; --gate-soft: #e3eafb;      /* blue: gates and given state */
+    --faint: #b8b4aa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+      --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+      --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+    --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+    --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font: 600 1.9rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 6px; }
+  h2 { font: 600 1.35rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 44px 0 10px;
+       padding-top: 14px; border-top: 1px solid var(--rule); }
+  h3 { font: 600 1.08rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 26px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  p, li { overflow-wrap: anywhere; }
+  code { font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel);
+         padding: 1px 4px; border-radius: 4px; }
+  .box { background: var(--panel); border-left: 4px solid var(--gate); padding: 10px 14px; margin: 16px 0;
+         border-radius: 0 6px 6px 0; }
+  .box.keep { border-left-color: var(--keep); }
+  .box.other { border-left-color: var(--other); }
+  .takeaway { font-style: italic; }
+  .math-scroll { overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 20px 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tbl { overflow-x: auto; }
+  details { background: var(--panel); border-radius: 6px; padding: 10px 14px; margin-top: 14px; }
+  summary { cursor: pointer; font: 600 1rem system-ui, -apple-system, sans-serif; }
+  ol.steps li, ul li { margin: 4px 0; }
+  /* SVG classes: colours come from the tokens above */
+  .s-ink { fill: var(--ink); } .s-muted { fill: var(--muted); }
+  .s-keep { fill: var(--keep); } .s-other { fill: var(--other); } .s-gate { fill: var(--gate); }
+  .f-bg { fill: var(--bg); } .f-panel { fill: var(--panel); }
+  .f-keep-soft { fill: var(--keep-soft); } .f-other-soft { fill: var(--other-soft); } .f-gate-soft { fill: var(--gate-soft); }
+  .l-ink { stroke: var(--ink); fill: none; } .l-faint { stroke: var(--faint); fill: none; }
+  .l-keep { stroke: var(--keep); fill: none; } .l-other { stroke: var(--other); fill: none; }
+  .l-gate { stroke: var(--gate); fill: none; } .l-muted { stroke: var(--muted); fill: none; }
+  .t { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .ts { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* ---------- paced steps ---------- */
+  section.step { margin-top: 44px; padding-top: 10px; border-top: 2px solid var(--rule); }
+  section.step > h2 { border-top: 0; margin-top: 4px; padding-top: 0; }
+  .part { font: 600 0.78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.06em;
+          text-transform: uppercase; color: var(--muted); margin: 28px 0 4px; }
+  .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+              font: 600 0.9rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .dots { display: none; flex-wrap: wrap; gap: 2px; }
+  .dot { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer;
+         display: inline-flex; align-items: center; justify-content: center; }
+  .dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+                 border: 2px solid var(--faint); background: transparent; }
+  .dot.final::before { border-radius: 3px; }
+  .dot.is-open::before { border-color: var(--keep); background: var(--keep-soft); }
+  .dot.is-here::before { border-color: var(--keep); background: var(--keep); }
+  .dot:disabled { cursor: default; }
+  .dot:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; border-radius: 4px; }
+  .checkpoint { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--other);
+                border-radius: 0 8px 8px 0; padding: 4px 16px 14px; margin: 30px 0 10px; }
+  .checkpoint > h3 { margin-top: 14px; }
+  .checkpoint details { background: var(--bg); }
+  .cp-controls { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px;
+                 font: 0.95rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-controls label { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cp-input { width: 9.5em; font: 1rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 5px 8px;
+              background: var(--bg); color: var(--ink); border: 1px solid var(--faint); border-radius: 6px; }
+  .btn { font: 600 0.92rem system-ui, -apple-system, "Segoe UI", sans-serif; padding: 6px 12px; border-radius: 6px;
+         border: 1px solid var(--gate); background: var(--gate-soft); color: var(--ink); cursor: pointer; }
+  .btn.quiet { background: transparent; border-color: var(--faint); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn:focus-visible, .cp-input:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; }
+  .cp-feedback { min-height: 1.2em; margin: 6px 0 0; font: 0.95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-feedback.ok { color: var(--keep); } .cp-feedback.no { color: var(--other); }
+  .stepnav { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+             margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .nav-status { flex: 1 1 200px; color: var(--muted); font: 0.9rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .paced-only { display: none; }
+  .paced .paced-only { display: block; }
+  .paced .dots { display: inline-flex; }
+  .paced .cp-controls, .paced .stepnav { display: flex; }
+  .paced section.step { display: none; border-top: 0; margin-top: 28px; }
+  .paced section.step.is-current { display: block; }
+</style>
+<style>mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}mjx-assistive-mml{max-width:100%!important}</style>
+
+<style id="code-blocks">
+details.codeblock { margin: 18px 0 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+details.codeblock > summary { cursor: pointer; padding: 10px 14px; font: 600 0.92rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-tag { display: inline-block; font-size: 0.72rem; letter-spacing: .02em; padding: 2px 7px; border-radius: 6px; margin-right: 6px;
+  background: var(--gate-soft); color: var(--gate); }
+.code-note { margin: 0 14px 8px; font-size: 0.85rem; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-wrap { position: relative; margin: 0 10px 10px; }
+pre.hl { margin: 0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; max-width: 100%;
+  font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #ffffff; border: 1px solid var(--rule); }
+pre.hl code { font: inherit; background: none; border: 0; padding: 0; }
+.copy-code { position: absolute; top: 6px; right: 6px; font: 0.75rem -apple-system, sans-serif; padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+details.code-out { margin: 0 10px 12px; }
+details.code-out > summary { cursor: pointer; font: 0.85rem -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); padding: 4px 2px; }
+pre.out { margin: 6px 0; padding: 10px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto;
+  font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; border-radius: 0; }
+div.out-math { margin: 6px 0; padding: 4px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f8f8f8; }
+.hl .c { color: #3D7B7B; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #008000; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #9C6500 } /* Comment.Preproc */
+.hl .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.hl .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #E40000 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #008400 } /* Generic.Inserted */
+.hl .go { color: #717171 } /* Generic.Output */
+.hl .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #008000 } /* Keyword.Pseudo */
+.hl .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #B00040 } /* Keyword.Type */
+.hl .m { color: #666 } /* Literal.Number */
+.hl .s { color: #BA2121 } /* Literal.String */
+.hl .na { color: #687822 } /* Name.Attribute */
+.hl .nb { color: #008000 } /* Name.Builtin */
+.hl .nc { color: #00F; font-weight: bold } /* Name.Class */
+.hl .no { color: #800 } /* Name.Constant */
+.hl .nd { color: #A2F } /* Name.Decorator */
+.hl .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #00F } /* Name.Function */
+.hl .nl { color: #767600 } /* Name.Label */
+.hl .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #19177C } /* Name.Variable */
+.hl .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #666 } /* Literal.Number.Bin */
+.hl .mf { color: #666 } /* Literal.Number.Float */
+.hl .mh { color: #666 } /* Literal.Number.Hex */
+.hl .mi { color: #666 } /* Literal.Number.Integer */
+.hl .mo { color: #666 } /* Literal.Number.Oct */
+.hl .sa { color: #BA2121 } /* Literal.String.Affix */
+.hl .sb { color: #BA2121 } /* Literal.String.Backtick */
+.hl .sc { color: #BA2121 } /* Literal.String.Char */
+.hl .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.hl .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #BA2121 } /* Literal.String.Double */
+.hl .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.hl .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.hl .sx { color: #008000 } /* Literal.String.Other */
+.hl .sr { color: #A45A77 } /* Literal.String.Regex */
+.hl .s1 { color: #BA2121 } /* Literal.String.Single */
+.hl .ss { color: #19177C } /* Literal.String.Symbol */
+.hl .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #00F } /* Name.Function.Magic */
+.hl .vc { color: #19177C } /* Name.Variable.Class */
+.hl .vg { color: #19177C } /* Name.Variable.Global */
+.hl .vi { color: #19177C } /* Name.Variable.Instance */
+.hl .vm { color: #19177C } /* Name.Variable.Magic */
+.hl .il { color: #666 } /* Literal.Number.Integer.Long */
+.hl { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .hl .hll { background-color: #49483e }
+:root:not([data-theme="light"]) .hl { background: #272822; color: #F8F8F2 }
+:root:not([data-theme="light"]) .hl .c { color: #959077 } /* Comment */
+:root:not([data-theme="light"]) .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root:not([data-theme="light"]) .hl .esc { color: #F8F8F2 } /* Escape */
+:root:not([data-theme="light"]) .hl .g { color: #F8F8F2 } /* Generic */
+:root:not([data-theme="light"]) .hl .k { color: #66D9EF } /* Keyword */
+:root:not([data-theme="light"]) .hl .l { color: #AE81FF } /* Literal */
+:root:not([data-theme="light"]) .hl .n { color: #F8F8F2 } /* Name */
+:root:not([data-theme="light"]) .hl .o { color: #FF4689 } /* Operator */
+:root:not([data-theme="light"]) .hl .x { color: #F8F8F2 } /* Other */
+:root:not([data-theme="light"]) .hl .p { color: #F8F8F2 } /* Punctuation */
+:root:not([data-theme="light"]) .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .hl .cm { color: #959077 } /* Comment.Multiline */
+:root:not([data-theme="light"]) .hl .cp { color: #959077 } /* Comment.Preproc */
+:root:not([data-theme="light"]) .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .hl .c1 { color: #959077 } /* Comment.Single */
+:root:not([data-theme="light"]) .hl .cs { color: #959077 } /* Comment.Special */
+:root:not([data-theme="light"]) .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root:not([data-theme="light"]) .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root:not([data-theme="light"]) .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root:not([data-theme="light"]) .hl .go { color: #66D9EF } /* Generic.Output */
+:root:not([data-theme="light"]) .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root:not([data-theme="light"]) .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .hl .gu { color: #959077 } /* Generic.Subheading */
+:root:not([data-theme="light"]) .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root:not([data-theme="light"]) .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root:not([data-theme="light"]) .hl .m { color: #AE81FF } /* Literal.Number */
+:root:not([data-theme="light"]) .hl .s { color: #E6DB74 } /* Literal.String */
+:root:not([data-theme="light"]) .hl .na { color: #A6E22E } /* Name.Attribute */
+:root:not([data-theme="light"]) .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root:not([data-theme="light"]) .hl .nc { color: #A6E22E } /* Name.Class */
+:root:not([data-theme="light"]) .hl .no { color: #66D9EF } /* Name.Constant */
+:root:not([data-theme="light"]) .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root:not([data-theme="light"]) .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root:not([data-theme="light"]) .hl .ne { color: #A6E22E } /* Name.Exception */
+:root:not([data-theme="light"]) .hl .nf { color: #A6E22E } /* Name.Function */
+:root:not([data-theme="light"]) .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root:not([data-theme="light"]) .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root:not([data-theme="light"]) .hl .nx { color: #A6E22E } /* Name.Other */
+:root:not([data-theme="light"]) .hl .py { color: #F8F8F2 } /* Name.Property */
+:root:not([data-theme="light"]) .hl .nt { color: #FF4689 } /* Name.Tag */
+:root:not([data-theme="light"]) .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root:not([data-theme="light"]) .hl .ow { color: #FF4689 } /* Operator.Word */
+:root:not([data-theme="light"]) .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root:not([data-theme="light"]) .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root:not([data-theme="light"]) .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root:not([data-theme="light"]) .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root:not([data-theme="light"]) .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .hl .hll { background-color: #49483e }
+:root[data-theme="dark"] .hl { background: #272822; color: #F8F8F2 }
+:root[data-theme="dark"] .hl .c { color: #959077 } /* Comment */
+:root[data-theme="dark"] .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root[data-theme="dark"] .hl .esc { color: #F8F8F2 } /* Escape */
+:root[data-theme="dark"] .hl .g { color: #F8F8F2 } /* Generic */
+:root[data-theme="dark"] .hl .k { color: #66D9EF } /* Keyword */
+:root[data-theme="dark"] .hl .l { color: #AE81FF } /* Literal */
+:root[data-theme="dark"] .hl .n { color: #F8F8F2 } /* Name */
+:root[data-theme="dark"] .hl .o { color: #FF4689 } /* Operator */
+:root[data-theme="dark"] .hl .x { color: #F8F8F2 } /* Other */
+:root[data-theme="dark"] .hl .p { color: #F8F8F2 } /* Punctuation */
+:root[data-theme="dark"] .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root[data-theme="dark"] .hl .cm { color: #959077 } /* Comment.Multiline */
+:root[data-theme="dark"] .hl .cp { color: #959077 } /* Comment.Preproc */
+:root[data-theme="dark"] .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root[data-theme="dark"] .hl .c1 { color: #959077 } /* Comment.Single */
+:root[data-theme="dark"] .hl .cs { color: #959077 } /* Comment.Special */
+:root[data-theme="dark"] .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root[data-theme="dark"] .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root[data-theme="dark"] .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root[data-theme="dark"] .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root[data-theme="dark"] .hl .go { color: #66D9EF } /* Generic.Output */
+:root[data-theme="dark"] .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root[data-theme="dark"] .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .hl .gu { color: #959077 } /* Generic.Subheading */
+:root[data-theme="dark"] .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root[data-theme="dark"] .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root[data-theme="dark"] .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root[data-theme="dark"] .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root[data-theme="dark"] .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root[data-theme="dark"] .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root[data-theme="dark"] .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root[data-theme="dark"] .hl .m { color: #AE81FF } /* Literal.Number */
+:root[data-theme="dark"] .hl .s { color: #E6DB74 } /* Literal.String */
+:root[data-theme="dark"] .hl .na { color: #A6E22E } /* Name.Attribute */
+:root[data-theme="dark"] .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root[data-theme="dark"] .hl .nc { color: #A6E22E } /* Name.Class */
+:root[data-theme="dark"] .hl .no { color: #66D9EF } /* Name.Constant */
+:root[data-theme="dark"] .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root[data-theme="dark"] .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root[data-theme="dark"] .hl .ne { color: #A6E22E } /* Name.Exception */
+:root[data-theme="dark"] .hl .nf { color: #A6E22E } /* Name.Function */
+:root[data-theme="dark"] .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root[data-theme="dark"] .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root[data-theme="dark"] .hl .nx { color: #A6E22E } /* Name.Other */
+:root[data-theme="dark"] .hl .py { color: #F8F8F2 } /* Name.Property */
+:root[data-theme="dark"] .hl .nt { color: #FF4689 } /* Name.Tag */
+:root[data-theme="dark"] .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root[data-theme="dark"] .hl .ow { color: #FF4689 } /* Operator.Word */
+:root[data-theme="dark"] .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root[data-theme="dark"] .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root[data-theme="dark"] .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root[data-theme="dark"] .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root[data-theme="dark"] .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root[data-theme="dark"] .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root[data-theme="dark"] .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root[data-theme="dark"] .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root[data-theme="dark"] .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root[data-theme="dark"] .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root[data-theme="dark"] .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root[data-theme="dark"] .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root[data-theme="dark"] .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root[data-theme="dark"] .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root[data-theme="dark"] .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root[data-theme="dark"] .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root[data-theme="dark"] .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root[data-theme="dark"] .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+</style>
+<style>
+  a { color: var(--gate); }
+  .crumbs { font: 0.9rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 14px; color: var(--muted); }
+  .source { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 0.92rem; }
+</style>
+
+</head>
+<body>
+<main>
+
+<p class="crumbs"><a href="index.html">Lesson 01 course</a> · <a href="sitting4_quantum_measurements.html">← Sitting 4: Measuring quantum states</a></p>
+<h1>Sitting 5: Unitary operations</h1>
+<p class="sub">Lesson 01 (Watrous, “Single systems”), section “Unitary operations” (examples on qubits, compositions, larger systems), with the Qiskit sections “Perform operations with Operator and Statevector” and “A preview of quantum circuits”. Ends with a recap of the whole lesson.</p>
+
+<div class="box">
+  <strong>Where we stopped.</strong> Sitting 4 left a puzzle. Measuring \(|+\rangle\) or \(|-\rangle\) in the standard basis gives 0 or 1 with probability \(\tfrac12\) each, so the measurement cannot tell them apart. If that were the whole story, a quantum state would be no more than a probability vector in disguise. This sitting shows the missing piece: the <em>operations</em> allowed on quantum states differ from the classical ones, and one of them separates \(|+\rangle\) from \(|-\rangle\) perfectly.
+</div>
+
+<h3>Where we are going</h3>
+<p>The question for the sitting: <em>which matrices may act on a quantum state vector, and what can they do that a stochastic matrix cannot?</em> Six steps, one idea each:</p>
+<ol class="steps">
+  <li><strong>What a unitary is.</strong> \(U^\dagger U = \mathbb{I}\), and why exactly these matrices keep every state a unit vector.</li>
+  <li><strong>The Pauli operations.</strong> \(\mathbb{I}, X, Y, Z\): the NOT and the phase flip.</li>
+  <li><strong>The Hadamard operation.</strong> It swaps \(|0\rangle \leftrightarrow |+\rangle\) and \(|1\rangle \leftrightarrow |-\rangle\), which solves sitting 4's puzzle.</li>
+  <li><strong>Phase operations.</strong> \(P_\theta\), with \(S\) and \(T\), their daggers, and \(T^2 = S\).</li>
+  <li><strong>Composing operations.</strong> “First \(U\), then \(V\)” is \(VU\); \(R = HSH\) is a square root of NOT; the same in a Qiskit circuit.</li>
+  <li><strong>Larger systems, and the whole lesson.</strong> Permutations and the \(4\times4\) Fourier matrix; then a map of Lesson 01 and its classical ↔ quantum parallels.</li>
+</ol>
+
+<h3>What we need from earlier sittings</h3>
+<ul>
+  <li>A <strong>quantum state vector</strong> is a column vector of complex numbers indexed by the classical state set \(\Sigma\) with Euclidean norm 1: \(\|\,|\psi\rangle\| = \sqrt{\sum_a |\alpha_a|^2} = 1\) (sitting 3).</li>
+  <li>\(\langle\psi|\) is the <strong>conjugate transpose</strong> of \(|\psi\rangle\), so \(\langle\psi|\psi\rangle = \|\,|\psi\rangle\|^2\).</li>
+  <li>A <strong>stochastic matrix</strong> (non-negative entries, every column adds to 1) is exactly a matrix that sends every probability vector to a probability vector (sitting 2).</li>
+  <li><strong>Order of composition:</strong> applying \(M_1\) and then \(M_2\) to \(u\) gives \(M_2(M_1u) = (M_2M_1)u\). The operation done last is written leftmost (sitting 2).</li>
+  <li>The states \(|\pm\rangle = \tfrac{1}{\sqrt2}(|0\rangle \pm |1\rangle)\) and \(|{\pm i}\rangle = \tfrac{1}{\sqrt2}(|0\rangle \pm i|1\rangle)\) (sitting 3).</li>
+</ul>
+
+<div class="box keep paced-only">
+  <strong>How this page works.</strong> You see one step at a time. Each step ends with a checkpoint: predict the answer, then type it and press <em>Check</em> (or work it on paper and press <em>I've tried it</em>). That opens the next step. The working stays folded until you open it. You can go back to any earlier step with <em>Back</em> or the dots.
+</div>
+
+<!-- ======================================================= -->
+<section class="step" id="step-1" aria-labelledby="h-step-1">
+<div class="progress"><span class="plabel">Step 1 of 6</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-1" tabindex="-1">Step 1: What makes a matrix unitary</h2>
+
+<p class="part">Intuition</p>
+<p>A quantum state is a vector of length exactly 1. Whatever we do to the system, the result must again be a quantum state, so an allowed operation must never stretch or shrink any vector. In the real plane, the length-keeping linear maps are the rotations and reflections: they move vectors around the unit circle but never off it. <strong>Unitary</strong> matrices are the complex version of exactly that.</p>
+<p>The classical story had the same shape. Stochastic matrices were the matrices that always turn probability vectors into probability vectors. Unitary matrices are the matrices that always turn unit vectors into unit vectors.</p>
+
+<p class="part">The concrete case</p>
+<p>Compare two real \(2\times2\) matrices acting on the plane spanned by \(|0\rangle\) and \(|1\rangle\): the Hadamard matrix \(H = \tfrac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\) (step 3 studies it) and a “shear” \(K = \begin{pmatrix}1&1\\0&1\end{pmatrix}\). The image of \(|0\rangle\) is the first column, the image of \(|1\rangle\) the second.</p>
+
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-label="Left: H sends |0> to |+> and |1> to |->, both on the unit circle. Right: the shear K keeps |0> but sends |1> to (1,1), of length 1.414, outside the unit circle.">
+  <defs>
+    <marker id="s5a-keep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-keep"/></marker>
+    <marker id="s5a-other" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-other"/></marker>
+    <marker id="s5a-faint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-muted"/></marker>
+  </defs>
+  <text x="160" y="24" class="ts s-ink" font-size="15" font-weight="600" text-anchor="middle">H: stays on the circle</text>
+  <text x="480" y="24" class="ts s-ink" font-size="15" font-weight="600" text-anchor="middle">K (shear): leaves it</text>
+  <!-- left panel -->
+  <line x1="30" y1="180" x2="295" y2="180" class="l-faint" stroke-width="1"/>
+  <line x1="160" y1="45" x2="160" y2="315" class="l-faint" stroke-width="1"/>
+  <circle cx="160" cy="180" r="110" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="160" y1="180" x2="270" y2="180" class="l-muted" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#s5a-faint)"/>
+  <line x1="160" y1="180" x2="160" y2="70" class="l-muted" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#s5a-faint)"/>
+  <text x="274" y="198" class="t s-muted" font-size="13">|0⟩</text>
+  <text x="128" y="70" class="t s-muted" font-size="13">|1⟩</text>
+  <line x1="160" y1="180" x2="237.8" y2="102.2" class="l-keep" stroke-width="3" marker-end="url(#s5a-keep)"/>
+  <line x1="160" y1="180" x2="237.8" y2="257.8" class="l-other" stroke-width="3" marker-end="url(#s5a-other)"/>
+  <text x="243" y="98" class="t s-keep" font-size="14">H|0⟩ = |+⟩</text>
+  <text x="243" y="272" class="t s-other" font-size="14">H|1⟩ = |−⟩</text>
+  <text x="40" y="310" class="ts s-muted" font-size="13">lengths 1 and 1</text>
+  <!-- right panel -->
+  <line x1="350" y1="180" x2="615" y2="180" class="l-faint" stroke-width="1"/>
+  <line x1="480" y1="45" x2="480" y2="315" class="l-faint" stroke-width="1"/>
+  <circle cx="480" cy="180" r="110" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="480" y1="180" x2="480" y2="70" class="l-muted" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#s5a-faint)"/>
+  <text x="448" y="70" class="t s-muted" font-size="13">|1⟩</text>
+  <line x1="480" y1="180" x2="590" y2="180" class="l-keep" stroke-width="3" marker-end="url(#s5a-keep)"/>
+  <text x="500" y="200" class="t s-keep" font-size="14">K|0⟩ = |0⟩</text>
+  <line x1="480" y1="180" x2="590" y2="70" class="l-other" stroke-width="3" marker-end="url(#s5a-other)"/>
+  <text x="520" y="58" class="t s-other" font-size="14">K|1⟩ = (1, 1)</text>
+  <text x="372" y="310" class="ts s-muted" font-size="13">lengths 1 and √2 ≈ 1.414</text>
+</svg>
+<figcaption>Dashed grey: the inputs \(|0\rangle\) and \(|1\rangle\). Teal: where \(|0\rangle\) goes. Amber: where \(|1\rangle\) goes. The dotted circle holds the unit vectors. \(H\) keeps both images on it; \(K\) pushes \(|1\rangle\) off it, so \(K\) cannot be a quantum operation.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>For a matrix \(U\) with complex entries, the <strong>conjugate transpose</strong> (read “\(U\) dagger”) is</p>
+<div class="math-scroll">\[ U^\dagger = \overline{U^{T}} : \quad \text{transpose, then conjugate each entry.} \qquad \text{Example: } \begin{pmatrix}1 & i\\ 0 & 1+i\end{pmatrix}^{\dagger} = \begin{pmatrix}1 & 0\\ -i & 1-i\end{pmatrix}. \]</div>
+<p>A square matrix \(U\) is <strong>unitary</strong> if</p>
+<div class="math-scroll">\[ U^\dagger U = \mathbb{I} \quad\text{and}\quad U U^\dagger = \mathbb{I}, \qquad\text{that is,}\qquad U^{-1} = U^\dagger . \]</div>
+<p>Here \(\mathbb{I}\) is the identity matrix. For a <em>square</em> matrix either equation implies the other (a one-sided inverse of a square matrix is a two-sided inverse). For a non-square matrix that fails: a \(2\times 1\) column \(M = |0\rangle\) has \(M^\dagger M = \langle 0|0\rangle = 1\) but \(MM^\dagger = |0\rangle\langle 0| \neq \mathbb{I}\).</p>
+
+<p class="part">Derivation</p>
+<h3>Unitary ⇒ lengths are kept</h3>
+<ol>
+  <li>The squared length of a vector is its inner product with itself: \(\|U|\psi\rangle\|^2 = (\text{bra of } U|\psi\rangle)(U|\psi\rangle)\).</li>
+  <li>The bra of \(U|\psi\rangle\) is its conjugate transpose, \(\langle\psi|U^\dagger\) (the dagger of a product reverses the order). So \(\|U|\psi\rangle\|^2 = \langle\psi|U^\dagger U|\psi\rangle\).</li>
+  <li>Use \(U^\dagger U = \mathbb{I}\): this is \(\langle\psi|\psi\rangle = \|\,|\psi\rangle\|^2\). The length is unchanged, for every \(|\psi\rangle\).</li>
+</ol>
+<h3>Lengths kept ⇒ unitary (what the columns must be)</h3>
+<ol>
+  <li>The columns of \(U\) are \(U|0\rangle, U|1\rangle, \ldots\), and the \((a,b)\) entry of \(U^\dagger U\) is \(\langle a|U^\dagger U|b\rangle\), the inner product of column \(a\) with column \(b\). So \(U^\dagger U = \mathbb{I}\) says: <strong>every column has length 1, and different columns are orthogonal</strong>.</li>
+  <li>If \(U\) keeps all lengths, then each column \(U|a\rangle\) has length \(\|\,|a\rangle\| = 1\).</li>
+  <li>For two columns, apply \(U\) to \(|a\rangle + |b\rangle\) and to \(|a\rangle + i|b\rangle\). Expanding \(\|U|a\rangle + U|b\rangle\|^2 = 2 + 2\,\mathrm{Re}\langle a|U^\dagger U|b\rangle\) and comparing with \(\|\,|a\rangle+|b\rangle\|^2 = 2\) forces the real part of the column inner product to be 0; the \(i\) version forces the imaginary part to be 0. So the columns are orthonormal, and \(U^\dagger U = \mathbb{I}\).</li>
+</ol>
+<p>Together: <em>a square matrix keeps every vector's length if and only if it is unitary</em>. Since quantum state vectors are exactly the vectors of length 1, the unitary matrices are exactly the linear maps that always send quantum states to quantum states.</p>
+
+<p class="part">Verification</p>
+<ul>
+  <li>\(H\): it is real and symmetric, so \(H^\dagger = H\), and \(H^\dagger H = HH = \tfrac12\begin{pmatrix}1+1 & 1-1\\ 1-1 & 1+1\end{pmatrix} = \mathbb{I}\). Unitary. Its columns are \(|+\rangle\) and \(|-\rangle\): length 1 each, and \(\langle +|-\rangle = \tfrac12 - \tfrac12 = 0\).</li>
+  <li>\(K\): \(K^\dagger K = \begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix} = \begin{pmatrix}1&1\\1&2\end{pmatrix} \neq \mathbb{I}\). Its second column \((1,1)\) has length \(\sqrt2\), as the figure shows.</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>Every physical operation on an isolated quantum system (a gate, the passage of time) is described by a unitary matrix. Because \(U^{-1} = U^\dagger\) exists and is itself unitary, every such operation can be undone. Compare the classical case: the stochastic “set the bit to 0” matrix \(\begin{pmatrix}1&1\\0&0\end{pmatrix}\) forgets its input and has no inverse.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: \(U\) is unitary when \(U^\dagger U = \mathbb{I}\), which means its columns are orthonormal, which means it keeps every length; so unitaries are exactly the operations that keep quantum states quantum.</p>
+
+<div class="checkpoint" data-alt="yes|y|yes,unitary|unitary|true">
+  <h3>Checkpoint</h3>
+  <p>Is \(M = \dfrac{1}{\sqrt2}\begin{pmatrix}1 & i\\ i & 1\end{pmatrix}\) unitary? Compute \(M^\dagger M\) (do not forget to conjugate), then answer yes or no.</p>
+  <div class="cp-controls">
+    <label>M unitary? <input class="cp-input" type="text" autocomplete="off" spellcheck="false" placeholder="yes or no"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>Yes, \(M\) is unitary.</strong></p>
+    <p>Transpose (the matrix is symmetric, so nothing moves), then conjugate (\(i \to -i\)):</p>
+    <div class="math-scroll">\[ M^\dagger = \frac{1}{\sqrt2}\begin{pmatrix}1 & -i\\ -i & 1\end{pmatrix}, \qquad
+      M^\dagger M = \frac12\begin{pmatrix}1\cdot1 + (-i)(i) & 1\cdot i + (-i)\cdot 1\\ (-i)\cdot1 + 1\cdot i & (-i)(i) + 1\cdot1\end{pmatrix} = \frac12\begin{pmatrix}2 & 0\\ 0 & 2\end{pmatrix} = \mathbb{I}. \]</div>
+    <p>Using \((-i)(i) = -i^2 = 1\). Column check: \((1, i)/\sqrt2\) and \((i, 1)/\sqrt2\) have length 1, and their inner product is \(\tfrac12(\bar 1\cdot i + \bar i\cdot 1) = \tfrac12(i - i) = 0\).</p>
+    <p><strong>The trap:</strong> without the conjugate, \(M^TM = \tfrac12\begin{pmatrix}1+i^2 & 2i\\ 2i & i^2+1\end{pmatrix} = \begin{pmatrix}0 & i\\ i & 0\end{pmatrix} \neq \mathbb{I}\), which would wrongly say “no”. For complex matrices the dagger, not the plain transpose, is what measures lengths.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 1</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps of this sitting, after <code>setup.py</code> (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 5: unitary operations   (runs on its own after setup.py)</span>
+<span class="c1"># ============================================================</span>
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 1: What makes a matrix unitary&quot;</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_dag</span><span class="p">(</span><span class="n">U</span><span class="p">):</span>
+    <span class="c1"># conjugate transpose U† : transpose, then conjugate every entry</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">U</span><span class="p">))</span><span class="o">.</span><span class="n">T</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_is_unitary</span><span class="p">(</span><span class="n">U</span><span class="p">):</span>
+    <span class="c1"># unitary  &lt;=&gt;  U†U = I  (for a square matrix this also gives UU† = I)</span>
+    <span class="n">U</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_dag</span><span class="p">(</span><span class="n">U</span><span class="p">)</span> <span class="o">@</span> <span class="n">U</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">U</span><span class="p">)))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_num</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="c1"># print a complex number compactly: 0.7071, -0.5i, 0.5+0.5i</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span> <span class="o">+</span> <span class="mi">0</span>  <span class="c1"># &quot;+ 0&quot; turns -0.0 into 0.0</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;i&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;-i&quot;</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">i&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="si">:</span><span class="s2">g</span><span class="si">}{</span><span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="si">:</span><span class="s2">+g</span><span class="si">}</span><span class="s2">i&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_vec</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">&quot;[&quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s5_num</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="o">+</span> <span class="s2">&quot;]&quot;</span>
+
+<span class="n">s5_H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">s5_shear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;H†H =&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">s5_dag</span><span class="p">(</span><span class="n">s5_H</span><span class="p">)</span> <span class="o">@</span> <span class="n">s5_H</span><span class="p">],</span> <span class="s2">&quot;  H unitary?&quot;</span><span class="p">,</span> <span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">s5_H</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;shear†shear =&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">s5_dag</span><span class="p">(</span><span class="n">s5_shear</span><span class="p">)</span> <span class="o">@</span> <span class="n">s5_shear</span><span class="p">],</span>
+      <span class="s2">&quot;  shear unitary?&quot;</span><span class="p">,</span> <span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">s5_shear</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;shear|1&gt; =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_shear</span> <span class="o">@</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="s2">&quot;  length&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">s5_shear</span> <span class="o">@</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="c1"># the checkpoint matrix M = (1/√2)[[1, i], [i, 1]]</span>
+<span class="n">s5_M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;M†M  =&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">s5_dag</span><span class="p">(</span><span class="n">s5_M</span><span class="p">)</span> <span class="o">@</span> <span class="n">s5_M</span><span class="p">],</span> <span class="s2">&quot;  -&gt; M is unitary:&quot;</span><span class="p">,</span> <span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">s5_M</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;M^T M =&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">s5_M</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">s5_M</span><span class="p">],</span> <span class="s2">&quot;  (forgetting the conjugate gives the wrong verdict)&quot;</span><span class="p">)</span>
+
+<span class="c1"># a unitary keeps the length of every vector; the shear does not</span>
+<span class="n">s5_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">s5_v</span> <span class="o">=</span> <span class="n">s5_rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">s5_rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">s5_v</span> <span class="o">=</span> <span class="n">s5_v</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">s5_v</span><span class="p">)</span>                 <span class="c1"># a random unit vector</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;||v|| =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">s5_v</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+      <span class="s2">&quot;  ||H v|| =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_v</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+      <span class="s2">&quot;  ||M v|| =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">s5_M</span> <span class="o">@</span> <span class="n">s5_v</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+      <span class="s2">&quot;  ||shear v|| =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">s5_shear</span> <span class="o">@</span> <span class="n">s5_v</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 1: What makes a matrix unitary
+============================================================
+H†H = ['[1, 0]', '[0, 1]']   H unitary? True
+shear†shear = ['[1, 1]', '[1, 2]']   shear unitary? False
+shear|1&gt; = [1, 1]   length 1.4142
+M†M  = ['[1, 0]', '[0, 1]']   -&gt; M is unitary: True
+M^T M = ['[0, i]', '[i, 0]']   (forgetting the conjugate gives the wrong verdict)
+||v|| = 1.0   ||H v|| = 1.0   ||M v|| = 1.0   ||shear v|| = 1.5682
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-2" aria-labelledby="h-step-2">
+<div class="progress"><span class="plabel">Step 2 of 6</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-2" tabindex="-1">Step 2: The Pauli operations</h2>
+
+<p class="part">Intuition</p>
+<p>The simplest things one can do to a qubit: nothing; swap the two classical states (a NOT); or leave the classical states where they are but stick a minus sign on the \(|1\rangle\) amplitude. The last one has no classical counterpart: a probability vector has no signs to flip. These, together with a fourth combining both, are the four <strong>Pauli</strong> operations.</p>
+
+<p class="part">The concrete case</p>
+<p>What each one does to the two standard basis states (an operation is fixed by what it does to \(|0\rangle\) and \(|1\rangle\), by linearity):</p>
+
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="Action table: I keeps |0> and |1>; X swaps them; Y sends |0> to i|1> and |1> to -i|0>; Z keeps |0> and sends |1> to -|1>. The value of Z|+> is left as a question mark.">
+  <rect x="10" y="10" width="145" height="210" rx="8" class="f-panel"/>
+  <rect x="165" y="10" width="145" height="210" rx="8" class="f-panel"/>
+  <rect x="320" y="10" width="145" height="210" rx="8" class="f-panel"/>
+  <rect x="475" y="10" width="155" height="210" rx="8" class="f-panel"/>
+  <text x="82" y="38" class="ts s-gate" font-size="16" font-weight="600" text-anchor="middle">𝕀</text>
+  <text x="237" y="38" class="ts s-gate" font-size="16" font-weight="600" text-anchor="middle">X (NOT)</text>
+  <text x="392" y="38" class="ts s-gate" font-size="16" font-weight="600" text-anchor="middle">Y</text>
+  <text x="552" y="38" class="ts s-gate" font-size="16" font-weight="600" text-anchor="middle">Z (phase flip)</text>
+  <text x="82" y="62" class="t s-muted" font-size="12" text-anchor="middle">(1 0; 0 1)</text>
+  <text x="237" y="62" class="t s-muted" font-size="12" text-anchor="middle">(0 1; 1 0)</text>
+  <text x="392" y="62" class="t s-muted" font-size="12" text-anchor="middle">(0 −i; i 0)</text>
+  <text x="552" y="62" class="t s-muted" font-size="12" text-anchor="middle">(1 0; 0 −1)</text>
+  <text x="82" y="105" class="t s-keep" font-size="15" text-anchor="middle">|0⟩ → |0⟩</text>
+  <text x="82" y="140" class="t s-keep" font-size="15" text-anchor="middle">|1⟩ → |1⟩</text>
+  <text x="237" y="105" class="t s-keep" font-size="15" text-anchor="middle">|0⟩ → |1⟩</text>
+  <text x="237" y="140" class="t s-keep" font-size="15" text-anchor="middle">|1⟩ → |0⟩</text>
+  <text x="392" y="105" class="t s-other" font-size="15" text-anchor="middle">|0⟩ → i|1⟩</text>
+  <text x="392" y="140" class="t s-other" font-size="15" text-anchor="middle">|1⟩ → −i|0⟩</text>
+  <text x="552" y="105" class="t s-keep" font-size="15" text-anchor="middle">|0⟩ → |0⟩</text>
+  <text x="552" y="140" class="t s-other" font-size="15" text-anchor="middle">|1⟩ → −|1⟩</text>
+  <line x1="485" y1="160" x2="620" y2="160" class="l-faint" stroke-width="1"/>
+  <text x="552" y="194" class="t s-ink" font-size="15" text-anchor="middle">Z|+⟩ = ?</text>
+</svg>
+<figcaption>Teal: the basis state is moved but no factor appears. Amber: a factor (\(-1\), \(i\) or \(-i\)) appears in front. Each panel's matrix is written row by row, (first row; second row). The question mark is the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<div class="math-scroll">\[ \mathbb{I} = \begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+  X = \sigma_x = \begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+  Y = \sigma_y = \begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+  Z = \sigma_z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}. \]</div>
+<p>The letters \(X, Y, Z\) here name matrices; elsewhere in the course \(\mathsf{X}, \mathsf{Y}\) also name systems, so read them from context. \(X\) is the <strong>bit flip</strong> or <strong>NOT</strong>: \(X|0\rangle = |1\rangle\), \(X|1\rangle = |0\rangle\). \(Z\) is the <strong>phase flip</strong>: \(Z|0\rangle = |0\rangle\), \(Z|1\rangle = -|1\rangle\).</p>
+
+<p class="part">Derivation</p>
+<p>Reading the action off a matrix: \(U|0\rangle\) is the first column of \(U\), and \(U|1\rangle\) the second.</p>
+<ol>
+  <li>\(Y\): first column \((0, i)\), so \(Y|0\rangle = i|1\rangle\); second column \((-i, 0)\), so \(Y|1\rangle = -i|0\rangle\).</li>
+  <li>\(Y\) combines the other two: \(XZ = \begin{pmatrix}0&-1\\1&0\end{pmatrix}\), so \(iXZ = \begin{pmatrix}0&-i\\i&0\end{pmatrix} = Y\). (\(Z\) first adds the sign, then \(X\) swaps, then a global factor \(i\).)</li>
+  <li>For a general state, linearity does the rest: \(Z(\alpha|0\rangle + \beta|1\rangle) = \alpha|0\rangle - \beta|1\rangle\). \(Z\) flips the sign of the \(|1\rangle\) amplitude and nothing else.</li>
+</ol>
+
+<p class="part">Verification</p>
+<p>Each Pauli matrix equals its own dagger (\(Y^\dagger\): transpose gives \(\begin{pmatrix}0&i\\-i&0\end{pmatrix}\), conjugate gives back \(Y\)). And each squares to the identity, e.g. \(Y^2 = \begin{pmatrix}(-i)(i) & 0\\ 0 & (i)(-i)\end{pmatrix} = \mathbb{I}\). So \(P^\dagger P = P^2 = \mathbb{I}\): all four are unitary, and each undoes itself.</p>
+
+<p class="part">What it means</p>
+<p>\(X\) is a classical operation that also happens to be unitary. \(Z\) is new: on \(|0\rangle\) and \(|1\rangle\) alone it looks like it does nothing measurable (\(-|1\rangle\) gives outcome 1 with probability \(|-1|^2 = 1\)), yet on a superposition it changes the <em>relative</em> sign between the amplitudes. Step 3 shows that this relative sign can be made fully visible.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: \(X\) swaps \(|0\rangle\) and \(|1\rangle\); \(Z\) negates the \(|1\rangle\) amplitude; \(Y = iXZ\) does both; all four Paulis are unitary and square to \(\mathbb{I}\).</p>
+
+<div class="checkpoint" data-alt="-|minus|ket-|ketminus|(0-1)/√2|1/√2(0-1)|(1/√2)(0-1)">
+  <h3>Checkpoint</h3>
+  <p>Compute \(Z|+\rangle\), where \(|+\rangle = \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)\). Which named state is it?</p>
+  <div class="cp-controls">
+    <label>Z|+⟩ = <input class="cp-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. |0⟩ or |+⟩"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(Z|+\rangle = |-\rangle\).</strong></p>
+    <div class="math-scroll">\[ Z|+\rangle = \tfrac{1}{\sqrt2}\big(Z|0\rangle + Z|1\rangle\big) = \tfrac{1}{\sqrt2}\big(|0\rangle - |1\rangle\big) = |-\rangle . \]</div>
+    <p>Likewise \(Z|-\rangle = |+\rangle\). Notice that a standard-basis measurement gives \((\tfrac12, \tfrac12)\) for both \(|+\rangle\) and \(Z|+\rangle\): the phase flip changed the state but not these statistics. That is exactly sitting 4's puzzle, and step 3 resolves it.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 2</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps of this sitting, after <code>setup.py</code> (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 2: The Pauli operations&quot;</span><span class="p">)</span>
+<span class="n">s5_I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">s5_X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">s5_Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">s5_Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="n">s5_ket0</span><span class="p">,</span> <span class="n">s5_ket1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">s5_name</span><span class="p">,</span> <span class="n">s5_U</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;I&quot;</span><span class="p">,</span> <span class="n">s5_I</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;X&quot;</span><span class="p">,</span> <span class="n">s5_X</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Y&quot;</span><span class="p">,</span> <span class="n">s5_Y</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Z&quot;</span><span class="p">,</span> <span class="n">s5_Z</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s5_name</span><span class="si">}</span><span class="s2">|0&gt; = </span><span class="si">{</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_U</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">s5_ket0</span><span class="p">)</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">s5_name</span><span class="si">}</span><span class="s2">|1&gt; = </span><span class="si">{</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_U</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">s5_ket1</span><span class="p">)</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2">&quot;</span>
+          <span class="sa">f</span><span class="s2">&quot;  unitary: </span><span class="si">{</span><span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">s5_U</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Z on |+&gt; with Qiskit: the |1&gt; amplitude changes sign</span>
+<span class="n">s5_plus</span> <span class="o">=</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s1">&#39;+&#39;</span><span class="p">)</span>
+<span class="n">s5_out</span> <span class="o">=</span> <span class="n">s5_plus</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">Operator</span><span class="p">(</span><span class="n">s5_Z</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Z|+&gt; =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_out</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="s2">&quot;  equal to |-&gt;?&quot;</span><span class="p">,</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_out</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s1">&#39;-&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;standard-basis probabilities: |+&gt; -&gt;&quot;</span><span class="p">,</span> <span class="n">s5_plus</span><span class="o">.</span><span class="n">probabilities</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span>
+      <span class="s2">&quot;  Z|+&gt; -&gt;&quot;</span><span class="p">,</span> <span class="n">s5_out</span><span class="o">.</span><span class="n">probabilities</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 2: The Pauli operations
+============================================================
+I|0&gt; = [1, 0]     I|1&gt; = [0, 1]     unitary: True
+X|0&gt; = [0, 1]     X|1&gt; = [1, 0]     unitary: True
+Y|0&gt; = [0, i]     Y|1&gt; = [-i, 0]    unitary: True
+Z|0&gt; = [1, 0]     Z|1&gt; = [0, -1]    unitary: True
+Z|+&gt; = [0.7071, -0.7071]   equal to |-&gt;? True
+standard-basis probabilities: |+&gt; -&gt; [0.5 0.5]   Z|+&gt; -&gt; [0.5 0.5]
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-3" aria-labelledby="h-step-3">
+<div class="progress"><span class="plabel">Step 3 of 6</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-3" tabindex="-1">Step 3: The Hadamard operation</h2>
+
+<p class="part">Intuition</p>
+<p>The Hadamard operation trades the standard basis \(\{|0\rangle, |1\rangle\}\) for the plus/minus basis \(\{|+\rangle, |-\rangle\}\) and back again. In the real plane it is a <strong>mirror</strong>: a reflection across the line halfway between \(|0\rangle\) (at 0°) and \(|+\rangle\) (at 45°), the line at 22.5°. A mirror swaps the two things on either side of it, and reflecting twice puts everything back.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 320" role="img" aria-label="Left: H as a mirror across the line at 22.5 degrees; it swaps |0> and |+>, and sends |1> to |->; the image of |-> is a question mark. Right: |+> through H then a measurement always gives 0; |-> through H then a measurement gives a question mark.">
+  <defs>
+    <marker id="s5c-keep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-keep"/></marker>
+    <marker id="s5c-other" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-other"/></marker>
+    <marker id="s5c-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-muted"/></marker>
+  </defs>
+  <!-- mirror picture -->
+  <line x1="40" y1="180" x2="345" y2="180" class="l-faint" stroke-width="1"/>
+  <line x1="190" y1="40" x2="190" y2="315" class="l-faint" stroke-width="1"/>
+  <circle cx="190" cy="180" r="120" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="51.4" y1="237.4" x2="328.6" y2="122.6" class="l-gate" stroke-width="1.6" stroke-dasharray="8 5"/>
+  <text x="22" y="262" class="ts s-gate" font-size="13">mirror (22.5°)</text>
+  <line x1="190" y1="180" x2="310" y2="180" class="l-keep" stroke-width="2.5"/>
+  <line x1="190" y1="180" x2="274.9" y2="95.1" class="l-keep" stroke-width="2.5"/>
+  <line x1="190" y1="180" x2="190" y2="60" class="l-other" stroke-width="2.5"/>
+  <line x1="190" y1="180" x2="274.9" y2="264.9" class="l-other" stroke-width="2.5"/>
+  <text x="314" y="198" class="t s-keep" font-size="15">|0⟩</text>
+  <text x="270" y="86" class="t s-keep" font-size="15">|+⟩</text>
+  <text x="160" y="56" class="t s-other" font-size="15">|1⟩</text>
+  <text x="282" y="280" class="t s-other" font-size="15">|−⟩</text>
+  <!-- swaps -->
+  <path d="M 312 172 Q 330 120 284 100" class="l-keep" stroke-width="1.5" marker-start="url(#s5c-keep)" marker-end="url(#s5c-keep)"/>
+  <text x="333" y="152" class="ts s-keep" font-size="12">swapped</text>
+  <path d="M 198 62 Q 330 70 300 250" class="l-other" stroke-width="1.5" marker-end="url(#s5c-other)"/>
+  <text x="62" y="300" class="t s-other" font-size="13">H|−⟩ = ?</text>
+  <!-- discrimination flow -->
+  <text x="500" y="40" class="ts s-ink" font-size="14" font-weight="600" text-anchor="middle">H, then measure</text>
+  <text x="400" y="110" class="t s-keep" font-size="15">|+⟩</text>
+  <line x1="428" y1="105" x2="452" y2="105" class="l-ink" stroke-width="1.5"/>
+  <rect x="452" y="88" width="34" height="34" rx="4" class="f-gate-soft"/><rect x="452" y="88" width="34" height="34" rx="4" class="l-gate" stroke-width="1.5"/>
+  <text x="469" y="111" class="t s-gate" font-size="16" text-anchor="middle">H</text>
+  <line x1="486" y1="105" x2="545" y2="105" class="l-ink" stroke-width="1.5" marker-end="url(#s5c-ink)"/>
+  <text x="550" y="110" class="t s-keep" font-size="15">0</text>
+  <text x="510" y="132" class="ts s-muted" font-size="12" text-anchor="middle">every time</text>
+  <text x="400" y="210" class="t s-other" font-size="15">|−⟩</text>
+  <line x1="428" y1="205" x2="452" y2="205" class="l-ink" stroke-width="1.5"/>
+  <rect x="452" y="188" width="34" height="34" rx="4" class="f-gate-soft"/><rect x="452" y="188" width="34" height="34" rx="4" class="l-gate" stroke-width="1.5"/>
+  <text x="469" y="211" class="t s-gate" font-size="16" text-anchor="middle">H</text>
+  <line x1="486" y1="205" x2="545" y2="205" class="l-ink" stroke-width="1.5" marker-end="url(#s5c-ink)"/>
+  <text x="550" y="210" class="t s-other" font-size="15">?</text>
+  <text x="400" y="275" class="ts s-muted" font-size="12">Without H, both rows would give</text>
+  <text x="400" y="292" class="ts s-muted" font-size="12">0 or 1 with probability ½ each.</text>
+</svg>
+<figcaption>Blue dashed: the mirror line at 22.5°. Teal: the pair \(|0\rangle \leftrightarrow |+\rangle\), swapped by \(H\). Amber: \(|1\rangle\) goes to \(|-\rangle\); where \(|-\rangle\) goes is the checkpoint. Right: the same fact as an experiment.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<div class="math-scroll">\[ H = \begin{pmatrix} \tfrac{1}{\sqrt2} & \tfrac{1}{\sqrt2}\\[1mm] \tfrac{1}{\sqrt2} & -\tfrac{1}{\sqrt2}\end{pmatrix} = \frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}. \]</div>
+
+<p class="part">Derivation</p>
+<p>Build the table one row at a time, each by matrix times column:</p>
+<div class="math-scroll">\[ H|0\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix} = |+\rangle, \qquad
+   H|1\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix} = |-\rangle, \]</div>
+<p>(the two columns of \(H\)), and for \(|+\rangle\), by linearity and the two lines just found:</p>
+<div class="math-scroll">\[ H|+\rangle = \tfrac{1}{\sqrt2}\big(H|0\rangle + H|1\rangle\big) = \tfrac{1}{\sqrt2}\big(|+\rangle + |-\rangle\big) = \tfrac12\big(|0\rangle + |1\rangle + |0\rangle - |1\rangle\big) = |0\rangle . \]</div>
+<p>The \(|1\rangle\) parts cancel because they carry opposite signs. That cancellation is <strong>interference</strong>, and it is something probability vectors (whose entries are never negative) cannot do.</p>
+<p>Because \(H|+\rangle = |0\rangle\) and \(H|0\rangle = |+\rangle\), applying \(H\) twice returns \(|0\rangle\) to itself, and the same for every state: \(HH = \mathbb{I}\). <strong>\(H\) undoes itself</strong>, as a mirror should.</p>
+
+<p class="part">Verification</p>
+<ul>
+  <li>\(HH = \tfrac12\begin{pmatrix}1+1 & 1-1\\ 1-1 & 1+1\end{pmatrix} = \mathbb{I}\), and \(H^\dagger = H\), so this is also the unitarity check \(H^\dagger H = \mathbb{I}\) from step 1.</li>
+  <li>The mirror picture: reflecting across the line at angle \(\alpha\) sends angle \(\theta\) to \(2\alpha - \theta\). With \(\alpha = 22.5°\): \(0° \to 45°\) (\(|0\rangle \to |+\rangle\)), \(45° \to 0°\), and \(90° \to -45°\) (\(|1\rangle \to |-\rangle\)). All match the algebra.</li>
+  <li>A complex input (the source's example): \(H\big(\tfrac{1+2i}{3}|0\rangle - \tfrac23|1\rangle\big) = \tfrac{1}{\sqrt2}\begin{pmatrix}\tfrac{1+2i}{3} - \tfrac23\\[1mm] \tfrac{1+2i}{3} + \tfrac23\end{pmatrix} = \begin{pmatrix}\tfrac{-1+2i}{3\sqrt2}\\[1mm] \tfrac{3+2i}{3\sqrt2}\end{pmatrix}\). Length check: \(\tfrac{1+4}{18} + \tfrac{9+4}{18} = \tfrac{18}{18} = 1\).</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>Sitting 4: a standard-basis measurement cannot tell \(|+\rangle\) from \(|-\rangle\), since both give \((\tfrac12, \tfrac12)\). Now apply \(H\) <em>first</em> and then measure. If the state was \(|+\rangle\), it becomes \(|0\rangle\) and the outcome is 0 with certainty. So the sign difference between \(|+\rangle\) and \(|-\rangle\), invisible to the measurement alone, is turned by \(H\) into a difference in which classical state we see. Phases (signs, and more generally the arguments of complex amplitudes) are physically real; they just need the right operation before the measurement.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: \(H\) swaps \(|0\rangle \leftrightarrow |+\rangle\) and sends \(|1\rangle \to |-\rangle\); it is its own inverse; and putting it before a measurement turns an invisible sign into a visible outcome.</p>
+
+<div class="checkpoint" data-answer="1" data-tol="0.005">
+  <h3>Checkpoint</h3>
+  <p>Prepare \(|-\rangle\), apply \(H\), then measure in the standard basis. What is the probability of outcome 1? (Find \(H|-\rangle\) first.)</p>
+  <div class="cp-controls">
+    <label>Pr(1) = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 0.5"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>Pr(1) = 1: the outcome is 1 with certainty, because \(H|-\rangle = |1\rangle\).</strong></p>
+    <div class="math-scroll">\[ H|-\rangle = \tfrac{1}{\sqrt2}\big(H|0\rangle - H|1\rangle\big) = \tfrac{1}{\sqrt2}\big(|+\rangle - |-\rangle\big) = \tfrac12\big(|0\rangle + |1\rangle - |0\rangle + |1\rangle\big) = |1\rangle . \]</div>
+    <p>This time the \(|0\rangle\) parts cancel. In the mirror picture, \(-45° \to 2(22.5°) - (-45°) = 90°\), which is \(|1\rangle\). Completed table:</p>
+    <div class="math-scroll">\[ H|0\rangle = |+\rangle,\quad H|1\rangle = |-\rangle,\quad H|+\rangle = |0\rangle,\quad H|-\rangle = |1\rangle . \]</div>
+    <p>So “apply \(H\), then measure” reports 0 for \(|+\rangle\) and 1 for \(|-\rangle\), every time: the two states are perfectly distinguishable.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 3</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps of this sitting, after <code>setup.py</code> (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 3: The Hadamard operation&quot;</span><span class="p">)</span>
+<span class="n">s5_Hop</span> <span class="o">=</span> <span class="n">Operator</span><span class="p">(</span><span class="n">s5_H</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s5_lab</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;0&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;+&#39;</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">]:</span>
+    <span class="n">s5_out</span> <span class="o">=</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="n">s5_lab</span><span class="p">)</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">s5_Hop</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;H|</span><span class="si">{</span><span class="n">s5_lab</span><span class="si">}</span><span class="s2">&gt; = </span><span class="si">{</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_out</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;HH = I ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_H</span><span class="p">,</span> <span class="n">s5_I</span><span class="p">))</span>
+
+<span class="c1"># |+&gt; and |-&gt; give the same statistics, until H is applied before measuring</span>
+<span class="k">for</span> <span class="n">s5_lab</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;+&#39;</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">]:</span>
+    <span class="n">s5_sv</span> <span class="o">=</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="n">s5_lab</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;measure |</span><span class="si">{</span><span class="n">s5_lab</span><span class="si">}</span><span class="s2">&gt;: </span><span class="si">{</span><span class="n">s5_sv</span><span class="o">.</span><span class="n">probabilities</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+          <span class="sa">f</span><span class="s2">&quot;   measure H|</span><span class="si">{</span><span class="n">s5_lab</span><span class="si">}</span><span class="s2">&gt;: </span><span class="si">{</span><span class="n">s5_sv</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">s5_Hop</span><span class="p">)</span><span class="o">.</span><span class="n">probabilities</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">s5_sv</span> <span class="o">=</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s1">&#39;-&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">s5_Hop</span><span class="p">)</span>
+<span class="n">s5_sv</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1000 shots of H|-&gt;:&quot;</span><span class="p">,</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">):</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">s5_sv</span><span class="o">.</span><span class="n">sample_counts</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+
+<span class="c1"># the source&#39;s example: H((1+2i)/3 |0&gt; - (2/3)|1&gt;)</span>
+<span class="n">s5_psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;H psi =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_psi</span><span class="p">),</span> <span class="s2">&quot;  formula:&quot;</span><span class="p">,</span>
+      <span class="n">s5_vec</span><span class="p">([(</span><span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span> <span class="p">(</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))]))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 3: The Hadamard operation
+============================================================
+H|0&gt; = [0.7071, 0.7071]
+H|1&gt; = [0.7071, -0.7071]
+H|+&gt; = [1, 0]
+H|-&gt; = [0, 1]
+HH = I ? True
+measure |+&gt;: [0.5 0.5]   measure H|+&gt;: [1. 0.]
+measure |-&gt;: [0.5 0.5]   measure H|-&gt;: [0. 1.]
+1000 shots of H|-&gt;: {'1': 1000}
+H psi = [-0.2357+0.4714i, 0.7071+0.4714i]   formula: [-0.2357+0.4714i, 0.7071+0.4714i]
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-4" aria-labelledby="h-step-4">
+<div class="progress"><span class="plabel">Step 4 of 6</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-4" tabindex="-1">Step 4: Phase operations</h2>
+
+<p class="part">Intuition</p>
+<p>\(Z\) multiplied the \(|1\rangle\) amplitude by \(-1\). Why only \(-1\)? Any complex number of absolute value 1 would also keep the length. Such a number is \(e^{i\theta}\), a point on the unit circle in the complex plane, and multiplying by it <strong>turns</strong> the amplitude by the angle \(\theta\) without changing its size. A phase operation does that to the \(|1\rangle\) amplitude and leaves the \(|0\rangle\) amplitude alone.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-label="Complex plane unit circle with the factor that multiplies the |1> amplitude: 1 for the identity at 0 degrees, T at 45 degrees, S at 90 degrees, Z at 180 degrees, S dagger at minus 90 degrees, T dagger at minus 45 degrees. Two 45 degree arcs show T twice equals S.">
+  <defs>
+    <marker id="s5d-gate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-gate"/></marker>
+  </defs>
+  <line x1="50" y1="170" x2="350" y2="170" class="l-faint" stroke-width="1"/>
+  <line x1="200" y1="30" x2="200" y2="315" class="l-faint" stroke-width="1"/>
+  <text x="352" y="174" class="t s-muted" font-size="12">Re</text>
+  <text x="194" y="36" class="t s-muted" font-size="12" text-anchor="end">Im</text>
+  <circle cx="200" cy="170" r="120" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <!-- arcs: 0 -> 45 -> 90 -->
+  <path d="M 290 170 A 90 90 0 0 0 263.6 106.4" class="l-gate" stroke-width="2" marker-end="url(#s5d-gate)"/>
+  <path d="M 263.6 106.4 A 90 90 0 0 0 200 80" class="l-gate" stroke-width="2" marker-end="url(#s5d-gate)"/>
+  <text x="285" y="128" class="ts s-gate" font-size="12">T</text>
+  <text x="236" y="88" class="ts s-gate" font-size="12">T</text>
+  <!-- points -->
+  <circle cx="320" cy="170" r="5" class="s-keep"/><text x="326" y="160" class="t s-keep" font-size="14">1: 𝕀</text>
+  <circle cx="284.9" cy="85.1" r="5" class="s-keep"/><text x="292" y="80" class="t s-keep" font-size="14">T: e^(iπ/4)</text>
+  <circle cx="200" cy="50" r="5" class="s-keep"/><text x="210" y="46" class="t s-keep" font-size="14">S: i</text>
+  <circle cx="80" cy="170" r="5" class="s-keep"/><text x="30" y="160" class="t s-keep" font-size="14">Z: −1</text>
+  <circle cx="284.9" cy="254.9" r="5" class="s-other"/><text x="292" y="270" class="t s-other" font-size="14">T†: e^(−iπ/4)</text>
+  <circle cx="200" cy="290" r="5" class="s-other"/><text x="210" y="306" class="t s-other" font-size="14">S†: −i</text>
+  <!-- explanation -->
+  <text x="425" y="52" class="ts s-ink" font-size="14" font-weight="600">P_θ: |0⟩ → |0⟩,</text>
+  <text x="425" y="72" class="ts s-ink" font-size="14" font-weight="600">|1⟩ → e^(iθ)|1⟩</text>
+  <text x="425" y="100" class="ts s-muted" font-size="13">Each dot is the factor put</text>
+  <text x="425" y="118" class="ts s-muted" font-size="13">on the |1⟩ amplitude.</text>
+  <text x="425" y="150" class="ts s-gate" font-size="13">Blue arcs: two T turns of</text>
+  <text x="425" y="168" class="ts s-gate" font-size="13">45° each land on S (90°).</text>
+  <text x="425" y="200" class="ts s-other" font-size="13">Amber: the daggers turn</text>
+  <text x="425" y="218" class="ts s-other" font-size="13">back by the same angle.</text>
+  <text x="440" y="300" class="t s-ink" font-size="14">S|+⟩ = ?</text>
+</svg>
+<figcaption>The complex plane of the factor \(e^{i\theta}\). Teal: \(\mathbb{I}, T, S, Z\) (angles 0, 45°, 90°, 180°). Amber: \(T^\dagger, S^\dagger\) (angles −45°, −90°). Blue: two \(T\)'s make an \(S\).</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>For any real number \(\theta\), the <strong>phase operation</strong> is</p>
+<div class="math-scroll">\[ P_\theta = \begin{pmatrix}1 & 0\\ 0 & e^{i\theta}\end{pmatrix}, \qquad
+   S = P_{\pi/2} = \begin{pmatrix}1&0\\0&i\end{pmatrix}, \qquad
+   T = P_{\pi/4} = \begin{pmatrix}1&0\\0&\tfrac{1+i}{\sqrt2}\end{pmatrix}. \]</div>
+<p>Here \(e^{i\theta} = \cos\theta + i\sin\theta\), so \(e^{i\pi/2} = i\) and \(e^{i\pi/4} = \tfrac{1}{\sqrt2} + \tfrac{i}{\sqrt2} = \tfrac{1+i}{\sqrt2}\). Two familiar cases: \(P_0 = \mathbb{I}\) and \(P_\pi = Z\) (since \(e^{i\pi} = -1\)).</p>
+
+<p class="part">Derivation</p>
+<ol>
+  <li><strong>Unitary.</strong> \(P_\theta^\dagger = \begin{pmatrix}1&0\\0&e^{-i\theta}\end{pmatrix} = P_{-\theta}\) (conjugating \(e^{i\theta}\) flips the sign of the angle). Then \(P_\theta^\dagger P_\theta = \mathrm{diag}(1, e^{-i\theta}e^{i\theta}) = \mathrm{diag}(1, 1) = \mathbb{I}\).</li>
+  <li><strong>The daggers.</strong> \(S^\dagger = P_{-\pi/2} = \mathrm{diag}(1, -i)\) and \(T^\dagger = P_{-\pi/4} = \mathrm{diag}\big(1, \tfrac{1-i}{\sqrt2}\big)\). Each turns back by its angle, which is why it undoes the original.</li>
+  <li><strong>Angles add.</strong> Diagonal matrices multiply entry by entry: \(P_\alpha P_\beta = \mathrm{diag}(1, e^{i\alpha}e^{i\beta}) = P_{\alpha+\beta}\). So \(T^2 = P_{\pi/4 + \pi/4} = P_{\pi/2} = S\), and \(S^2 = P_\pi = Z\).</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li>\(T^2\) by direct arithmetic: \(\big(\tfrac{1+i}{\sqrt2}\big)^2 = \tfrac{1 + 2i + i^2}{2} = \tfrac{2i}{2} = i\). So \(T^2 = \mathrm{diag}(1, i) = S\). ✓</li>
+  <li>The source's example, by linearity (no matrices needed): \(T|+\rangle = \tfrac{1}{\sqrt2}T|0\rangle + \tfrac{1}{\sqrt2}T|1\rangle = \tfrac{1}{\sqrt2}|0\rangle + \tfrac{1}{\sqrt2}\cdot\tfrac{1+i}{\sqrt2}|1\rangle = \tfrac{1}{\sqrt2}|0\rangle + \tfrac{1+i}{2}|1\rangle\). Length: \(\tfrac12 + \tfrac{|1+i|^2}{4} = \tfrac12 + \tfrac24 = 1\). ✓</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>A phase operation never changes the standard-basis probabilities, because \(|e^{i\theta}\beta|^2 = |\beta|^2\). What it changes is the <em>relative phase</em> between the \(|0\rangle\) and \(|1\rangle\) amplitudes, which (step 3) a later Hadamard can turn into different measurement statistics. On quantum hardware \(S\) and \(T\) are standard gates; \(T\) in particular is an important ingredient of universal gate sets.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: \(P_\theta\) turns the \(|1\rangle\) amplitude by \(\theta\); angles add, so \(T^2 = S\), \(S^2 = Z\), and the daggers turn back by the same angle.</p>
+
+<div class="checkpoint" data-alt="+i|i|r|ket+i|(0+i1)/√2|1/√2(0+i1)|(1/√2)(0+i1)|plusi|plus-i|plus_i">
+  <h3>Checkpoint</h3>
+  <p>Compute \(S|+\rangle\) and name the state. (It is one of the six states from sitting 3.)</p>
+  <div class="cp-controls">
+    <label>S|+⟩ = <input class="cp-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. |−⟩"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(S|+\rangle = |{+i}\rangle\).</strong></p>
+    <div class="math-scroll">\[ S|+\rangle = \tfrac{1}{\sqrt2}\big(S|0\rangle + S|1\rangle\big) = \tfrac{1}{\sqrt2}\big(|0\rangle + i|1\rangle\big) = |{+i}\rangle . \]</div>
+    <p>(Qiskit's label for it is <code>'r'</code>.) In the figure, the \(|1\rangle\) amplitude is turned by 90°, from \(1\) to \(i\). Its standard-basis probabilities are still \((\tfrac12, \tfrac12)\). Applying \(S\) again gives \(S^2|+\rangle = Z|+\rangle = |-\rangle\), consistent with step 2.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 4</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps of this sitting, after <code>setup.py</code> (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 4: Phase operations&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_P</span><span class="p">(</span><span class="n">theta</span><span class="p">):</span>
+    <span class="c1"># P_θ = diag(1, e^{iθ})</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">theta</span><span class="p">)]])</span>
+
+<span class="n">s5_S</span><span class="p">,</span> <span class="n">s5_T</span> <span class="o">=</span> <span class="n">s5_P</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">s5_P</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;S = diag&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s5_S</span><span class="p">)),</span> <span class="s2">&quot;   T = diag&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s5_T</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;P_0 = I ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_P</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">s5_I</span><span class="p">),</span> <span class="s2">&quot;   P_pi = Z ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_P</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span> <span class="n">s5_Z</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;S† = diag&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s5_dag</span><span class="p">(</span><span class="n">s5_S</span><span class="p">))),</span> <span class="s2">&quot;   S†S = I ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_dag</span><span class="p">(</span><span class="n">s5_S</span><span class="p">)</span> <span class="o">@</span> <span class="n">s5_S</span><span class="p">,</span> <span class="n">s5_I</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;T† = diag&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s5_dag</span><span class="p">(</span><span class="n">s5_T</span><span class="p">))),</span> <span class="s2">&quot;   T†T = I ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_dag</span><span class="p">(</span><span class="n">s5_T</span><span class="p">)</span> <span class="o">@</span> <span class="n">s5_T</span><span class="p">,</span> <span class="n">s5_I</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TT = S ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_T</span> <span class="o">@</span> <span class="n">s5_T</span><span class="p">,</span> <span class="n">s5_S</span><span class="p">),</span> <span class="s2">&quot;   SS = Z ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_S</span> <span class="o">@</span> <span class="n">s5_S</span><span class="p">,</span> <span class="n">s5_Z</span><span class="p">))</span>
+
+<span class="c1"># T|+&gt; (the source&#39;s example) and S|+&gt;</span>
+<span class="n">s5_plusv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;T|+&gt; =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_T</span> <span class="o">@</span> <span class="n">s5_plusv</span><span class="p">),</span> <span class="s2">&quot;  (1/√2 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;, (1+i)/2 = 0.5+0.5i)&quot;</span><span class="p">)</span>
+<span class="n">s5_out</span> <span class="o">=</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s1">&#39;+&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">Operator</span><span class="p">(</span><span class="n">s5_S</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;S|+&gt; =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_out</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="s2">&quot;  equal to |+i&gt; (label &#39;r&#39;)?&quot;</span><span class="p">,</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_out</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s1">&#39;r&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;probabilities of S|+&gt;:&quot;</span><span class="p">,</span> <span class="n">s5_out</span><span class="o">.</span><span class="n">probabilities</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; (same as |+&gt;: a phase hides from this measurement)&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 4: Phase operations
+============================================================
+S = diag [1, i]    T = diag [1, 0.7071+0.7071i]
+P_0 = I ? True    P_pi = Z ? True
+S† = diag [1, -i]    S†S = I ? True
+T† = diag [1, 0.7071-0.7071i]    T†T = I ? True
+TT = S ? True    SS = Z ? True
+T|+&gt; = [0.7071, 0.5+0.5i]   (1/√2 = 0.7071 , (1+i)/2 = 0.5+0.5i)
+S|+&gt; = [0.7071, 0.7071i]   equal to |+i&gt; (label 'r')? True
+probabilities of S|+&gt;: [0.5 0.5]  (same as |+&gt;: a phase hides from this measurement)
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-5" aria-labelledby="h-step-5">
+<div class="progress"><span class="plabel">Step 5 of 6</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-5" tabindex="-1">Step 5: Composing unitary operations</h2>
+
+<p class="part">Intuition</p>
+<p>Doing one operation after another is again an operation, and its matrix is the product of the two matrices, exactly as for stochastic matrices in sitting 2. The only thing to watch is the order. A matrix acts on the vector to its <em>right</em>, so the first operation must sit next to the vector, and the last operation ends up <strong>leftmost</strong>. A circuit diagram is read the other way, left to right in time.</p>
+
+<p class="part">The concrete case</p>
+<p>Apply \(H\), then \(S\), then \(H\) to a qubit, and call the whole operation \(R\). Follow \(|0\rangle\) through it, gate by gate:</p>
+<figure>
+<svg viewBox="0 0 640 270" role="img" aria-label="Circuit with gates H, S, H applied in time order left to right, starting from |0>; the states between gates are |+>, |+i>, and ((1+i)/2, (1-i)/2). Below, the matrix R is H S H with the last gate written leftmost, shown by crossing lines. R squared is a question mark.">
+  <text x="20" y="85" class="t s-ink" font-size="15">|0⟩</text>
+  <line x1="50" y1="80" x2="600" y2="80" class="l-ink" stroke-width="1.5"/>
+  <rect x="120" y="60" width="44" height="40" rx="4" class="f-keep-soft"/><rect x="120" y="60" width="44" height="40" rx="4" class="l-keep" stroke-width="1.8"/>
+  <text x="142" y="86" class="t s-keep" font-size="17" text-anchor="middle">H</text>
+  <rect x="290" y="60" width="44" height="40" rx="4" class="f-gate-soft"/><rect x="290" y="60" width="44" height="40" rx="4" class="l-gate" stroke-width="1.8"/>
+  <text x="312" y="86" class="t s-gate" font-size="17" text-anchor="middle">S</text>
+  <rect x="460" y="60" width="44" height="40" rx="4" class="f-other-soft"/><rect x="460" y="60" width="44" height="40" rx="4" class="l-other" stroke-width="1.8"/>
+  <text x="482" y="86" class="t s-other" font-size="17" text-anchor="middle">H</text>
+  <text x="142" y="50" class="ts s-muted" font-size="12" text-anchor="middle">1st</text>
+  <text x="312" y="50" class="ts s-muted" font-size="12" text-anchor="middle">2nd</text>
+  <text x="482" y="50" class="ts s-muted" font-size="12" text-anchor="middle">3rd</text>
+  <text x="227" y="122" class="t s-ink" font-size="14" text-anchor="middle">|+⟩</text>
+  <text x="397" y="122" class="t s-ink" font-size="14" text-anchor="middle">|+i⟩</text>
+  <text x="560" y="122" class="t s-ink" font-size="13" text-anchor="middle">((1+i)/2,</text>
+  <text x="560" y="139" class="t s-ink" font-size="13" text-anchor="middle">(1−i)/2)</text>
+  <text x="50" y="30" class="ts s-muted" font-size="12">time →</text>
+  <!-- product with crossing lines -->
+  <text x="180" y="232" class="t s-ink" font-size="17">R =</text>
+  <text x="250" y="232" class="t s-other" font-size="19" text-anchor="middle">H</text>
+  <text x="312" y="232" class="t s-gate" font-size="19" text-anchor="middle">S</text>
+  <text x="374" y="232" class="t s-keep" font-size="19" text-anchor="middle">H</text>
+  <text x="400" y="232" class="t s-ink" font-size="17">|0⟩</text>
+  <line x1="142" y1="102" x2="368" y2="212" class="l-keep" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="312" y1="102" x2="312" y2="212" class="l-gate" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="482" y1="102" x2="256" y2="212" class="l-other" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="250" y="256" class="ts s-other" font-size="12" text-anchor="middle">last</text>
+  <text x="374" y="256" class="ts s-keep" font-size="12" text-anchor="middle">first</text>
+  <text x="470" y="232" class="t s-ink" font-size="15">R² = ?</text>
+</svg>
+<figcaption>Teal: the gate applied first; blue: second; amber: last. The dashed lines show each gate's place in the product: the circuit reads left to right, the product right to left, so the order reverses. (For \(HSH\) the reversed word happens to read the same, which is why the next figure uses a lopsided circuit.)</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>If \(U_1\) is applied first, then \(U_2\), …, then \(U_n\), the combined operation is</p>
+<div class="math-scroll">\[ U_n \cdots U_2 U_1, \qquad\text{because}\qquad U_2(U_1|\psi\rangle) = (U_2U_1)|\psi\rangle . \]</div>
+<p>It is unitary: \((U_2U_1)^\dagger(U_2U_1) = U_1^\dagger U_2^\dagger U_2 U_1 = U_1^\dagger U_1 = \mathbb{I}\) (the dagger of a product reverses the order).</p>
+
+<p class="part">Derivation</p>
+<p>The gate-by-gate states from the figure, each from an earlier step:</p>
+<ol>
+  <li>\(H|0\rangle = |+\rangle\) (step 3).</li>
+  <li>\(S|+\rangle = |{+i}\rangle = \tfrac{1}{\sqrt2}(|0\rangle + i|1\rangle)\) (step 4).</li>
+  <li>\(H|{+i}\rangle = \tfrac{1}{\sqrt2}\big(|+\rangle + i|-\rangle\big) = \tfrac12\big((1+i)|0\rangle + (1-i)|1\rangle\big)\). That is the first column of \(R\).</li>
+</ol>
+<p>Doing the same for \(|1\rangle\) (or multiplying the three matrices) gives the source's matrix</p>
+<div class="math-scroll">\[ R = HSH = \begin{pmatrix} \tfrac{1+i}{2} & \tfrac{1-i}{2}\\[1mm] \tfrac{1-i}{2} & \tfrac{1+i}{2}\end{pmatrix}. \]</div>
+
+<p class="part">Verification</p>
+<ul>
+  <li>Unitary: column 1 has length \(\tfrac{|1+i|^2 + |1-i|^2}{4} = \tfrac{2+2}{4} = 1\); the two columns' inner product is \(\overline{\tfrac{1+i}{2}}\cdot\tfrac{1-i}{2} + \overline{\tfrac{1-i}{2}}\cdot\tfrac{1+i}{2} = \tfrac{(1-i)^2 + (1+i)^2}{4} = \tfrac{-2i + 2i}{4} = 0\). ✓</li>
+  <li>In Qiskit, a one-qubit circuit with <code>h</code>, <code>s</code>, <code>h</code> and <code>Operator(circuit)</code> returns this same matrix (code box below).</li>
+  <li>Order really matters. The source's Qiskit circuit applies \(H, T, H, S, Y\) in that order:</li>
+</ul>
+<figure>
+<svg viewBox="0 0 640 190" role="img" aria-label="The source's circuit H, T, H, S, Y in time order; its matrix is Y S H T H, the reverse.">
+  <text x="20" y="65" class="t s-ink" font-size="15">q</text>
+  <line x1="40" y1="60" x2="600" y2="60" class="l-ink" stroke-width="1.5"/>
+  <rect x="80" y="40" width="40" height="40" rx="4" class="f-keep-soft"/><rect x="80" y="40" width="40" height="40" rx="4" class="l-keep" stroke-width="1.8"/>
+  <text x="100" y="66" class="t s-keep" font-size="17" text-anchor="middle">H</text>
+  <rect x="180" y="40" width="40" height="40" rx="4" class="f-gate-soft"/><rect x="180" y="40" width="40" height="40" rx="4" class="l-gate" stroke-width="1.8"/>
+  <text x="200" y="66" class="t s-gate" font-size="17" text-anchor="middle">T</text>
+  <rect x="280" y="40" width="40" height="40" rx="4" class="f-gate-soft"/><rect x="280" y="40" width="40" height="40" rx="4" class="l-gate" stroke-width="1.8"/>
+  <text x="300" y="66" class="t s-gate" font-size="17" text-anchor="middle">H</text>
+  <rect x="380" y="40" width="40" height="40" rx="4" class="f-gate-soft"/><rect x="380" y="40" width="40" height="40" rx="4" class="l-gate" stroke-width="1.8"/>
+  <text x="400" y="66" class="t s-gate" font-size="17" text-anchor="middle">S</text>
+  <rect x="480" y="40" width="40" height="40" rx="4" class="f-other-soft"/><rect x="480" y="40" width="40" height="40" rx="4" class="l-other" stroke-width="1.8"/>
+  <text x="500" y="66" class="t s-other" font-size="17" text-anchor="middle">Y</text>
+  <text x="40" y="22" class="ts s-muted" font-size="12">time →</text>
+  <text x="150" y="140" class="t s-ink" font-size="17">matrix =</text>
+  <text x="260" y="140" class="t s-other" font-size="19">Y</text>
+  <text x="290" y="140" class="t s-gate" font-size="19">S</text>
+  <text x="320" y="140" class="t s-gate" font-size="19">H</text>
+  <text x="350" y="140" class="t s-gate" font-size="19">T</text>
+  <text x="380" y="140" class="t s-keep" font-size="19">H</text>
+  <text x="420" y="140" class="ts s-muted" font-size="13">(not H T H S Y)</text>
+  <text x="150" y="174" class="ts s-muted" font-size="12">Teal: applied first, written last. Amber: applied last, written first.</text>
+</svg>
+<figcaption>The source's circuit preview, redrawn. Qiskit's <code>Operator.from_circuit</code> returns \(YSHTH\); the product in drawing order, \(HTHSY\), is a different matrix (checked in the code below).</figcaption>
+</figure>
+
+<p class="part">What it means</p>
+<p>The rule “last gate leftmost” is the same rule as for stochastic matrices, and it holds for the same reason: a matrix acts on what is to its right. Composition also shows a genuinely quantum effect. \(R\) applied twice gives an operation you know well (the checkpoint), and no stochastic matrix on one bit can do the same trick.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: first \(U\), then \(V\) is the matrix \(VU\) (last gate leftmost); products of unitaries are unitary; and \(R = HSH\) sends \(|0\rangle\) to \(\big(\tfrac{1+i}{2}, \tfrac{1-i}{2}\big)\).</p>
+
+<div class="checkpoint" data-alt="x|σx|σ_x|sigmax|sigma_x|not|[[0,1],[1,0]]|(01;10)|σ_x=x|bitflip">
+  <h3>Checkpoint</h3>
+  <p>Compute \(R^2 = RR\). Which operation from step 2 is it? (Hint: \(R^2 = HSH\,HSH\), and \(HH = \mathbb{I}\).)</p>
+  <div class="cp-controls">
+    <label>R² = <input class="cp-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Z"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(R^2 = X\), the NOT operation. \(R\) is a “square root of NOT”.</strong></p>
+    <p>Short route: \(R^2 = HS(HH)SH = HS\,S\,H = HZH\) (step 4: \(S^2 = Z\)). And \(HZH\) sends \(|0\rangle \to |+\rangle \to |-\rangle \to |1\rangle\) and \(|1\rangle \to |-\rangle \to |+\rangle \to |0\rangle\): that is \(X\).</p>
+    <p>Long route, entry by entry:</p>
+    <div class="math-scroll">\[ (R^2)_{00} = \Big(\tfrac{1+i}{2}\Big)^2 + \Big(\tfrac{1-i}{2}\Big)^2 = \tfrac{2i}{4} + \tfrac{-2i}{4} = 0, \qquad
+      (R^2)_{01} = 2\cdot\tfrac{1+i}{2}\cdot\tfrac{1-i}{2} = \tfrac{2\cdot 2}{4} = 1, \]</div>
+    <p>and by symmetry \((R^2)_{10} = 1\), \((R^2)_{11} = 0\). So \(R^2 = \begin{pmatrix}0&1\\1&0\end{pmatrix} = X\).</p>
+    <p><strong>Why no classical analogue:</strong> on one bit, the deterministic operations are the identity, NOT and the two constant maps; squaring any of them gives the identity or a constant map, never NOT. Allowing probabilistic (stochastic) matrices does not help either: no stochastic \(M\) has \(M^2 = X\): the top-left entry of \(M^2\) is \(m_{00}^2 + m_{01}m_{10}\), a sum of non-negative terms, and making it 0 forces \(m_{00} = 0\) and then (column 0 adds to 1) \(m_{10} = 1\), \(m_{01} = 0\), so \(M = \begin{pmatrix}0&0\\1&1\end{pmatrix}\), whose square is itself, not \(X\). Quantum mechanics needs the complex entries of \(R\) to do it.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 5</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps of this sitting, after <code>setup.py</code> (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 5: Composing unitary operations&quot;</span><span class="p">)</span>
+<span class="c1"># first H, then S, then H: the LAST gate is written LEFTMOST</span>
+<span class="n">s5_R</span> <span class="o">=</span> <span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_S</span> <span class="o">@</span> <span class="n">s5_H</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;R = HSH =&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">s5_R</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;R unitary?&quot;</span><span class="p">,</span> <span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">s5_R</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RR =&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">s5_R</span> <span class="o">@</span> <span class="n">s5_R</span><span class="p">],</span> <span class="s2">&quot;  RR = X ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_R</span> <span class="o">@</span> <span class="n">s5_R</span><span class="p">,</span> <span class="n">s5_X</span><span class="p">))</span>
+
+<span class="c1"># the same three gates as a circuit: the drawing reads left to right in time</span>
+<span class="n">s5_qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">s5_qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s5_qc</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s5_qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s5_qc</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">output</span><span class="o">=</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Operator(circuit) = HSH ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">Operator</span><span class="p">(</span><span class="n">s5_qc</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">s5_R</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Operator</span><span class="p">(</span><span class="n">s5_qc</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;latex&quot;</span><span class="p">))</span>
+
+<span class="c1"># order matters: the source&#39;s circuit h, t, h, s, y</span>
+<span class="n">s5_qc2</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">s5_qc2</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s5_qc2</span><span class="o">.</span><span class="n">t</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s5_qc2</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s5_qc2</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s5_qc2</span><span class="o">.</span><span class="n">y</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s5_qc2</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">output</span><span class="o">=</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+<span class="n">s5_U2</span> <span class="o">=</span> <span class="n">Operator</span><span class="o">.</span><span class="n">from_circuit</span><span class="p">(</span><span class="n">s5_qc2</span><span class="p">)</span><span class="o">.</span><span class="n">data</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;matrix = Y S H T H (last gate leftmost)?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_U2</span><span class="p">,</span> <span class="n">s5_Y</span> <span class="o">@</span> <span class="n">s5_S</span> <span class="o">@</span> <span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_T</span> <span class="o">@</span> <span class="n">s5_H</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;matrix = H T H S Y (drawing order)?     &quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s5_U2</span><span class="p">,</span> <span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_T</span> <span class="o">@</span> <span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_S</span> <span class="o">@</span> <span class="n">s5_Y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;final state from |0&gt;:&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">Statevector</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="n">s5_qc2</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 5: Composing unitary operations
+============================================================
+R = HSH = ['[0.5+0.5i, 0.5-0.5i]', '[0.5-0.5i, 0.5+0.5i]']
+R unitary? True
+RR = ['[0, 1]', '[1, 0]']   RR = X ? True
+   ┌───┐┌───┐┌───┐
+q: ┤ H ├┤ S ├┤ H ├
+   └───┘└───┘└───┘
+Operator(circuit) = HSH ? True
+</pre><div class="out out-math">\[\begin{bmatrix}
+\frac{1}{2} + \frac{i}{2} & \frac{1}{2} - \frac{i}{2}  \\
+ \frac{1}{2} - \frac{i}{2} & \frac{1}{2} + \frac{i}{2}  \\
+ \end{bmatrix}\]</div><pre class="out">
+   ┌───┐┌───┐┌───┐┌───┐┌───┐
+q: ┤ H ├┤ T ├┤ H ├┤ S ├┤ Y ├
+   └───┘└───┘└───┘└───┘└───┘
+matrix = Y S H T H (last gate leftmost)? True
+matrix = H T H S Y (drawing order)?      False
+final state from |0&gt;: [0.1464-0.3536i, -0.3536+0.8536i]
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-6" aria-labelledby="h-step-6">
+<div class="progress"><span class="plabel">Step 6 of 6</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-6" tabindex="-1">Step 6: Unitaries on larger systems, and the whole lesson</h2>
+
+<p class="part">Intuition</p>
+<p>Nothing in the definition of a unitary mentions qubits. For a system with classical state set \(\Sigma\) of any size, operations are the \(|\Sigma|\times|\Sigma|\) unitary matrices. The simplest examples are just reshufflings of the classical states, which already make sense classically.</p>
+
+<p class="part">The concrete case</p>
+<p>Take \(\Sigma = \{0, 1, 2\}\) and the operation “add 1, modulo 3”:</p>
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="Left: a cycle 0 to 1 to 2 to 0, the action of A, add one modulo 3. Right: the matrix A with one 1 in every row and column; A dagger A is a question mark.">
+  <defs>
+    <marker id="s5f-gate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-gate"/></marker>
+  </defs>
+  <circle cx="150" cy="50" r="24" class="f-keep-soft"/><circle cx="150" cy="50" r="24" class="l-keep" stroke-width="1.8"/>
+  <text x="150" y="56" class="t s-keep" font-size="17" text-anchor="middle">|0⟩</text>
+  <circle cx="240" cy="190" r="24" class="f-keep-soft"/><circle cx="240" cy="190" r="24" class="l-keep" stroke-width="1.8"/>
+  <text x="240" y="196" class="t s-keep" font-size="17" text-anchor="middle">|1⟩</text>
+  <circle cx="60" cy="190" r="24" class="f-keep-soft"/><circle cx="60" cy="190" r="24" class="l-keep" stroke-width="1.8"/>
+  <text x="60" y="196" class="t s-keep" font-size="17" text-anchor="middle">|2⟩</text>
+  <path d="M 166 70 L 226 168" class="l-gate" stroke-width="2" marker-end="url(#s5f-gate)"/>
+  <path d="M 214 190 L 88 190" class="l-gate" stroke-width="2" marker-end="url(#s5f-gate)"/>
+  <path d="M 74 168 L 134 70" class="l-gate" stroke-width="2" marker-end="url(#s5f-gate)"/>
+  <text x="212" y="112" class="ts s-gate" font-size="13">A</text>
+  <text x="146" y="210" class="ts s-gate" font-size="13">A</text>
+  <text x="78" y="112" class="ts s-gate" font-size="13">A</text>
+  <!-- matrix -->
+  <text x="340" y="56" class="ts s-muted" font-size="12">columns = inputs 0, 1, 2</text>
+  <text x="330" y="125" class="t s-ink" font-size="18">A =</text>
+  <path d="M 385 70 Q 375 115 385 160" class="l-ink" stroke-width="1.5"/>
+  <path d="M 505 70 Q 515 115 505 160" class="l-ink" stroke-width="1.5"/>
+  <text x="410" y="95" class="t s-muted" font-size="17" text-anchor="middle">0</text><text x="445" y="95" class="t s-muted" font-size="17" text-anchor="middle">0</text><text x="480" y="95" class="t s-gate" font-size="17" text-anchor="middle" font-weight="700">1</text>
+  <text x="410" y="125" class="t s-gate" font-size="17" text-anchor="middle" font-weight="700">1</text><text x="445" y="125" class="t s-muted" font-size="17" text-anchor="middle">0</text><text x="480" y="125" class="t s-muted" font-size="17" text-anchor="middle">0</text>
+  <text x="410" y="155" class="t s-muted" font-size="17" text-anchor="middle">0</text><text x="445" y="155" class="t s-gate" font-size="17" text-anchor="middle" font-weight="700">1</text><text x="480" y="155" class="t s-muted" font-size="17" text-anchor="middle">0</text>
+  <text x="340" y="200" class="t s-ink" font-size="15">A†A = ?</text>
+</svg>
+<figcaption>Left: the action of \(A\) on the classical states, a 3-cycle. Right: its matrix; column \(a\) is \(A|a\rangle\), so the blue 1s sit at rows \(a+1 \bmod 3\).</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>A <strong>permutation matrix</strong> has exactly one 1 in every row and every column, and 0 elsewhere. It only rearranges (permutes) the entries of the vector it acts on. Examples: \(\mathbb{I}\), \(X\) on a bit, and</p>
+<div class="math-scroll">\[ A = \begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}, \qquad A|0\rangle = |1\rangle,\quad A|1\rangle = |2\rangle,\quad A|2\rangle = |0\rangle . \]</div>
+<p>A second, genuinely quantum, example on four classical states \(\{0,1,2,3\}\) is the source's \(4\times4\) <strong>quantum Fourier transform</strong>:</p>
+<div class="math-scroll">\[ U = \frac12\begin{pmatrix}1&1&1&1\\ 1&i&-1&-i\\ 1&-1&1&-1\\ 1&-i&-1&i\end{pmatrix}. \]</div>
+
+<p class="part">Derivation</p>
+<p>Check \(U\) with the column test from step 1 (columns orthonormal ⇔ unitary):</p>
+<ol>
+  <li>Every entry has absolute value \(\tfrac12\), so each column has squared length \(4\cdot\tfrac14 = 1\).</li>
+  <li>Columns 0 and 1: \(\tfrac14\big(\bar1\cdot1 + \bar1\cdot i + \bar1\cdot(-1) + \bar1\cdot(-i)\big) = \tfrac14(1 + i - 1 - i) = 0\).</li>
+  <li>Columns 1 and 3: \(\tfrac14\big(1 + \bar{i}(-i) + (-1)(-1) + \overline{(-i)}\,i\big) = \tfrac14\big(1 + (-i)(-i) + 1 + i\cdot i\big) = \tfrac14(1 - 1 + 1 - 1) = 0\). The other pairs work the same way.</li>
+</ol>
+<p>So \(U\) is unitary. Its first column, \(U|0\rangle = \tfrac12(1,1,1,1)\), is the uniform superposition of all four classical states. The quantum Fourier transform exists in every dimension and is central to quantum algorithms.</p>
+
+<p class="part">Verification</p>
+<p>\(U\) is unitary but has negative and complex entries, so it is not stochastic. In the other direction, the stochastic matrix \(\begin{pmatrix}1&1\\0&0\end{pmatrix}\) (the constant-0 function on a bit, from sitting 2) has the column \((1,0)\) twice; two equal columns cannot be orthogonal, so it is not unitary. Stochastic and unitary are different families. Do they overlap? That is the checkpoint.</p>
+
+<p class="part">What it means: the whole of Lesson 01</p>
+<p>The lesson has built two parallel descriptions of a single system. Each sitting added one piece:</p>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="Map of Lesson 01: top row classical, sitting 1 probability vectors and measurement, then sitting 2 stochastic operations; bottom row quantum, sitting 3 quantum state vectors, sitting 4 measurement, sitting 5 unitary operations. Dashed links show the parallels.">
+  <defs>
+    <marker id="s5g-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-muted"/></marker>
+  </defs>
+  <text x="10" y="22" class="ts s-keep" font-size="13" font-weight="600">CLASSICAL</text>
+  <text x="10" y="160" class="ts s-gate" font-size="13" font-weight="600">QUANTUM</text>
+  <rect x="10" y="34" width="190" height="64" rx="8" class="f-keep-soft"/><rect x="10" y="34" width="190" height="64" rx="8" class="l-keep" stroke-width="1.5"/>
+  <text x="105" y="56" class="ts s-keep" font-size="13" text-anchor="middle" font-weight="600">Sitting 1</text>
+  <text x="105" y="76" class="ts s-ink" font-size="13" text-anchor="middle">states Σ, probability</text>
+  <text x="105" y="92" class="ts s-ink" font-size="13" text-anchor="middle">vectors, measurement</text>
+  <rect x="430" y="34" width="200" height="64" rx="8" class="f-keep-soft"/><rect x="430" y="34" width="200" height="64" rx="8" class="l-keep" stroke-width="1.5"/>
+  <text x="530" y="56" class="ts s-keep" font-size="13" text-anchor="middle" font-weight="600">Sitting 2</text>
+  <text x="530" y="76" class="ts s-ink" font-size="13" text-anchor="middle">operations: stochastic</text>
+  <text x="530" y="92" class="ts s-ink" font-size="13" text-anchor="middle">matrices, order Mₙ⋯M₁</text>
+  <line x1="200" y1="66" x2="428" y2="66" class="l-muted" stroke-width="1.5" marker-end="url(#s5g-ink)"/>
+  <rect x="10" y="172" width="190" height="64" rx="8" class="f-gate-soft"/><rect x="10" y="172" width="190" height="64" rx="8" class="l-gate" stroke-width="1.5"/>
+  <text x="105" y="194" class="ts s-gate" font-size="13" text-anchor="middle" font-weight="600">Sitting 3</text>
+  <text x="105" y="214" class="ts s-ink" font-size="13" text-anchor="middle">quantum state vectors</text>
+  <text x="105" y="230" class="ts s-ink" font-size="13" text-anchor="middle">(complex, 2-norm 1)</text>
+  <rect x="220" y="172" width="190" height="64" rx="8" class="f-gate-soft"/><rect x="220" y="172" width="190" height="64" rx="8" class="l-gate" stroke-width="1.5"/>
+  <text x="315" y="194" class="ts s-gate" font-size="13" text-anchor="middle" font-weight="600">Sitting 4</text>
+  <text x="315" y="214" class="ts s-ink" font-size="13" text-anchor="middle">measurement:</text>
+  <text x="315" y="230" class="ts s-ink" font-size="13" text-anchor="middle">Pr(a) = |⟨a|ψ⟩|²</text>
+  <rect x="430" y="172" width="200" height="64" rx="8" class="f-other-soft"/><rect x="430" y="172" width="200" height="64" rx="8" class="l-other" stroke-width="1.8"/>
+  <text x="530" y="194" class="ts s-other" font-size="13" text-anchor="middle" font-weight="600">Sitting 5 (here)</text>
+  <text x="530" y="214" class="ts s-ink" font-size="13" text-anchor="middle">operations: unitary</text>
+  <text x="530" y="230" class="ts s-ink" font-size="13" text-anchor="middle">matrices, order Uₙ⋯U₁</text>
+  <line x1="200" y1="204" x2="218" y2="204" class="l-muted" stroke-width="1.5" marker-end="url(#s5g-ink)"/>
+  <line x1="410" y1="204" x2="428" y2="204" class="l-muted" stroke-width="1.5" marker-end="url(#s5g-ink)"/>
+  <!-- parallels -->
+  <line x1="105" y1="100" x2="105" y2="170" class="l-faint" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="530" y1="100" x2="530" y2="170" class="l-faint" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="115" y="140" class="ts s-muted" font-size="12">1-norm ↔ 2-norm</text>
+  <text x="522" y="140" class="ts s-muted" font-size="12" text-anchor="end">stochastic ↔ unitary</text>
+</svg>
+<figcaption>Teal: the classical description (sittings 1–2). Blue: the quantum description (sittings 3–4). Amber: this sitting. Dashed lines join the matching pieces.</figcaption>
+</figure>
+<div class="tbl">
+<table>
+  <thead><tr><th></th><th>Classical (probabilistic)</th><th>Quantum</th></tr></thead>
+  <tbody>
+    <tr><td>State</td><td>probability vector: entries \(\ge 0\)</td><td>quantum state vector: complex entries</td></tr>
+    <tr><td>Normalisation</td><td>1-norm: \(\sum_a p_a = 1\)</td><td>2-norm: \(\sum_a |\alpha_a|^2 = 1\)</td></tr>
+    <tr><td>Standard-basis measurement</td><td>outcome \(a\) with probability \(p_a\)</td><td>outcome \(a\) with probability \(|\alpha_a|^2\)</td></tr>
+    <tr><td>Operation</td><td>stochastic matrix (keeps the 1-norm of probability vectors)</td><td>unitary matrix (keeps the 2-norm of every vector)</td></tr>
+    <tr><td>Composition</td><td>\(M_n\cdots M_1\), last leftmost</td><td>\(U_n\cdots U_1\), last leftmost</td></tr>
+    <tr><td>Can it be undone?</td><td>not always (constant maps forget)</td><td>always: \(U^{-1} = U^\dagger\)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The difference that matters: amplitudes carry signs and phases, so they can cancel (step 3's interference), and unitaries such as \(H\), \(S\) and \(R\) have no stochastic counterpart.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: unitaries on any system are the \(|\Sigma|\times|\Sigma|\) matrices with orthonormal columns; permutations and the Fourier matrix are examples; and the lesson's whole quantum description mirrors the classical one with the 1-norm replaced by the 2-norm and stochastic by unitary.</p>
+
+<div class="checkpoint" data-alt="yes|y|true|yes,always|always">
+  <h3>Checkpoint</h3>
+  <p>Is every permutation matrix unitary? Answer yes or no. (Test it on \(A\): what is \(A^\dagger A\)? Then think about the columns of a general permutation matrix.)</p>
+  <div class="cp-controls">
+    <label>Unitary? <input class="cp-input" type="text" autocomplete="off" spellcheck="false" placeholder="yes or no"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>Yes. Every permutation matrix is unitary (and stochastic too).</strong></p>
+    <p>For \(A\): it is real, so \(A^\dagger = A^T = \begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}\) (subtract 1 mod 3), and \(A^TA = \mathbb{I}\): adding 1 and then subtracting 1 changes nothing.</p>
+    <p>In general, the columns of a permutation matrix are standard basis vectors \(|f(0)\rangle, |f(1)\rangle, \ldots\) for a one-to-one map \(f\) (one 1 per row means no two columns are equal). Each column has length 1, and two different standard basis vectors are orthogonal, so the columns are orthonormal: \(P^\dagger P = \mathbb{I}\).</p>
+    <p>Each column is also a probability vector, so \(P\) is stochastic. The source states the stronger fact: <em>a matrix is both stochastic and unitary if and only if it is a permutation matrix</em>. These reshufflings are the only operations shared by the classical and quantum descriptions. (Sketch of the converse: a stochastic column with length 1 in the 2-norm and sum 1 in the 1-norm must be a single 1, and orthogonal columns cannot repeat it.)</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 6</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps of this sitting, after <code>setup.py</code> (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 6: Unitaries on larger systems, and the whole lesson&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_is_stochastic</span><span class="p">(</span><span class="n">M</span><span class="p">):</span>
+    <span class="c1"># real, non-negative entries, and every column adds to 1</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">((</span><span class="n">M</span><span class="o">.</span><span class="n">real</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="mf">1e-12</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+            <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="c1"># addition modulo 3 on the classical states {0, 1, 2}</span>
+<span class="n">s5_A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="k">for</span> <span class="n">s5_a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;A|</span><span class="si">{</span><span class="n">s5_a</span><span class="si">}</span><span class="s2">&gt; = |</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">s5_A</span><span class="p">[:,</span><span class="w"> </span><span class="n">s5_a</span><span class="p">])</span><span class="si">}</span><span class="s2">&gt;&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;   &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">A stochastic?&quot;</span><span class="p">,</span> <span class="n">s5_is_stochastic</span><span class="p">(</span><span class="n">s5_A</span><span class="p">),</span> <span class="s2">&quot;  A unitary?&quot;</span><span class="p">,</span> <span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">s5_A</span><span class="p">))</span>
+
+<span class="c1"># the 4x4 quantum Fourier transform</span>
+<span class="n">s5_QFT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span><span class="p">]])</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;QFT unitary?&quot;</span><span class="p">,</span> <span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">s5_QFT</span><span class="p">),</span> <span class="s2">&quot;  stochastic?&quot;</span><span class="p">,</span> <span class="n">s5_is_stochastic</span><span class="p">(</span><span class="n">s5_QFT</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;QFT|0&gt; =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_QFT</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]),</span> <span class="s2">&quot;  QFT|1&gt; =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_QFT</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]))</span>
+
+<span class="c1"># a stochastic matrix that is not unitary: the constant-0 function f1 on a bit</span>
+<span class="n">s5_M1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;M1 (constant 0) stochastic?&quot;</span><span class="p">,</span> <span class="n">s5_is_stochastic</span><span class="p">(</span><span class="n">s5_M1</span><span class="p">),</span> <span class="s2">&quot;  unitary?&quot;</span><span class="p">,</span> <span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">s5_M1</span><span class="p">))</span>
+
+<span class="c1"># every 3x3 permutation matrix is both stochastic and unitary</span>
+<span class="n">s5_perms</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)[:,</span> <span class="nb">list</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;all 6 permutation matrices unitary?&quot;</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">s5_is_unitary</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">s5_perms</span><span class="p">),</span>
+      <span class="s2">&quot;  stochastic?&quot;</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">s5_is_stochastic</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">s5_perms</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 6: Unitaries on larger systems, and the whole lesson
+============================================================
+A|0&gt; = |1&gt;   A|1&gt; = |2&gt;   A|2&gt; = |0&gt;   
+A stochastic? True   A unitary? True
+QFT unitary? True   stochastic? False
+QFT|0&gt; = [0.5, 0.5, 0.5, 0.5]   QFT|1&gt; = [0.5, 0.5i, -0.5, -0.5i]
+M1 (constant 0) stochastic? True   unitary? False
+all 6 permutation matrices unitary? True   stochastic? True
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="consolidation" aria-labelledby="h-consolidation">
+<div class="progress">Consolidation<span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-consolidation" tabindex="-1">Consolidation</h2>
+
+<h3>Digest of the sitting</h3>
+<ul>
+  <li>Operations on quantum states are <strong>unitary</strong> matrices: \(U^\dagger U = \mathbb{I}\) with \(U^\dagger = \overline{U^T}\); equivalently orthonormal columns; equivalently every length is kept.</li>
+  <li><strong>Paulis:</strong> \(X\) is NOT, \(Z\) flips the sign of the \(|1\rangle\) amplitude (\(Z|+\rangle = |-\rangle\)), \(Y = iXZ\); each squares to \(\mathbb{I}\).</li>
+  <li><strong>Hadamard:</strong> \(H|0\rangle = |+\rangle\), \(H|1\rangle = |-\rangle\), \(H|+\rangle = |0\rangle\), \(H|-\rangle = |1\rangle\), \(HH = \mathbb{I}\). Applying \(H\) before measuring tells \(|+\rangle\) from \(|-\rangle\) perfectly.</li>
+  <li><strong>Phases:</strong> \(P_\theta = \mathrm{diag}(1, e^{i\theta})\); \(S = P_{\pi/2}\), \(T = P_{\pi/4}\), \(P_\alpha P_\beta = P_{\alpha+\beta}\), so \(T^2 = S\), \(S^2 = Z\); \(P_\theta^\dagger = P_{-\theta}\); \(S|+\rangle = |{+i}\rangle\).</li>
+  <li><strong>Composition:</strong> first \(U\), then \(V\) is \(VU\). \(R = HSH\) satisfies \(R^2 = X\): a square root of NOT.</li>
+  <li><strong>Larger systems:</strong> permutation matrices are exactly the matrices that are both stochastic and unitary; the \(4\times4\) Fourier matrix is unitary but not stochastic.</li>
+</ul>
+<p><strong>The distinction to keep:</strong> a standard-basis measurement sees only \(|\alpha_a|^2\), but operations see the whole complex amplitude, phase included. A phase that is invisible now can decide the outcome after the next gate.</p>
+
+<h3>Check questions</h3>
+<p>Work them by hand first. The code box below has matching fill-in variables (<code>my_5a</code>, <code>my_5b</code>, <code>my_5c</code>).</p>
+<ol type="a">
+  <li>What is \(T^4\)? Give the matrix, and name it.</li>
+  <li>Start in \(|0\rangle\), apply \(H\), then \(T\), then \(H\), and measure in the standard basis. What is the probability of outcome 0?</li>
+  <li>Start in \(|0\rangle\), apply \(H\) first and then \(S\). Which product, \(SH\) or \(HS\), describes this, and what is the final state (as two amplitudes)?</li>
+</ol>
+
+<details>
+  <summary>Answer key (open after trying)</summary>
+  <h3>(a) \(T^4 = Z\)</h3>
+  <p>Angles add (step 4): \(T^4 = P_{4\cdot\pi/4} = P_\pi = \mathrm{diag}(1, e^{i\pi}) = \begin{pmatrix}1&0\\0&-1\end{pmatrix} = Z\). In the figure of step 4, four 45° turns reach 180°. Equivalently \(T^4 = (T^2)^2 = S^2 = Z\).</p>
+
+  <h3>(b) \(\Pr(0) = \tfrac{2+\sqrt2}{4} \approx 0.8536\)</h3>
+  <p>\(H|0\rangle = |+\rangle\), and \(T|+\rangle = \tfrac{1}{\sqrt2}|0\rangle + \tfrac{1+i}{2}|1\rangle\) (step 4). Apply \(H\) by linearity:</p>
+  <div class="math-scroll">\[ H\Big(\tfrac{1}{\sqrt2}|0\rangle + \tfrac{1+i}{2}|1\rangle\Big) = \tfrac{1}{\sqrt2}|+\rangle + \tfrac{1+i}{2}|-\rangle = \Big(\tfrac12 + \tfrac{1+i}{2\sqrt2}\Big)|0\rangle + \Big(\tfrac12 - \tfrac{1+i}{2\sqrt2}\Big)|1\rangle . \]</div>
+  <p>The \(|0\rangle\) amplitude has real part \(\tfrac12 + \tfrac{1}{2\sqrt2}\) and imaginary part \(\tfrac{1}{2\sqrt2}\), so</p>
+  <div class="math-scroll">\[ \Pr(0) = \Big(\tfrac12 + \tfrac{1}{2\sqrt2}\Big)^2 + \Big(\tfrac{1}{2\sqrt2}\Big)^2 = \tfrac14 + \tfrac{1}{2\sqrt2} + \tfrac18 + \tfrac18 = \tfrac12 + \tfrac{1}{2\sqrt2} = \tfrac{2+\sqrt2}{4} \approx 0.8536 . \]</div>
+  <p>And \(\Pr(1) = \tfrac{2-\sqrt2}{4} \approx 0.1464\). Compare: with \(Z\) in place of \(T\), \(HZH = X\) would give \(\Pr(0) = 0\); with \(\mathbb{I}\), \(\Pr(0) = 1\). The 45° phase lands in between.</p>
+
+  <h3>(c) \(SH\); the state is \(|{+i}\rangle = \big(\tfrac{1}{\sqrt2}, \tfrac{i}{\sqrt2}\big)\)</h3>
+  <p>\(H\) is applied first, so it sits next to the vector: \(SH|0\rangle = S|+\rangle = \tfrac{1}{\sqrt2}(|0\rangle + i|1\rangle) = |{+i}\rangle\). The other product is a different state: \(HS|0\rangle = H|0\rangle = |+\rangle\). (Any global phase times \(|{+i}\rangle\), such as \(\big(\tfrac{i}{\sqrt2}, -\tfrac{1}{\sqrt2}\big)\), is accepted in the code.)</p>
+</details>
+
+<h3>Next</h3>
+<p><strong>Lesson 01 is complete.</strong> Next: <a href="https://setopy.github.io/qiskit-lesson02-course/">Lesson 02, Multiple systems</a>, which puts several systems side by side: tensor products, entanglement, and operations on more than one qubit.</p>
+
+<details class="codeblock" open><summary><span class="code-tag">Python</span> Check questions in code (fill in your answers, then run)</summary><p class="code-note">Replace each <code>None</code> with your answer (write i as <code>1j</code>) and run. Set the <code>SHOW_ANSWERS…</code> switch to <code>True</code> to print the key.</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 5 CHECK QUESTIONS</span>
+<span class="c1">#   (a) T⁴ = ?   Give the 2x2 matrix as [[a, b], [c, d]]   (write i as 1j)</span>
+<span class="c1">#   (b) Start in |0&gt;, apply H, then T, then H, then measure.</span>
+<span class="c1">#       Pr(outcome 0) = ?   (√2 = np.sqrt(2))</span>
+<span class="c1">#   (c) Start in |0&gt;, apply H first and then S.</span>
+<span class="c1">#       The final state = ?   as [amp0, amp1]</span>
+<span class="c1"># ============================================================</span>
+<span class="n">my_5a</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">my_5b</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">my_5c</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Checking your sitting 5 answers&quot;</span><span class="p">)</span>
+<span class="n">s5_ans_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">s5_T</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">s5_ans_b</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">((</span><span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_T</span> <span class="o">@</span> <span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_ket0</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="n">s5_ans_c</span> <span class="o">=</span> <span class="n">s5_S</span> <span class="o">@</span> <span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_ket0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_phase_equal</span><span class="p">(</span><span class="n">mine</span><span class="p">,</span> <span class="n">ans</span><span class="p">):</span>
+    <span class="c1"># equal up to a global phase: same length, and |&lt;ans|mine&gt;| = ||ans|| ||mine||</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mine</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">))</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ans</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(a):&quot;</span><span class="p">,</span> <span class="s2">&quot;not answered&quot;</span> <span class="k">if</span> <span class="n">my_5a</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span>
+      <span class="p">(</span><span class="s2">&quot;correct&quot;</span> <span class="k">if</span> <span class="n">s5_phase_equal</span><span class="p">(</span><span class="n">my_5a</span><span class="p">,</span> <span class="n">s5_ans_a</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;not yet, try again&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(b):&quot;</span><span class="p">,</span> <span class="s2">&quot;not answered&quot;</span> <span class="k">if</span> <span class="n">my_5b</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span>
+      <span class="p">(</span><span class="s2">&quot;correct&quot;</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">my_5b</span><span class="p">,</span> <span class="n">s5_ans_b</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;not yet, try again&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(c):&quot;</span><span class="p">,</span> <span class="s2">&quot;not answered&quot;</span> <span class="k">if</span> <span class="n">my_5c</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span>
+      <span class="p">(</span><span class="s2">&quot;correct (a global phase is fine)&quot;</span> <span class="k">if</span> <span class="n">s5_phase_equal</span><span class="p">(</span><span class="n">my_5c</span><span class="p">,</span> <span class="n">s5_ans_c</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;not yet, try again&quot;</span><span class="p">))</span>
+
+<span class="n">SHOW_ANSWERS_5</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">if</span> <span class="n">SHOW_ANSWERS_5</span><span class="p">:</span>
+    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;Sitting 5 answer key&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(a) T = P_(π/4), and P_α P_β = P_(α+β), so T⁴ = P_π = diag(1, e^(iπ)) = diag(1, -1) = Z&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    T⁴ =&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">s5_vec</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">s5_ans_a</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(b) H|0&gt; = |+&gt;;  T|+&gt; = (1/√2)|0&gt; + ((1+i)/2)|1&gt;;&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    H of that = (1/2 + (1+i)/(2√2))|0&gt; + (1/2 - (1+i)/(2√2))|1&gt;&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    Pr(0) = (1/2 + 1/(2√2))² + (1/(2√2))² = 1/2 + 1/(2√2) = (2+√2)/4 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s5_ans_b</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(c) H first, then S: the matrix is SH (last gate leftmost).&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    SH|0&gt; = S|+&gt; = (1/√2)|0&gt; + (i/√2)|1&gt; = |+i&gt;  =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_ans_c</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    The other order, HS|0&gt; = H|0&gt; = |+&gt; =&quot;</span><span class="p">,</span> <span class="n">s5_vec</span><span class="p">(</span><span class="n">s5_H</span> <span class="o">@</span> <span class="n">s5_S</span> <span class="o">@</span> <span class="n">s5_ket0</span><span class="p">),</span> <span class="s2">&quot;is a different state.&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Checking your sitting 5 answers
+============================================================
+(a): not answered
+(b): not answered
+(c): not answered
+</pre></details></details>
+</section>
+
+<p class="sub source"><strong>Source.</strong> Study notes in our own words, based on J. Watrous, <em>Basics of Quantum Information</em>, Lesson 1 “Single systems” (sections “Quantum information: Unitary operations” and “Qiskit implementation”), IBM Quantum Learning. The figures are redrawn for this page. See the original course for the authoritative text.</p>
+
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var panels = Array.prototype.slice.call(document.querySelectorAll('section.step'));
+    if (panels.length < 2) return;
+    var LAST = panels.length - 1;            /* the consolidation panel */
+    var KEY = 'lesson01-sitting5-progress-v1';
+    var unlocked = 0, current = 0;           /* unlocked = highest panel index the learner may open */
+
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved.u === 'number' && typeof saved.c === 'number') {
+        unlocked = Math.max(0, Math.min(LAST, Math.floor(saved.u)));
+        current = Math.max(0, Math.min(unlocked, Math.floor(saved.c)));
+      }
+    } catch (e) {}
+    function save() {
+      try { window.localStorage.setItem(KEY, JSON.stringify({ u: unlocked, c: current })); } catch (e) {}
+    }
+
+    /* small arithmetic parser: numbers, + - * /, parentheses, √ or sqrt */
+    function evaluate(raw) {
+      var s = String(raw).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·]/g, '*')
+                         .replace(/sqrt/g, '√').replace(/\s+/g, '').replace(/°$/, '');
+      if (!s) return null;
+      var i = 0;
+      function peek() { return s.charAt(i); }
+      function num() {
+        var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+        if (!m) throw new Error('bad');
+        i += m[0].length; return parseFloat(m[0]);
+      }
+      function factor() {
+        var c = peek();
+        if (c === '+') { i++; return factor(); }
+        if (c === '-') { i++; return -factor(); }
+        if (c === '√') { i++; return Math.sqrt(factor()); }
+        if (c === '(') { i++; var v = expr(); if (peek() !== ')') throw new Error('bad'); i++; return v; }
+        return num();
+      }
+      function term() {
+        var v = factor();
+        for (;;) {
+          var c = peek();
+          if (c === '*' || c === '/') { i++; var w = factor(); v = (c === '*') ? v * w : v / w; }
+          else if (c === '√' || c === '(') { v = v * factor(); }
+          else return v;
+        }
+      }
+      function expr() {
+        var v = term();
+        for (;;) {
+          var c = peek();
+          if (c === '+' || c === '-') { i++; var w = term(); v = (c === '+') ? v + w : v - w; }
+          else return v;
+        }
+      }
+      try { var v = expr(); return (i === s.length && isFinite(v)) ? v : null; } catch (e) { return null; }
+    }
+
+    /* progress dots and Back / Next controls in every panel */
+    panels.forEach(function (panel, idx) {
+      var dots = panel.querySelector('.dots');
+      if (dots) {
+        panels.forEach(function (_, j) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot' + (j === LAST ? ' final' : '');
+          b.setAttribute('data-go', String(j));
+          b.setAttribute('aria-label', j === LAST ? 'Consolidation' : 'Step ' + (j + 1));
+          b.addEventListener('click', function () { go(j, true); });
+          dots.appendChild(b);
+        });
+      }
+      var nav = document.createElement('div');
+      nav.className = 'stepnav';
+      nav.innerHTML = '<button type="button" class="btn quiet nav-back">← Back</button>' +
+                      '<span class="nav-status" aria-live="polite"></span>' +
+                      (idx < LAST ? '<button type="button" class="btn nav-next">' +
+                        (idx === LAST - 1 ? 'Go to consolidation →' : 'Next step →') + '</button>' : '');
+      panel.appendChild(nav);
+      nav.querySelector('.nav-back').addEventListener('click', function () { go(idx - 1, true); });
+      var nx = nav.querySelector('.nav-next');
+      if (nx) nx.addEventListener('click', function () { go(idx + 1, true); });
+    });
+
+    /* checkpoints: committing (a typed answer or "I've tried it") unlocks the next panel */
+    Array.prototype.slice.call(document.querySelectorAll('.checkpoint')).forEach(function (cp) {
+      var panel = cp.closest('section.step');
+      var idx = panels.indexOf(panel);
+      var input = cp.querySelector('.cp-input');
+      var fb = cp.querySelector('.cp-feedback');
+      var target = parseFloat(cp.getAttribute('data-answer'));
+      var tol = parseFloat(cp.getAttribute('data-tol') || '0.005');
+      function norm(t) {
+        return String(t).toLowerCase().replace(/\s+/g, '').replace(/[−–—]/g, '-')
+                        .replace(/[|⟩〉>]/g, '').replace(/sqrt/g, '√');
+      }
+      var alts = (cp.getAttribute('data-alt') || '').split('|').filter(Boolean).map(norm);
+      function say(text, cls) { fb.textContent = text; fb.className = 'cp-feedback' + (cls ? ' ' + cls : ''); }
+      cp.querySelector('.cp-check').addEventListener('click', function () {
+        var raw = input.value;
+        var key = norm(raw);
+        var ok;
+        if (alts.indexOf(key) !== -1) { ok = true; }
+        else if (isNaN(target)) {
+          if (!key) { say('Type an answer, or press “I’ve tried it”.', ''); return; }
+          ok = false;
+        }
+        else {
+          var v = evaluate(raw);
+          if (v === null) {
+            say('Type a number (for example 0.5, 1/2, -1 or (2+√3)/4), or press “I’ve tried it”.', '');
+            return;
+          }
+          ok = Math.abs(v - target) <= tol;
+        }
+        if (ok) say('Correct. Open the working below to compare your reasoning; the next step is now open.', 'ok');
+        else say('Not yet. Your answer is recorded and the next step is open, but first open the working below to see where it differs.', 'no');
+        commit(idx);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); cp.querySelector('.cp-check').click(); }
+      });
+      cp.querySelector('.cp-tried').addEventListener('click', function () {
+        say('Noted. Open the working below and compare it with what you wrote; the next step is now open.', '');
+        commit(idx);
+      });
+    });
+
+    function commit(idx) {
+      if (unlocked < idx + 1) unlocked = Math.min(LAST, idx + 1);
+      save(); render();
+    }
+
+    function go(j, user) {
+      if (j < 0 || j > unlocked || j > LAST) return;
+      current = j; save(); render();
+      if (user) {
+        var top = panels[j].getBoundingClientRect().top + window.pageYOffset - 8;
+        window.scrollTo(0, Math.max(0, top));
+        var h = panels[j].querySelector('h2');
+        if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+      }
+    }
+
+    function render() {
+      panels.forEach(function (panel, idx) {
+        panel.classList.toggle('is-current', idx === current);
+        Array.prototype.slice.call(panel.querySelectorAll('.dot')).forEach(function (d) {
+          var j = parseInt(d.getAttribute('data-go'), 10);
+          d.classList.toggle('is-here', j === current);
+          d.classList.toggle('is-open', j <= unlocked);
+          d.disabled = j > unlocked;
+          if (j === current) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+        });
+        var back = panel.querySelector('.nav-back');
+        if (back) back.disabled = idx === 0;
+        var nx = panel.querySelector('.nav-next');
+        if (nx) nx.disabled = idx >= unlocked;
+        var st = panel.querySelector('.nav-status');
+        if (st) {
+          st.textContent = (idx < LAST && idx >= unlocked)
+            ? 'Answer the checkpoint, or press “I’ve tried it”, to open the next step.'
+            : (idx === LAST ? 'All six steps done.' : '');
+        }
+      });
+    }
+
+    render();
+    root.classList.add('paced');
+  } catch (err) {
+    root.classList.remove('paced');   /* fall back to showing every step */
+  }
+})();
+</script>
+
+<script id="code-copy">
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.copy-code'); if (!b) return;
+  var t = b.parentNode.querySelector('pre.hl').innerText;
+  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); };
+  try { navigator.clipboard.writeText(t).then(done, done); } catch (err) { done(); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01 · Sitting 3</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #f1efe9; --ink: #1c1d21; --muted: #5d6068; --rule: #d9d5cc;
+    --keep: #0f766e; --keep-soft: #d5efeb;      /* teal: outcome 0 / kept part / Π0 */
+    --other: #b45309; --other-soft: #f8e5cf;    /* amber: outcome 1 / Π1 */
+    --gate: #2557c7; --gate-soft: #e3eafb;      /* blue: gates and given state */
+    --faint: #b8b4aa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+      --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+      --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+    --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+    --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font: 600 1.9rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 6px; }
+  h2 { font: 600 1.35rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 44px 0 10px;
+       padding-top: 14px; border-top: 1px solid var(--rule); }
+  h3 { font: 600 1.08rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 26px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  p, li { overflow-wrap: anywhere; }
+  code { font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel);
+         padding: 1px 4px; border-radius: 4px; }
+  .box { background: var(--panel); border-left: 4px solid var(--gate); padding: 10px 14px; margin: 16px 0;
+         border-radius: 0 6px 6px 0; }
+  .box.keep { border-left-color: var(--keep); }
+  .box.other { border-left-color: var(--other); }
+  .takeaway { font-style: italic; }
+  .math-scroll { overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 20px 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tbl { overflow-x: auto; }
+  details { background: var(--panel); border-radius: 6px; padding: 10px 14px; margin-top: 14px; }
+  summary { cursor: pointer; font: 600 1rem system-ui, -apple-system, sans-serif; }
+  ol.steps li, ul li { margin: 4px 0; }
+  /* SVG classes: colours come from the tokens above */
+  .s-ink { fill: var(--ink); } .s-muted { fill: var(--muted); }
+  .s-keep { fill: var(--keep); } .s-other { fill: var(--other); } .s-gate { fill: var(--gate); }
+  .f-bg { fill: var(--bg); } .f-panel { fill: var(--panel); }
+  .f-keep-soft { fill: var(--keep-soft); } .f-other-soft { fill: var(--other-soft); } .f-gate-soft { fill: var(--gate-soft); }
+  .l-ink { stroke: var(--ink); fill: none; } .l-faint { stroke: var(--faint); fill: none; }
+  .l-keep { stroke: var(--keep); fill: none; } .l-other { stroke: var(--other); fill: none; }
+  .l-gate { stroke: var(--gate); fill: none; } .l-muted { stroke: var(--muted); fill: none; }
+  .t { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .ts { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* ---------- paced steps ---------- */
+  section.step { margin-top: 44px; padding-top: 10px; border-top: 2px solid var(--rule); }
+  section.step > h2 { border-top: 0; margin-top: 4px; padding-top: 0; }
+  .part { font: 600 0.78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.06em;
+          text-transform: uppercase; color: var(--muted); margin: 28px 0 4px; }
+  .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+              font: 600 0.9rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .dots { display: none; flex-wrap: wrap; gap: 2px; }
+  .dot { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer;
+         display: inline-flex; align-items: center; justify-content: center; }
+  .dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+                 border: 2px solid var(--faint); background: transparent; }
+  .dot.final::before { border-radius: 3px; }
+  .dot.is-open::before { border-color: var(--keep); background: var(--keep-soft); }
+  .dot.is-here::before { border-color: var(--keep); background: var(--keep); }
+  .dot:disabled { cursor: default; }
+  .dot:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; border-radius: 4px; }
+  .checkpoint { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--other);
+                border-radius: 0 8px 8px 0; padding: 4px 16px 14px; margin: 30px 0 10px; }
+  .checkpoint > h3 { margin-top: 14px; }
+  .checkpoint details { background: var(--bg); }
+  .cp-controls { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px;
+                 font: 0.95rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-controls label { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cp-input { width: 9.5em; font: 1rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 5px 8px;
+              background: var(--bg); color: var(--ink); border: 1px solid var(--faint); border-radius: 6px; }
+  .btn { font: 600 0.92rem system-ui, -apple-system, "Segoe UI", sans-serif; padding: 6px 12px; border-radius: 6px;
+         border: 1px solid var(--gate); background: var(--gate-soft); color: var(--ink); cursor: pointer; }
+  .btn.quiet { background: transparent; border-color: var(--faint); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn:focus-visible, .cp-input:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; }
+  .cp-feedback { min-height: 1.2em; margin: 6px 0 0; font: 0.95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-feedback.ok { color: var(--keep); } .cp-feedback.no { color: var(--other); }
+  .stepnav { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+             margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .nav-status { flex: 1 1 200px; color: var(--muted); font: 0.9rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .paced-only { display: none; }
+  .paced .paced-only { display: block; }
+  .paced .dots { display: inline-flex; }
+  .paced .cp-controls, .paced .stepnav { display: flex; }
+  .paced section.step { display: none; border-top: 0; margin-top: 28px; }
+  .paced section.step.is-current { display: block; }
+</style>
+<style>mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}mjx-assistive-mml{max-width:100%!important}</style>
+<style>
+  .crumbs { font: 0.92rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); margin: 0 0 14px; }
+  a { color: var(--gate); }
+  .credit { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+</style>
+<style id="code-blocks">
+details.codeblock { margin: 18px 0 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+details.codeblock > summary { cursor: pointer; padding: 10px 14px; font: 600 0.92rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-tag { display: inline-block; font-size: 0.72rem; letter-spacing: .02em; padding: 2px 7px; border-radius: 6px; margin-right: 6px;
+  background: var(--gate-soft); color: var(--gate); }
+.code-note { margin: 0 14px 8px; font-size: 0.85rem; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-wrap { position: relative; margin: 0 10px 10px; }
+pre.hl { margin: 0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; max-width: 100%;
+  font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #ffffff; border: 1px solid var(--rule); }
+pre.hl code { font: inherit; background: none; border: 0; padding: 0; }
+.copy-code { position: absolute; top: 6px; right: 6px; font: 0.75rem -apple-system, sans-serif; padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+details.code-out { margin: 0 10px 12px; }
+details.code-out > summary { cursor: pointer; font: 0.85rem -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); padding: 4px 2px; }
+pre.out { margin: 6px 0; padding: 10px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto;
+  font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; border-radius: 0; }
+div.out-math { margin: 6px 0; padding: 4px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f8f8f8; }
+.hl .c { color: #3D7B7B; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #008000; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #9C6500 } /* Comment.Preproc */
+.hl .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.hl .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #E40000 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #008400 } /* Generic.Inserted */
+.hl .go { color: #717171 } /* Generic.Output */
+.hl .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #008000 } /* Keyword.Pseudo */
+.hl .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #B00040 } /* Keyword.Type */
+.hl .m { color: #666 } /* Literal.Number */
+.hl .s { color: #BA2121 } /* Literal.String */
+.hl .na { color: #687822 } /* Name.Attribute */
+.hl .nb { color: #008000 } /* Name.Builtin */
+.hl .nc { color: #00F; font-weight: bold } /* Name.Class */
+.hl .no { color: #800 } /* Name.Constant */
+.hl .nd { color: #A2F } /* Name.Decorator */
+.hl .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #00F } /* Name.Function */
+.hl .nl { color: #767600 } /* Name.Label */
+.hl .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #19177C } /* Name.Variable */
+.hl .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #666 } /* Literal.Number.Bin */
+.hl .mf { color: #666 } /* Literal.Number.Float */
+.hl .mh { color: #666 } /* Literal.Number.Hex */
+.hl .mi { color: #666 } /* Literal.Number.Integer */
+.hl .mo { color: #666 } /* Literal.Number.Oct */
+.hl .sa { color: #BA2121 } /* Literal.String.Affix */
+.hl .sb { color: #BA2121 } /* Literal.String.Backtick */
+.hl .sc { color: #BA2121 } /* Literal.String.Char */
+.hl .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.hl .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #BA2121 } /* Literal.String.Double */
+.hl .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.hl .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.hl .sx { color: #008000 } /* Literal.String.Other */
+.hl .sr { color: #A45A77 } /* Literal.String.Regex */
+.hl .s1 { color: #BA2121 } /* Literal.String.Single */
+.hl .ss { color: #19177C } /* Literal.String.Symbol */
+.hl .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #00F } /* Name.Function.Magic */
+.hl .vc { color: #19177C } /* Name.Variable.Class */
+.hl .vg { color: #19177C } /* Name.Variable.Global */
+.hl .vi { color: #19177C } /* Name.Variable.Instance */
+.hl .vm { color: #19177C } /* Name.Variable.Magic */
+.hl .il { color: #666 } /* Literal.Number.Integer.Long */
+.hl { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .hl .hll { background-color: #49483e }
+:root:not([data-theme="light"]) .hl { background: #272822; color: #F8F8F2 }
+:root:not([data-theme="light"]) .hl .c { color: #959077 } /* Comment */
+:root:not([data-theme="light"]) .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root:not([data-theme="light"]) .hl .esc { color: #F8F8F2 } /* Escape */
+:root:not([data-theme="light"]) .hl .g { color: #F8F8F2 } /* Generic */
+:root:not([data-theme="light"]) .hl .k { color: #66D9EF } /* Keyword */
+:root:not([data-theme="light"]) .hl .l { color: #AE81FF } /* Literal */
+:root:not([data-theme="light"]) .hl .n { color: #F8F8F2 } /* Name */
+:root:not([data-theme="light"]) .hl .o { color: #FF4689 } /* Operator */
+:root:not([data-theme="light"]) .hl .x { color: #F8F8F2 } /* Other */
+:root:not([data-theme="light"]) .hl .p { color: #F8F8F2 } /* Punctuation */
+:root:not([data-theme="light"]) .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .hl .cm { color: #959077 } /* Comment.Multiline */
+:root:not([data-theme="light"]) .hl .cp { color: #959077 } /* Comment.Preproc */
+:root:not([data-theme="light"]) .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .hl .c1 { color: #959077 } /* Comment.Single */
+:root:not([data-theme="light"]) .hl .cs { color: #959077 } /* Comment.Special */
+:root:not([data-theme="light"]) .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root:not([data-theme="light"]) .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root:not([data-theme="light"]) .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root:not([data-theme="light"]) .hl .go { color: #66D9EF } /* Generic.Output */
+:root:not([data-theme="light"]) .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root:not([data-theme="light"]) .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .hl .gu { color: #959077 } /* Generic.Subheading */
+:root:not([data-theme="light"]) .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root:not([data-theme="light"]) .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root:not([data-theme="light"]) .hl .m { color: #AE81FF } /* Literal.Number */
+:root:not([data-theme="light"]) .hl .s { color: #E6DB74 } /* Literal.String */
+:root:not([data-theme="light"]) .hl .na { color: #A6E22E } /* Name.Attribute */
+:root:not([data-theme="light"]) .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root:not([data-theme="light"]) .hl .nc { color: #A6E22E } /* Name.Class */
+:root:not([data-theme="light"]) .hl .no { color: #66D9EF } /* Name.Constant */
+:root:not([data-theme="light"]) .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root:not([data-theme="light"]) .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root:not([data-theme="light"]) .hl .ne { color: #A6E22E } /* Name.Exception */
+:root:not([data-theme="light"]) .hl .nf { color: #A6E22E } /* Name.Function */
+:root:not([data-theme="light"]) .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root:not([data-theme="light"]) .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root:not([data-theme="light"]) .hl .nx { color: #A6E22E } /* Name.Other */
+:root:not([data-theme="light"]) .hl .py { color: #F8F8F2 } /* Name.Property */
+:root:not([data-theme="light"]) .hl .nt { color: #FF4689 } /* Name.Tag */
+:root:not([data-theme="light"]) .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root:not([data-theme="light"]) .hl .ow { color: #FF4689 } /* Operator.Word */
+:root:not([data-theme="light"]) .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root:not([data-theme="light"]) .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root:not([data-theme="light"]) .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root:not([data-theme="light"]) .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root:not([data-theme="light"]) .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .hl .hll { background-color: #49483e }
+:root[data-theme="dark"] .hl { background: #272822; color: #F8F8F2 }
+:root[data-theme="dark"] .hl .c { color: #959077 } /* Comment */
+:root[data-theme="dark"] .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root[data-theme="dark"] .hl .esc { color: #F8F8F2 } /* Escape */
+:root[data-theme="dark"] .hl .g { color: #F8F8F2 } /* Generic */
+:root[data-theme="dark"] .hl .k { color: #66D9EF } /* Keyword */
+:root[data-theme="dark"] .hl .l { color: #AE81FF } /* Literal */
+:root[data-theme="dark"] .hl .n { color: #F8F8F2 } /* Name */
+:root[data-theme="dark"] .hl .o { color: #FF4689 } /* Operator */
+:root[data-theme="dark"] .hl .x { color: #F8F8F2 } /* Other */
+:root[data-theme="dark"] .hl .p { color: #F8F8F2 } /* Punctuation */
+:root[data-theme="dark"] .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root[data-theme="dark"] .hl .cm { color: #959077 } /* Comment.Multiline */
+:root[data-theme="dark"] .hl .cp { color: #959077 } /* Comment.Preproc */
+:root[data-theme="dark"] .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root[data-theme="dark"] .hl .c1 { color: #959077 } /* Comment.Single */
+:root[data-theme="dark"] .hl .cs { color: #959077 } /* Comment.Special */
+:root[data-theme="dark"] .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root[data-theme="dark"] .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root[data-theme="dark"] .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root[data-theme="dark"] .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root[data-theme="dark"] .hl .go { color: #66D9EF } /* Generic.Output */
+:root[data-theme="dark"] .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root[data-theme="dark"] .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .hl .gu { color: #959077 } /* Generic.Subheading */
+:root[data-theme="dark"] .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root[data-theme="dark"] .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root[data-theme="dark"] .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root[data-theme="dark"] .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root[data-theme="dark"] .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root[data-theme="dark"] .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root[data-theme="dark"] .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root[data-theme="dark"] .hl .m { color: #AE81FF } /* Literal.Number */
+:root[data-theme="dark"] .hl .s { color: #E6DB74 } /* Literal.String */
+:root[data-theme="dark"] .hl .na { color: #A6E22E } /* Name.Attribute */
+:root[data-theme="dark"] .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root[data-theme="dark"] .hl .nc { color: #A6E22E } /* Name.Class */
+:root[data-theme="dark"] .hl .no { color: #66D9EF } /* Name.Constant */
+:root[data-theme="dark"] .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root[data-theme="dark"] .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root[data-theme="dark"] .hl .ne { color: #A6E22E } /* Name.Exception */
+:root[data-theme="dark"] .hl .nf { color: #A6E22E } /* Name.Function */
+:root[data-theme="dark"] .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root[data-theme="dark"] .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root[data-theme="dark"] .hl .nx { color: #A6E22E } /* Name.Other */
+:root[data-theme="dark"] .hl .py { color: #F8F8F2 } /* Name.Property */
+:root[data-theme="dark"] .hl .nt { color: #FF4689 } /* Name.Tag */
+:root[data-theme="dark"] .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root[data-theme="dark"] .hl .ow { color: #FF4689 } /* Operator.Word */
+:root[data-theme="dark"] .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root[data-theme="dark"] .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root[data-theme="dark"] .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root[data-theme="dark"] .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root[data-theme="dark"] .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root[data-theme="dark"] .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root[data-theme="dark"] .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root[data-theme="dark"] .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root[data-theme="dark"] .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root[data-theme="dark"] .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root[data-theme="dark"] .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root[data-theme="dark"] .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root[data-theme="dark"] .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root[data-theme="dark"] .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root[data-theme="dark"] .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root[data-theme="dark"] .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root[data-theme="dark"] .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root[data-theme="dark"] .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+<main>
+
+<nav class="crumbs" aria-label="Course navigation"><a href="index.html">Lesson 01 course</a> · <a href="sitting2_classical_operations.html">← Sitting 2: Classical operations</a></nav>
+<h1>Sitting 3: Quantum state vectors</h1>
+<p class="sub">Lesson 01 “Single systems” (Watrous), sections “Quantum state vectors”, “Examples of qubit states” and “Quantum states of other systems”, plus the Qiskit section “Define and display state vectors”.</p>
+
+<div class="box">
+  <strong>Where we stopped.</strong> Sittings 1 and 2 described the state of a system \(X\) with classical state set \(\Sigma\) by a <em>probability vector</em>: a column indexed by \(\Sigma\) whose entries are non-negative real numbers that add up to 1. Operations were stochastic matrices acting on those columns. This sitting keeps the column, keeps the indexing by \(\Sigma\), and changes only the two rules the entries must obey. That small change is where quantum information begins.
+</div>
+
+<h3>Where we are going</h3>
+<p>One question runs through the sitting: <em>what exactly is a quantum state of a single system, and how do we write, check and name one?</em> We take it in five steps, one idea each:</p>
+<ol class="steps">
+  <li><strong>From probabilities to amplitudes.</strong> The two rules for a quantum state vector (complex entries, Euclidean norm 1), side by side with the classical rules, and how to compute \(|z|^2\).</li>
+  <li><strong>Qubit state examples.</strong> Check the source's four qubit states one by one, and meet the word <em>superposition</em>.</li>
+  <li><strong>Naming kets, and the bra.</strong> \(|+\rangle\), \(|-\rangle\), \(|\psi\rangle\); reading an entry as \(\langle a|\psi\rangle\); building \(\langle\psi|\) by transposing <em>and</em> conjugating.</li>
+  <li><strong>Quantum states of other systems.</strong> The same rules for a fan switch, a decimal digit and the four card suits.</li>
+  <li><strong>Qiskit's <code>Statevector</code>.</strong> Build, check with <code>is_valid()</code>, display with <code>draw('latex')</code>, and see that \(|+\rangle\) and \(|-\rangle\) are genuinely different vectors.</li>
+</ol>
+
+<h3>What we need from earlier sittings</h3>
+<ul>
+  <li>A <strong>classical state set</strong> \(\Sigma\) is finite and non-empty, e.g. \(\Sigma = \{0,1\}\) for a bit. Vectors describing \(X\) have one entry for each \(a \in \Sigma\).</li>
+  <li>The <strong>standard basis</strong> vector \(|a\rangle\) has a 1 in entry \(a\) and 0 elsewhere. \(\langle a|\) is the same thing written as a row. For \(\Sigma=\{0,1\}\): \(|0\rangle = \begin{pmatrix}1\\0\end{pmatrix}\), \(|1\rangle = \begin{pmatrix}0\\1\end{pmatrix}\), \(\langle 0| = (1\ \ 0)\).</li>
+  <li>A <strong>probability vector</strong> has entries \(p_a \ge 0\) with \(\sum_{a\in\Sigma} p_a = 1\), and it can be written \(\sum_a p_a |a\rangle\).</li>
+  <li>A <strong>complex number</strong> \(z = x + iy\) has real part \(x\), imaginary part \(y\), and \(i^2 = -1\). Its <strong>complex conjugate</strong> is \(\bar z = x - iy\) (flip the sign of the imaginary part).</li>
+</ul>
+
+<div class="box keep paced-only">
+  <strong>How this page works.</strong> You see one step at a time. Each step ends with a checkpoint: predict the answer, then type it and press <em>Check</em> (or work it on paper and press <em>I've tried it</em>). That opens the next step. The working stays folded until you open it. You can go back to any earlier step with <em>Back</em> or the dots.
+</div>
+
+<!-- ======================================================= -->
+<section class="step" id="step-1" aria-labelledby="h-step-1">
+<div class="progress"><span class="plabel">Step 1 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-1" tabindex="-1">Step 1: From probabilities to amplitudes</h2>
+
+<p class="part">Intuition</p>
+<p>A probability vector says “how likely is each classical state”. A quantum state vector looks the same on paper, a column indexed by \(\Sigma\), but its entries are a different kind of number. They are <strong>amplitudes</strong>: complex numbers, which may be negative or imaginary. What must add to 1 is no longer the entries themselves but the <strong>squares of their sizes</strong>. Everything distinctive about quantum information, including every quantum speed-up, comes from this one change of rules.</p>
+
+<p class="part">The concrete case</p>
+<p>On the left, the classical state of a fair coin-flip bit, \((\tfrac12, \tfrac12)\). On the right, one complex number, \(z = \tfrac12 - \tfrac12 i\), drawn in the complex plane, to show what “the size of an amplitude” means.</p>
+<figure>
+<svg viewBox="0 0 640 320" role="img" aria-label="Left: a probability vector with two bars of height one half each. Right: the complex number one half minus one half i in the complex plane, with real leg one half, imaginary leg minus one half, and squared size one half">
+  <text x="20" y="28" class="ts s-ink" font-size="15" font-weight="600">Classical: (1/2, 1/2)</text>
+  <line x1="40" y1="70" x2="250" y2="70" class="l-faint" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="16" y="74" class="t s-muted" font-size="12">1</text>
+  <line x1="40" y1="250" x2="250" y2="250" class="l-ink" stroke-width="1"/>
+  <rect x="70" y="160" width="60" height="90" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <rect x="160" y="160" width="60" height="90" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="100" y="152" class="t s-keep" font-size="14" text-anchor="middle">1/2</text>
+  <text x="190" y="152" class="t s-keep" font-size="14" text-anchor="middle">1/2</text>
+  <text x="100" y="270" class="t s-muted" font-size="13" text-anchor="middle">0</text>
+  <text x="190" y="270" class="t s-muted" font-size="13" text-anchor="middle">1</text>
+  <text x="20" y="300" class="ts s-ink" font-size="13">entries ≥ 0, entries add to 1</text>
+
+  <text x="330" y="28" class="ts s-ink" font-size="15" font-weight="600">One amplitude: z = 1/2 − i/2</text>
+  <line x1="350" y1="165" x2="615" y2="165" class="l-faint" stroke-width="1"/>
+  <line x1="480" y1="45" x2="480" y2="290" class="l-faint" stroke-width="1"/>
+  <text x="598" y="182" class="t s-muted" font-size="12">Re</text>
+  <text x="486" y="56" class="t s-muted" font-size="12">Im</text>
+  <circle cx="480" cy="165" r="120" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="566" y="76" class="t s-muted" font-size="12">size 1</text>
+  <line x1="480" y1="165" x2="540" y2="165" class="l-keep" stroke-width="3"/>
+  <line x1="540" y1="165" x2="540" y2="225" class="l-other" stroke-width="3"/>
+  <line x1="480" y1="165" x2="540" y2="225" class="l-gate" stroke-width="2.5"/>
+  <circle cx="540" cy="225" r="4" class="s-gate"/>
+  <text x="510" y="156" class="t s-keep" font-size="12" text-anchor="middle">x = 1/2</text>
+  <text x="547" y="200" class="t s-other" font-size="12">y = −1/2</text>
+  <text x="547" y="243" class="t s-gate" font-size="13">z</text>
+  <text x="330" y="300" class="ts s-ink" font-size="13">|z|² = x² + y² = 1/4 + 1/4 = 1/2</text>
+</svg>
+<figcaption>Left: a probability vector; each entry is itself a probability. Right: an amplitude is a point in the complex plane. Teal: its real part \(x\); amber: its imaginary part \(y\); blue: the arrow to \(z\). The squared length of the blue arrow is \(|z|^2\) (Pythagoras).</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>Let \(X\) have classical state set \(\Sigma\). A <strong>quantum state vector</strong> of \(X\) is a column vector \(|\psi\rangle\), indexed by \(\Sigma\), with entries \(\alpha_a\) (\(a\in\Sigma\)) such that</p>
+<ol>
+  <li>every entry \(\alpha_a\) is a <strong>complex number</strong>, and</li>
+  <li>the <strong>absolute values squared</strong> add to 1: \(\displaystyle\sum_{a\in\Sigma} |\alpha_a|^2 = 1\).</li>
+</ol>
+<p>For a complex number \(z = x + iy\) (with \(x, y\) real), the absolute value is its distance from 0 in the complex plane, so</p>
+<div class="math-scroll">\[ |z|^2 = x^2 + y^2 = z\,\bar z . \]</div>
+<p>The <strong>Euclidean norm</strong> of a column vector \(v\) with entries \(\alpha_1,\dots,\alpha_n\) is \(\|v\| = \sqrt{\sum_{k=1}^n |\alpha_k|^2}\). Rule 2 therefore says exactly \(\|\,|\psi\rangle\| = 1\): a quantum state vector is a <strong>unit vector</strong>.</p>
+
+<div class="tbl"><table>
+  <tr><th></th><th>Probabilistic state</th><th>Quantum state</th></tr>
+  <tr><td>entries</td><td>real, \(p_a \ge 0\)</td><td>complex \(\alpha_a\), any sign or phase</td></tr>
+  <tr><td>condition</td><td>\(\sum_a p_a = 1\)</td><td>\(\sum_a |\alpha_a|^2 = 1\), i.e. \(\|\,|\psi\rangle\| = 1\)</td></tr>
+</table></div>
+
+<p class="part">Derivation</p>
+<h3>Why \(|z|^2 = z\bar z\)</h3>
+<ol>
+  <li>Multiply out: \(z\bar z = (x+iy)(x-iy) = x^2 - ixy + ixy - i^2y^2\).</li>
+  <li>The two middle terms cancel, and \(-i^2 = +1\). So \(z\bar z = x^2 + y^2\).</li>
+  <li>By Pythagoras on the figure, \(x^2 + y^2\) is the squared length of the arrow to \(z\), which is \(|z|^2\).</li>
+</ol>
+<h3>Worked example: \(z = \tfrac12 - \tfrac12 i\)</h3>
+<ol>
+  <li>Read off \(x = \tfrac12\) and \(y = -\tfrac12\) (the sign belongs to \(y\)).</li>
+  <li>Square and add: \(|z|^2 = \tfrac14 + \tfrac14 = \tfrac12\). The minus sign disappears when squared.</li>
+  <li>Same by conjugation: \(\bar z = \tfrac12 + \tfrac12 i\), and \(z\bar z = \tfrac14 - \tfrac14 i^2 = \tfrac14 + \tfrac14 = \tfrac12\).</li>
+</ol>
+
+<p class="part">Verification</p>
+<p>Real numbers are complex numbers with \(y = 0\), so for them \(|z|^2\) is just the ordinary square: \(|-\tfrac23|^2 = \tfrac49\). A common slip is to square \(z\) instead: \(z^2 = (\tfrac12 - \tfrac12 i)^2 = \tfrac14 - \tfrac12 i + \tfrac14 i^2 = -\tfrac12 i\), which is not even a real number. Size squared is \(z\bar z\), never \(z^2\) (unless \(z\) is real).</p>
+
+<p class="part">What it means</p>
+<p>The entries of \(|\psi\rangle\) are not probabilities. In Sitting 4 we will see that measuring \(X\) in the standard basis gives outcome \(a\) with probability \(|\alpha_a|^2\); rule 2 is exactly what makes those numbers add to 1. The extra information carried by an amplitude (its sign, or more generally its direction in the complex plane) is invisible to that measurement but matters when the state is transformed.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: a quantum state vector is a column of complex amplitudes indexed by \(\Sigma\) whose squared sizes \(|\alpha_a|^2 = \alpha_a\bar\alpha_a\) add to 1, i.e. a unit vector in the Euclidean norm.</p>
+
+<div class="checkpoint" data-answer="0.5555556" data-tol="0.005">
+  <h3>Checkpoint</h3>
+  <p>The next step uses the amplitude \(\alpha = \dfrac{1+2i}{3}\). Predict \(|\alpha|^2\) (a fraction or a decimal).</p>
+  <div class="cp-controls">
+    <label>|α|² = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1/2"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(|\alpha|^2 = \tfrac59 \approx 0.5556\).</strong></p>
+    <ol>
+      <li>Split into real and imaginary parts: \(\alpha = \tfrac13 + \tfrac23 i\), so \(x = \tfrac13\), \(y = \tfrac23\).</li>
+      <li>\(|\alpha|^2 = x^2 + y^2 = \tfrac19 + \tfrac49 = \tfrac59\).</li>
+      <li>Check by conjugation: \(\alpha\bar\alpha = \dfrac{(1+2i)(1-2i)}{9} = \dfrac{1 - 4i^2}{9} = \dfrac{1+4}{9} = \dfrac59\).</li>
+    </ol>
+    <p>The common wrong answer is \(\big(\tfrac{1+2}{3}\big)^2 = 1\): adding the real and imaginary parts before squaring treats \(i\) as if it were 1.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 1</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 3: quantum state vectors</span>
+<span class="c1"># (runs after setup.py; uses only np, Statevector, display, show)</span>
+<span class="c1"># ============================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_norm2</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+    <span class="c1"># sum of |entry|^2  (the squared Euclidean norm)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 1: From probabilities to amplitudes</span><span class="se">\n</span><span class="s2">        quantum: complex entries, sum of |entry|^2 = 1&quot;</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">])</span>                <span class="c1"># a probability vector (classical)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;classical (1/2, 1/2): entries &gt;= 0 ?&quot;</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">p</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)),</span> <span class="s2">&quot;  sum =&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>                            <span class="c1"># worked example: z = 1/2 - (1/2)i</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;z =&quot;</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="s2">&quot;  Re^2 + Im^2 =&quot;</span><span class="p">,</span> <span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span>
+      <span class="s2">&quot;  z * conj(z) =&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">z</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">z</span><span class="p">))</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="s2">&quot;  abs(z)**2 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">a0</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span>                           <span class="c1"># checkpoint number</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;|(1+2i)/3|^2 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;= 5/9 ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">9</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 1: From probabilities to amplitudes
+        quantum: complex entries, sum of |entry|^2 = 1
+============================================================
+classical (1/2, 1/2): entries &gt;= 0 ? True   sum = 1.0
+z = (0.5-0.5j)   Re^2 + Im^2 = 0.5   z * conj(z) = 0.5   abs(z)**2 = 0.5
+|(1+2i)/3|^2 = 0.5556 = 5/9 ? True
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-2" aria-labelledby="h-step-2">
+<div class="progress"><span class="plabel">Step 2 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-2" tabindex="-1">Step 2: Qubit state examples</h2>
+
+<p class="part">Intuition</p>
+<p>A <strong>qubit</strong> is just a bit, \(\Sigma = \{0,1\}\), that we allow to be in a quantum state. So a qubit state is a column of two amplitudes \((\alpha_0, \alpha_1)\) with \(|\alpha_0|^2 + |\alpha_1|^2 = 1\). To check a candidate, square the size of each entry and see whether the pieces fill exactly one whole.</p>
+
+<p class="part">The concrete case</p>
+<p>The source's four examples. Each bar has total length 1 when the vector is valid: teal is \(|\alpha_0|^2\), amber is \(|\alpha_1|^2\).</p>
+<figure>
+<svg viewBox="0 0 640 290" role="img" aria-label="Four stacked bars, one per example state; each has a teal part for the squared size of the first amplitude and an amber part for the second, and each bar fills the full length 1: 1 plus 0, 0 plus 1, one half plus one half, five ninths plus four ninths">
+  <text x="16" y="26" class="ts s-muted" font-size="13" font-weight="600">state (α₀, α₁)</text>
+  <text x="300" y="26" class="ts s-muted" font-size="13" font-weight="600">|α₀|² (teal) + |α₁|² (amber)</text>
+  <line x1="300" y1="38" x2="300" y2="280" class="l-faint" stroke-width="1"/>
+  <line x1="600" y1="38" x2="600" y2="280" class="l-faint" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="600" y="286" class="t s-muted" font-size="11" text-anchor="middle">1</text>
+  <text x="300" y="286" class="t s-muted" font-size="11" text-anchor="middle">0</text>
+
+  <text x="16" y="70" class="t s-ink" font-size="14">|0⟩ = (1, 0)</text>
+  <rect x="300" y="51" width="300" height="28" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="450" y="70" class="t s-ink" font-size="13" text-anchor="middle">1</text>
+
+  <text x="16" y="130" class="t s-ink" font-size="14">|1⟩ = (0, 1)</text>
+  <rect x="300" y="111" width="300" height="28" class="f-other-soft l-other" stroke-width="1.5"/>
+  <text x="450" y="130" class="t s-ink" font-size="13" text-anchor="middle">1</text>
+
+  <text x="16" y="190" class="t s-ink" font-size="14">(1/√2, 1/√2)</text>
+  <rect x="300" y="171" width="150" height="28" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <rect x="450" y="171" width="150" height="28" class="f-other-soft l-other" stroke-width="1.5"/>
+  <text x="375" y="190" class="t s-ink" font-size="13" text-anchor="middle">1/2</text>
+  <text x="525" y="190" class="t s-ink" font-size="13" text-anchor="middle">1/2</text>
+
+  <text x="16" y="250" class="t s-ink" font-size="14">((1+2i)/3, −2/3)</text>
+  <rect x="300" y="231" width="166.7" height="28" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <rect x="466.7" y="231" width="133.3" height="28" class="f-other-soft l-other" stroke-width="1.5"/>
+  <text x="383" y="250" class="t s-ink" font-size="13" text-anchor="middle">5/9</text>
+  <text x="533" y="250" class="t s-ink" font-size="13" text-anchor="middle">4/9</text>
+</svg>
+<figcaption>Every bar reaches the dashed line at 1, so all four are valid qubit states. The 5/9 in the last row is the checkpoint answer from Step 1.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>A <strong>linear combination</strong> of \(|0\rangle\) and \(|1\rangle\) is any vector \(\alpha_0|0\rangle + \alpha_1|1\rangle\) with complex numbers \(\alpha_0, \alpha_1\); it is the column \(\begin{pmatrix}\alpha_0\\ \alpha_1\end{pmatrix}\). Every qubit vector is one. When such a vector is a quantum state and both amplitudes are non-zero, we say the qubit is in a <strong>superposition</strong> of the classical states 0 and 1. For quantum states, “superposition” and “linear combination” mean essentially the same thing.</p>
+<p>A <strong>normalisation constant</strong> is a positive number \(c\) that rescales a non-zero vector \(v\) into a unit vector: \(c = 1/\|v\|\), so that \(\|c\,v\| = c\,\|v\| = 1\).</p>
+
+<p class="part">Derivation</p>
+<h3>Checking each example, entry by entry</h3>
+<ol>
+  <li>\(|0\rangle = (1, 0)\): \(|1|^2 + |0|^2 = 1\). Its entries are complex numbers whose imaginary parts happen to be 0.</li>
+  <li>\(|1\rangle = (0, 1)\): \(|0|^2 + |1|^2 = 1\).</li>
+  <li>\(\tfrac{1}{\sqrt2}|0\rangle + \tfrac{1}{\sqrt2}|1\rangle\): \(\big|\tfrac{1}{\sqrt2}\big|^2 + \big|\tfrac{1}{\sqrt2}\big|^2 = \tfrac12 + \tfrac12 = 1\).</li>
+  <li>\(\tfrac{1+2i}{3}|0\rangle - \tfrac23|1\rangle\): from Step 1, \(\big|\tfrac{1+2i}{3}\big|^2 = \tfrac59\); and \(\big|-\tfrac23\big|^2 = \tfrac49\). Total \(\tfrac59 + \tfrac49 = 1\).</li>
+</ol>
+<h3>Why a normalisation constant is \(1/\|v\|\)</h3>
+<p>Scaling every entry by \(c > 0\) scales every \(|\alpha_a|^2\) by \(c^2\), so \(\|c\,v\|^2 = c^2\|v\|^2\). Setting this equal to 1 gives \(c = 1/\|v\|\). Example: \(v = (1, 1)\) has \(\|v\|^2 = 2\), so \(c = 1/\sqrt2\), which produces example 3.</p>
+
+<p class="part">Verification</p>
+<p>A near miss shows the rule has teeth. The vector \((\tfrac13, \tfrac23)\) has entries that look like “parts of a whole”, but \(\tfrac19 + \tfrac49 = \tfrac59 \ne 1\), so it is <em>not</em> a quantum state. (Its entries do not add to 1 either, so it is not a probability vector.) It returns in Step 5.</p>
+
+<p class="part">What it means</p>
+<p>\(|0\rangle\) and \(|1\rangle\) are the quantum states that correspond to the qubit simply <em>being</em> in classical state 0 or 1. The other two examples are states with no classical counterpart. In particular \(\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)\) is <em>not</em> the same thing as the probabilistic state \((\tfrac12, \tfrac12)\) of a random bit, even though both will give 0 or 1 with probability \(\tfrac12\) when measured in the standard basis; the difference shows up when the state is transformed before measuring (later sittings).</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: a qubit state is \(\alpha_0|0\rangle + \alpha_1|1\rangle\) with \(|\alpha_0|^2 + |\alpha_1|^2 = 1\); any non-zero vector becomes one after dividing by its norm.</p>
+
+<div class="checkpoint" data-answer="0.5773503" data-tol="0.003">
+  <h3>Checkpoint</h3>
+  <p>Find the positive constant \(c\) that makes \(c\begin{pmatrix}1\\ 1+i\end{pmatrix}\) a valid qubit state.</p>
+  <div class="cp-controls">
+    <label>c = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1/√2"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(c = \tfrac{1}{\sqrt3} \approx 0.5774\).</strong></p>
+    <ol>
+      <li>\(|1|^2 = 1\).</li>
+      <li>\(|1+i|^2 = 1^2 + 1^2 = 2\) (real part 1, imaginary part 1).</li>
+      <li>\(\|v\|^2 = 1 + 2 = 3\), so \(c = 1/\sqrt3\).</li>
+      <li>Check: \(\big|\tfrac{1}{\sqrt3}\big|^2 + \big|\tfrac{1+i}{\sqrt3}\big|^2 = \tfrac13 + \tfrac23 = 1\).</li>
+    </ol>
+    <p>If you got \(1/\sqrt2\), you probably used \(|1+i|^2 = 1\); if you got \(1/\sqrt5\), you probably computed \((1+1)^2 = 4\). The imaginary part contributes \(1^2\), not \(i^2\).</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 2</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 2: Qubit state examples</span><span class="se">\n</span><span class="s2">        each is a unit vector, and a linear combination of |0&gt;, |1&gt;&quot;</span><span class="p">)</span>
+<span class="n">ket0</span><span class="p">,</span> <span class="n">ket1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">s3_examples</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;|0&gt;&quot;</span><span class="p">:</span>              <span class="n">ket0</span><span class="p">,</span>
+    <span class="s2">&quot;|1&gt;&quot;</span><span class="p">:</span>              <span class="n">ket1</span><span class="p">,</span>
+    <span class="s2">&quot;(1/√2, 1/√2)&quot;</span><span class="p">:</span>     <span class="n">ket0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">ket1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+    <span class="s2">&quot;((1+2i)/3, -2/3)&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">ket0</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">ket1</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s3_examples</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">18s</span><span class="si">}</span><span class="s2"> |entries|^2 = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">   sum = </span><span class="si">{</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span><span class="p">])</span>                 <span class="c1"># checkpoint: c * (1, 1+i)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(1, 1+i): squared norm =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  c = 1/√3 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+      <span class="s2">&quot;  norm after scaling =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">raw</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 2: Qubit state examples
+        each is a unit vector, and a linear combination of |0&gt;, |1&gt;
+============================================================
+|0&gt;                |entries|^2 = [1 0]   sum = 1.0000
+|1&gt;                |entries|^2 = [0 1]   sum = 1.0000
+(1/√2, 1/√2)       |entries|^2 = [0.5 0.5]   sum = 1.0000
+((1+2i)/3, -2/3)   |entries|^2 = [0.5556 0.4444]   sum = 1.0000
+(1, 1+i): squared norm = 3.0   c = 1/√3 = 0.5774   norm after scaling = 1.0
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-3" aria-labelledby="h-step-3">
+<div class="progress"><span class="plabel">Step 3 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-3" tabindex="-1">Step 3: Naming kets, and the bra ⟨ψ|</h2>
+
+<p class="part">Intuition</p>
+<p>Some states come up so often they get their own names. Inside a ket we may write <em>any</em> label we like: \(|0\rangle\) names a standard basis vector, but \(|+\rangle\), \(|-\rangle\) or \(|\psi\rangle\) can name any vector we choose. Two companion ideas come with this: a row vector \(\langle a|\) <em>reads off</em> one entry of a ket, and every ket \(|\psi\rangle\) has a partner row \(\langle\psi|\), its <strong>bra</strong>, made by transposing and conjugating.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Left: unit circle with ket zero along the horizontal axis, ket one vertical, ket plus at 45 degrees and ket minus at minus 45 degrees. Right: the column (1+2i)/3, minus 2/3 is turned into the row (1-2i)/3, minus 2/3; the sign of i flips">
+  <text x="20" y="28" class="ts s-ink" font-size="15" font-weight="600">Named real states</text>
+  <line x1="25" y1="160" x2="265" y2="160" class="l-faint" stroke-width="1"/>
+  <line x1="140" y1="45" x2="140" y2="280" class="l-faint" stroke-width="1"/>
+  <circle cx="140" cy="160" r="100" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="140" y1="160" x2="240" y2="160" class="l-ink" stroke-width="2"/>
+  <circle cx="240" cy="160" r="3.5" class="s-ink"/>
+  <text x="244" y="152" class="t s-ink" font-size="13">|0⟩</text>
+  <line x1="140" y1="160" x2="140" y2="60" class="l-ink" stroke-width="2"/>
+  <circle cx="140" cy="60" r="3.5" class="s-ink"/>
+  <text x="146" y="56" class="t s-ink" font-size="13">|1⟩</text>
+  <line x1="140" y1="160" x2="210.7" y2="89.3" class="l-keep" stroke-width="2.5"/>
+  <circle cx="210.7" cy="89.3" r="3.5" class="s-keep"/>
+  <text x="216" y="84" class="t s-keep" font-size="13">|+⟩</text>
+  <line x1="140" y1="160" x2="210.7" y2="230.7" class="l-other" stroke-width="2.5"/>
+  <circle cx="210.7" cy="230.7" r="3.5" class="s-other"/>
+  <text x="216" y="245" class="t s-other" font-size="13">|−⟩</text>
+  <text x="20" y="292" class="ts s-muted" font-size="12">entries: |+⟩ = (1/√2, 1/√2), |−⟩ = (1/√2, −1/√2)</text>
+
+  <text x="330" y="28" class="ts s-ink" font-size="15" font-weight="600">Ket → bra</text>
+  <text x="330" y="100" class="t s-gate" font-size="14">|ψ⟩ =</text>
+  <path d="M385 58 h-6 v84 h6" class="l-ink" stroke-width="1.5"/>
+  <path d="M475 58 h6 v84 h-6" class="l-ink" stroke-width="1.5"/>
+  <text x="430" y="88" class="t s-ink" font-size="14" text-anchor="middle">(1+2i)/3</text>
+  <text x="430" y="125" class="t s-ink" font-size="14" text-anchor="middle">−2/3</text>
+  <path d="M430 152 v48" class="l-muted" stroke-width="1.5"/>
+  <path d="M424 192 l6 10 l6 -10" class="l-muted" stroke-width="1.5"/>
+  <text x="442" y="176" class="ts s-muted" font-size="12">transpose, then conjugate</text>
+  <text x="442" y="191" class="ts s-muted" font-size="12">each entry</text>
+  <text x="330" y="240" class="t s-gate" font-size="14">⟨ψ| =</text>
+  <path d="M385 218 h-6 v34 h6" class="l-ink" stroke-width="1.5"/>
+  <path d="M615 218 h6 v34 h-6" class="l-ink" stroke-width="1.5"/>
+  <rect x="392" y="222" width="94" height="26" rx="4" class="f-other-soft"/>
+  <text x="439" y="240" class="t s-other" font-size="14" text-anchor="middle">(1−2i)/3</text>
+  <text x="560" y="240" class="t s-ink" font-size="14" text-anchor="middle">−2/3</text>
+  <text x="330" y="285" class="ts s-muted" font-size="12">amber: the only change is the sign of i</text>
+</svg>
+<figcaption>Left: the named states \(|+\rangle\) (teal) and \(|-\rangle\) (amber) next to \(|0\rangle\) and \(|1\rangle\); both are unit vectors, at \(\pm 45^\circ\). Right: the bra of the source's \(|\psi\rangle\). Transposing turns the column into a row; conjugating flips the sign of \(i\) (amber). The real entry \(-\tfrac23\) is its own conjugate.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<ul>
+  <li><strong>Plus and minus states:</strong> \(|+\rangle = \tfrac{1}{\sqrt2}|0\rangle + \tfrac{1}{\sqrt2}|1\rangle\) and \(|-\rangle = \tfrac{1}{\sqrt2}|0\rangle - \tfrac{1}{\sqrt2}|1\rangle\). Two more named states you will meet (not in this section of the source, but standard): \(|{+i}\rangle = \tfrac{1}{\sqrt2}|0\rangle + \tfrac{i}{\sqrt2}|1\rangle\) and \(|{-i}\rangle = \tfrac{1}{\sqrt2}|0\rangle - \tfrac{i}{\sqrt2}|1\rangle\).</li>
+  <li><strong>An arbitrary ket</strong> \(|\psi\rangle\): any vector indexed by \(\Sigma\), not necessarily a standard basis vector. \(\psi\) is just a name.</li>
+  <li><strong>Reading an entry:</strong> for \(a \in \Sigma\), the product of the row \(\langle a|\) with the column \(|\psi\rangle\) is the entry of \(|\psi\rangle\) at index \(a\). We write \(\langle a|\psi\rangle\) for \(\langle a|\,|\psi\rangle\).</li>
+  <li><strong>The bra</strong> \(\langle\psi|\) is the <strong>conjugate transpose</strong> of \(|\psi\rangle\): write the column as a row, and replace each entry \(\alpha_a\) by \(\bar\alpha_a\). In Dirac notation, \(|\psi\rangle = \sum_a \alpha_a|a\rangle\) gives \(\langle\psi| = \sum_a \bar\alpha_a\langle a|\).</li>
+</ul>
+
+<p class="part">Derivation</p>
+<h3>Reading off entries of \(|\psi\rangle = \tfrac{1+2i}{3}|0\rangle - \tfrac23|1\rangle\)</h3>
+<div class="math-scroll">\[ \langle 0|\psi\rangle = \begin{pmatrix}1 & 0\end{pmatrix}\begin{pmatrix}\frac{1+2i}{3}\\[1mm] -\frac23\end{pmatrix} = 1\cdot\tfrac{1+2i}{3} + 0\cdot\big(-\tfrac23\big) = \tfrac{1+2i}{3}, \qquad \langle 1|\psi\rangle = 0\cdot\tfrac{1+2i}{3} + 1\cdot\big(-\tfrac23\big) = -\tfrac23 . \]</div>
+<p>The 1 in \(\langle a|\) picks out row \(a\); the 0 kills the other entry.</p>
+<h3>Building \(\langle\psi|\)</h3>
+<ol>
+  <li>Transpose: \(\begin{pmatrix}\tfrac{1+2i}{3} & -\tfrac23\end{pmatrix}\).</li>
+  <li>Conjugate each entry: \(\overline{\tfrac{1+2i}{3}} = \tfrac{1-2i}{3}\), and \(\overline{-\tfrac23} = -\tfrac23\) (real).</li>
+  <li>Result: \(\langle\psi| = \begin{pmatrix}\tfrac{1-2i}{3} & -\tfrac23\end{pmatrix} = \tfrac{1-2i}{3}\langle 0| - \tfrac23\langle 1|\).</li>
+</ol>
+
+<p class="part">Verification</p>
+<p>Why conjugate? Multiply the bra by its own ket:</p>
+<div class="math-scroll">\[ \langle\psi|\psi\rangle = \tfrac{1-2i}{3}\cdot\tfrac{1+2i}{3} + \big(-\tfrac23\big)\big(-\tfrac23\big) = \tfrac59 + \tfrac49 = 1 = \|\,|\psi\rangle\|^2 . \]</div>
+<p>Each term is \(\bar\alpha_a\alpha_a = |\alpha_a|^2\), so \(\langle\psi|\psi\rangle\) is the sum in rule 2. Without the conjugate (plain transpose) we would get \(\big(\tfrac{1+2i}{3}\big)^2 + \tfrac49 = \tfrac{-3+4i}{9} + \tfrac49 = \tfrac{1+4i}{9}\), which is not even real. The named states pass the same test: \(\langle +|+\rangle = \tfrac12 + \tfrac12 = 1\) and \(\langle {+i}|{+i}\rangle = \tfrac12 + \overline{\big(\tfrac{i}{\sqrt2}\big)}\tfrac{i}{\sqrt2} = \tfrac12 + \tfrac{-i\cdot i}{2} = 1\).</p>
+
+<p class="part">What it means</p>
+<p>\(\langle a|\psi\rangle\) is the amplitude the state assigns to classical state \(a\), the number that (squared in size) will become a measurement probability in Sitting 4. The bra is the tool for inner products: \(\langle\psi|\psi\rangle = 1\) is a compact way to say “\(|\psi\rangle\) is a quantum state”, and more general \(\langle\phi|\psi\rangle\) will measure how much two states overlap.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: kets can carry any name; \(\langle a|\psi\rangle\) is the entry of \(|\psi\rangle\) at \(a\); \(\langle\psi|\) is the row of conjugated entries, which is what makes \(\langle\psi|\psi\rangle = \sum_a|\alpha_a|^2\).</p>
+
+<div class="checkpoint" data-answer="-0.6666667" data-tol="0.005" data-alt="-2i/3|-2/3i|-(2/3)i|-2/3*i|-0.667i|-0.6667i">
+  <h3>Checkpoint</h3>
+  <p>Let \(|\psi\rangle = \tfrac{2-i}{3}|0\rangle + \tfrac{2i}{3}|1\rangle\). Write down \(\langle\psi| = \big(\ ?\ \ \ ?\ \big)\). Then type the <strong>imaginary part of its second entry</strong> (the coefficient of \(\langle 1|\)). Watch the sign.</p>
+  <div class="cp-controls">
+    <label>Im(second entry) = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1/3"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(\langle\psi| = \tfrac{2+i}{3}\langle 0| - \tfrac{2i}{3}\langle 1|\), so the imaginary part of the second entry is \(-\tfrac23\).</strong></p>
+    <ol>
+      <li>Transpose: \(\big(\tfrac{2-i}{3}\ \ \ \tfrac{2i}{3}\big)\).</li>
+      <li>Conjugate: \(\overline{2-i} = 2+i\) and \(\overline{2i} = -2i\). Both signs of \(i\) flip.</li>
+      <li>So \(\langle\psi| = \big(\tfrac{2+i}{3}\ \ \ -\tfrac{2i}{3}\big)\).</li>
+      <li>Check it is a state: \(\langle\psi|\psi\rangle = \tfrac{(2+i)(2-i)}{9} + \tfrac{(-2i)(2i)}{9} = \tfrac{5}{9} + \tfrac{4}{9} = 1\).</li>
+    </ol>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 3</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 3: Naming kets, and the bra &lt;psi|</span><span class="se">\n</span><span class="s2">        &lt;a|psi&gt; is the entry at a;  &lt;psi| = conjugate transpose&quot;</span><span class="p">)</span>
+<span class="n">ketp</span> <span class="o">=</span> <span class="p">(</span><span class="n">ket0</span> <span class="o">+</span> <span class="n">ket1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>           <span class="c1"># |+&gt;</span>
+<span class="n">ketm</span> <span class="o">=</span> <span class="p">(</span><span class="n">ket0</span> <span class="o">-</span> <span class="n">ket1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>           <span class="c1"># |-&gt;</span>
+<span class="n">ketpi</span> <span class="o">=</span> <span class="p">(</span><span class="n">ket0</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">ket1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>     <span class="c1"># |+i&gt;</span>
+<span class="n">ketmi</span> <span class="o">=</span> <span class="p">(</span><span class="n">ket0</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">ket1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>     <span class="c1"># |-i&gt;</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;|+&gt;&quot;</span><span class="p">,</span> <span class="n">ketp</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;|-&gt;&quot;</span><span class="p">,</span> <span class="n">ketm</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;|+i&gt;&quot;</span><span class="p">,</span> <span class="n">ketpi</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;|-i&gt;&quot;</span><span class="p">,</span> <span class="n">ketmi</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">   unit vector ? </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">v</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">])</span>      <span class="c1"># the source&#39;s |psi&gt;</span>
+<span class="n">bra0</span><span class="p">,</span> <span class="n">bra1</span> <span class="o">=</span> <span class="n">ket0</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">ket1</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>   <span class="c1"># rows &lt;0|, &lt;1|</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&lt;0|psi&gt; =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">((</span><span class="n">bra0</span> <span class="o">@</span> <span class="n">psi</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;   &lt;1|psi&gt; =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">((</span><span class="n">bra1</span> <span class="o">@</span> <span class="n">psi</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">bra_psi</span> <span class="o">=</span> <span class="n">psi</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>          <span class="c1"># &lt;psi| : transpose AND conjugate</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&lt;psi| =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">bra_psi</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  (the i flips sign)&quot;</span><span class="p">)</span>
+<span class="n">psi_cp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="n">j</span> <span class="o">/</span> <span class="mi">3</span><span class="p">])</span>   <span class="c1"># checkpoint state</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;checkpoint |psi&gt; =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">psi_cp</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  unit ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">psi_cp</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;checkpoint &lt;psi| =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">psi_cp</span><span class="o">.</span><span class="n">conj</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 3: Naming kets, and the bra &lt;psi|
+        &lt;a|psi&gt; is the entry at a;  &lt;psi| = conjugate transpose
+============================================================
+|+&gt;   = [0.7071 0.7071]   unit vector ? True
+|-&gt;   = [ 0.7071 -0.7071]   unit vector ? True
+|+i&gt;  = [0.7071+0.j     0.    +0.7071j]   unit vector ? True
+|-i&gt;  = [0.7071+0.j     0.    -0.7071j]   unit vector ? True
+&lt;0|psi&gt; = (0.3333+0.6667j)    &lt;1|psi&gt; = (-0.6667+0j)
+&lt;psi| = [[ 0.3333-0.6667j -0.6667-0.j    ]]   (the i flips sign)
+checkpoint |psi&gt; = [0.6667-0.3333j 0.    +0.6667j]   unit ? True
+checkpoint &lt;psi| = [0.6667+0.3333j 0.    -0.6667j]
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-4" aria-labelledby="h-step-4">
+<div class="progress"><span class="plabel">Step 4 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-4" tabindex="-1">Step 4: Quantum states of other systems</h2>
+
+<p class="part">Intuition</p>
+<p>Nothing in the two rules mentions \(\{0,1\}\). Any system with a finite, non-empty classical state set \(\Sigma\) has quantum states: one complex amplitude per element of \(\Sigma\), squared sizes adding to 1. As \(\Sigma\) grows, the column becomes tedious, and Dirac notation, a sum of named kets, takes over.</p>
+
+<p class="part">The concrete case</p>
+<p>The source's card-suit state, with \(\Sigma = \{\clubsuit, \diamondsuit, \heartsuit, \spadesuit\}\):</p>
+<div class="math-scroll">\[ |\psi\rangle = \tfrac12|\clubsuit\rangle + \tfrac{i}{2}|\diamondsuit\rangle - \tfrac12|\heartsuit\rangle - \tfrac{i}{2}|\spadesuit\rangle . \]</div>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="Four small complex planes, one per suit. Club: arrow of length one half pointing right. Diamond: up (i over 2). Heart: left (minus one half). Spade: down (minus i over 2). Each has squared size one quarter; the four add to 1">
+  <text x="95" y="30" class="t s-ink" font-size="14" text-anchor="middle">♣ : 1/2</text>
+  <text x="245" y="30" class="t s-ink" font-size="14" text-anchor="middle">♦ : i/2</text>
+  <text x="395" y="30" class="t s-ink" font-size="14" text-anchor="middle">♥ : −1/2</text>
+  <text x="545" y="30" class="t s-ink" font-size="14" text-anchor="middle">♠ : −i/2</text>
+  <line x1="30" y1="115" x2="160" y2="115" class="l-faint" stroke-width="1"/><line x1="95" y1="50" x2="95" y2="180" class="l-faint" stroke-width="1"/>
+  <line x1="180" y1="115" x2="310" y2="115" class="l-faint" stroke-width="1"/><line x1="245" y1="50" x2="245" y2="180" class="l-faint" stroke-width="1"/>
+  <line x1="330" y1="115" x2="460" y2="115" class="l-faint" stroke-width="1"/><line x1="395" y1="50" x2="395" y2="180" class="l-faint" stroke-width="1"/>
+  <line x1="480" y1="115" x2="610" y2="115" class="l-faint" stroke-width="1"/><line x1="545" y1="50" x2="545" y2="180" class="l-faint" stroke-width="1"/>
+  <circle cx="95" cy="115" r="50" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="245" cy="115" r="50" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="395" cy="115" r="50" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="545" cy="115" r="50" class="l-faint" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="95" y1="115" x2="145" y2="115" class="l-gate" stroke-width="3"/><circle cx="145" cy="115" r="4" class="s-gate"/>
+  <line x1="245" y1="115" x2="245" y2="65" class="l-gate" stroke-width="3"/><circle cx="245" cy="65" r="4" class="s-gate"/>
+  <line x1="395" y1="115" x2="345" y2="115" class="l-gate" stroke-width="3"/><circle cx="345" cy="115" r="4" class="s-gate"/>
+  <line x1="545" y1="115" x2="545" y2="165" class="l-gate" stroke-width="3"/><circle cx="545" cy="165" r="4" class="s-gate"/>
+  <text x="95" y="210" class="t s-keep" font-size="13" text-anchor="middle">|α|² = 1/4</text>
+  <text x="245" y="210" class="t s-keep" font-size="13" text-anchor="middle">|α|² = 1/4</text>
+  <text x="395" y="210" class="t s-keep" font-size="13" text-anchor="middle">|α|² = 1/4</text>
+  <text x="545" y="210" class="t s-keep" font-size="13" text-anchor="middle">|α|² = 1/4</text>
+  <text x="320" y="242" class="ts s-ink" font-size="13" text-anchor="middle">1/4 + 1/4 + 1/4 + 1/4 = 1</text>
+</svg>
+<figcaption>Each panel is the complex plane for one amplitude (right = positive real, up = positive imaginary). Blue: the amplitude. All four point in different directions, but each has size \(\tfrac12\) (the dashed circle), so each contributes \(\tfrac14\).</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>For any finite non-empty \(\Sigma\), a quantum state of \(X\) is</p>
+<div class="math-scroll">\[ |\psi\rangle = \sum_{a\in\Sigma} \alpha_a |a\rangle, \qquad \alpha_a \in \mathbb{C}, \qquad \sum_{a\in\Sigma}|\alpha_a|^2 = 1 . \]</div>
+<p>Writing it as a column needs an <strong>ordering</strong> of \(\Sigma\) (which element is row 1, row 2, ...). The Dirac form does not: each amplitude is attached to its own label. The <strong>uniform superposition</strong> over \(\Sigma\) is \(\tfrac{1}{\sqrt{|\Sigma|}}\sum_{a\in\Sigma}|a\rangle\), where \(|\Sigma|\) is the number of elements of \(\Sigma\).</p>
+
+<p class="part">Derivation</p>
+<h3>Three checks from the source</h3>
+<ol>
+  <li><strong>Fan switch</strong>, \(\Sigma = \{\text{high}, \text{medium}, \text{low}, \text{off}\}\) in that order: \(\tfrac12|\text{high}\rangle - \tfrac{i}{2}|\text{low}\rangle + \tfrac{1}{\sqrt2}|\text{off}\rangle\), i.e. the column \(\big(\tfrac12,\ 0,\ -\tfrac{i}{2},\ \tfrac{1}{\sqrt2}\big)\). The zero for “medium” is simply a term that is not written. Sum: \(\tfrac14 + 0 + \tfrac14 + \tfrac12 = 1\).</li>
+  <li><strong>Decimal digit</strong>, \(\Sigma = \{0,\dots,9\}\): \(\tfrac{1}{\sqrt{385}}\sum_{k=0}^{9}(k+1)|k\rangle\). The squared sizes are \((k+1)^2/385\), and \(1^2 + 2^2 + \dots + 10^2 = \tfrac{10\cdot 11\cdot 21}{6} = 385\), so they add to 1. That is where 385 comes from.</li>
+  <li><strong>Uniform superposition</strong>: each of the \(|\Sigma|\) entries is \(1/\sqrt{|\Sigma|}\), with squared size \(1/|\Sigma|\); there are \(|\Sigma|\) of them, total 1. For the suits, \(|\Sigma| = 4\) and every entry is \(\tfrac12\).</li>
+</ol>
+<h3>Choosing an ordering for the suits</h3>
+<p>With the order \(\clubsuit, \diamondsuit, \heartsuit, \spadesuit\), the suit state is the column \(\big(\tfrac12,\ \tfrac{i}{2},\ -\tfrac12,\ -\tfrac{i}{2}\big)\). A different order would permute the rows; the Dirac expression stays the same.</p>
+
+<p class="part">Verification</p>
+<p>The suit state: \(\big|\tfrac12\big|^2 + \big|\tfrac{i}{2}\big|^2 + \big|-\tfrac12\big|^2 + \big|-\tfrac{i}{2}\big|^2 = 4\cdot\tfrac14 = 1\) (the figure's four quarters). Note \(|i/2|^2 = \tfrac{i}{2}\cdot\tfrac{-i}{2} = \tfrac14\): the size of \(i\) is 1.</p>
+
+<p class="part">What it means</p>
+<p>A qubit is not special: a quantum fan switch or a quantum decimal digit is the same mathematics with more entries. In later lessons the number of classical states grows so fast (e.g. \(2^n\) for \(n\) qubits) that the column form becomes useless, and Dirac notation, possibly with indeterminate pieces such as an unspecified \(\Sigma\), is the only practical language.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: for any classical state set \(\Sigma\), a quantum state is \(\sum_a\alpha_a|a\rangle\) with \(\sum_a|\alpha_a|^2 = 1\); Dirac notation names each amplitude by its label, so no ordering of \(\Sigma\) is needed.</p>
+
+<div class="checkpoint" data-answer="0.3333333" data-tol="0.003">
+  <h3>Checkpoint</h3>
+  <p>A fan-switch vector (order high, medium, low, off) is \(c\,\big(1,\ 2i,\ 0,\ -2\big)\), i.e. \(c\big(|\text{high}\rangle + 2i|\text{medium}\rangle - 2|\text{off}\rangle\big)\). Find the positive \(c\) that makes it a quantum state.</p>
+  <div class="cp-controls">
+    <label>c = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1/2"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(c = \tfrac13\).</strong></p>
+    <ol>
+      <li>Squared sizes: \(|1|^2 = 1\), \(|2i|^2 = 4\), \(|0|^2 = 0\), \(|-2|^2 = 4\).</li>
+      <li>\(\|v\|^2 = 1 + 4 + 0 + 4 = 9\), so \(\|v\| = 3\) and \(c = \tfrac13\).</li>
+      <li>Check: \(\tfrac19 + \tfrac49 + 0 + \tfrac49 = 1\).</li>
+    </ol>
+    <p>The state is \(\tfrac13|\text{high}\rangle + \tfrac{2i}{3}|\text{medium}\rangle - \tfrac23|\text{off}\rangle\). A common slip is \(|2i|^2 = -4\) (squaring \(2i\) instead of taking its size squared).</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 4</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 4: Quantum states of other systems</span><span class="se">\n</span><span class="s2">        any classical state set Σ, same two rules&quot;</span><span class="p">)</span>
+<span class="n">fan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)])</span>   <span class="c1"># order: high, medium, low, off</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;fan switch: |entries|^2 =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">fan</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  sum =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">fan</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">digit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">385</span><span class="p">)</span>               <span class="c1"># sum_k (k+1)|k&gt;/√385, k = 0..9</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;decimal digit: 1^2 + ... + 10^2 =&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span>
+      <span class="s2">&quot;  sum |entries|^2 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">digit</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">suits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">/</span> <span class="mi">2</span><span class="p">])</span>      <span class="c1"># order: ♣, ♦, ♥, ♠</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;suits: |entries|^2 =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">suits</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  sum =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">suits</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">uniform</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>                    <span class="c1"># uniform superposition, |Σ| = 4</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;uniform over 4 states: each entry =&quot;</span><span class="p">,</span> <span class="n">uniform</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;  sum |entries|^2 =&quot;</span><span class="p">,</span> <span class="n">s3_norm2</span><span class="p">(</span><span class="n">uniform</span><span class="p">))</span>
+<span class="n">raw4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">])</span>                      <span class="c1"># checkpoint (high, medium, low, off)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(1, 2i, 0, -2): squared norm =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">raw4</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  c =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">raw4</span><span class="p">)),</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 4: Quantum states of other systems
+        any classical state set Σ, same two rules
+============================================================
+fan switch: |entries|^2 = [0.25 0.   0.25 0.5 ]   sum = 1.0
+decimal digit: 1^2 + ... + 10^2 = 385   sum |entries|^2 = 1.0
+suits: |entries|^2 = [0.25 0.25 0.25 0.25]   sum = 1.0
+uniform over 4 states: each entry = 0.5   sum |entries|^2 = 1.0
+(1, 2i, 0, -2): squared norm = 9.0   c = 0.3333
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-5" aria-labelledby="h-step-5">
+<div class="progress"><span class="plabel">Step 5 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-5" tabindex="-1">Step 5: Qiskit's Statevector</h2>
+
+<p class="part">Intuition</p>
+<p>Qiskit stores a quantum state vector as a <code>Statevector</code> object: a list of complex amplitudes plus tools that know the rules. It will happily store a list that breaks rule 2, so it gives you a test, <code>is_valid()</code>, which asks the one question from Step 1: do the squared sizes add to 1?</p>
+
+<p class="part">The concrete case</p>
+<p>The source defines three vectors: <code>u = Statevector([1/sqrt(2), 1/sqrt(2)])</code>, <code>v = Statevector([(1+2.0j)/3, -2/3])</code> and <code>w = Statevector([1/3, 2/3])</code>.</p>
+<figure>
+<svg viewBox="0 0 640 335" role="img" aria-label="Top: two pipelines. The list one over root two, one over root two goes into Statevector, then is_valid, which returns True. The list one third, two thirds goes the same way and its result is left as a question mark. Bottom: bar plots of the entries of ket plus (both positive 0.707) and ket minus (0.707 and minus 0.707); their squared sizes are the same, one half each">
+  <rect x="16" y="40" width="140" height="40" rx="6" class="f-panel l-ink" stroke-width="1"/>
+  <text x="86" y="65" class="t s-ink" font-size="13" text-anchor="middle">[1/√2, 1/√2]</text>
+  <rect x="186" y="40" width="150" height="40" rx="6" class="f-gate-soft l-gate" stroke-width="1"/>
+  <text x="261" y="65" class="t s-gate" font-size="13" text-anchor="middle">Statevector(…)</text>
+  <rect x="366" y="40" width="168" height="40" rx="6" class="f-panel l-ink" stroke-width="1"/>
+  <text x="450" y="65" class="t s-ink" font-size="12" text-anchor="middle">is_valid(): Σ|α|²=1?</text>
+  <rect x="560" y="40" width="64" height="40" rx="6" class="f-keep-soft l-keep" stroke-width="1"/>
+  <text x="592" y="65" class="t s-keep" font-size="13" text-anchor="middle">True</text>
+  <line x1="156" y1="60" x2="184" y2="60" class="l-muted" stroke-width="1.5"/>
+  <line x1="336" y1="60" x2="364" y2="60" class="l-muted" stroke-width="1.5"/>
+  <line x1="534" y1="60" x2="558" y2="60" class="l-muted" stroke-width="1.5"/>
+
+  <rect x="16" y="100" width="140" height="40" rx="6" class="f-panel l-ink" stroke-width="1"/>
+  <text x="86" y="125" class="t s-ink" font-size="13" text-anchor="middle">[1/3, 2/3]</text>
+  <rect x="186" y="100" width="150" height="40" rx="6" class="f-gate-soft l-gate" stroke-width="1"/>
+  <text x="261" y="125" class="t s-gate" font-size="13" text-anchor="middle">Statevector(…)</text>
+  <rect x="366" y="100" width="168" height="40" rx="6" class="f-panel l-ink" stroke-width="1"/>
+  <text x="450" y="125" class="t s-ink" font-size="12" text-anchor="middle">is_valid(): Σ|α|²=1?</text>
+  <rect x="560" y="100" width="64" height="40" rx="6" class="f-other-soft l-other" stroke-width="1"/>
+  <text x="592" y="126" class="t s-other" font-size="15" text-anchor="middle">?</text>
+  <line x1="156" y1="120" x2="184" y2="120" class="l-muted" stroke-width="1.5"/>
+  <line x1="336" y1="120" x2="364" y2="120" class="l-muted" stroke-width="1.5"/>
+  <line x1="534" y1="120" x2="558" y2="120" class="l-muted" stroke-width="1.5"/>
+  <text x="16" y="28" class="ts s-ink" font-size="14" font-weight="600">Build, then test</text>
+
+  <text x="16" y="178" class="ts s-ink" font-size="14" font-weight="600">from_label('+') and from_label('-'): entries</text>
+  <text x="130" y="196" class="t s-keep" font-size="14" text-anchor="middle">|+⟩</text>
+  <line x1="60" y1="255" x2="200" y2="255" class="l-ink" stroke-width="1"/>
+  <rect x="85" y="205.5" width="30" height="49.5" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <rect x="145" y="205.5" width="30" height="49.5" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="100" y="275" class="t s-muted" font-size="12" text-anchor="middle">0</text>
+  <text x="160" y="275" class="t s-muted" font-size="12" text-anchor="middle">1</text>
+  <text x="130" y="300" class="t s-ink" font-size="12" text-anchor="middle">(+0.707, +0.707)</text>
+
+  <text x="390" y="196" class="t s-other" font-size="14" text-anchor="middle">|−⟩</text>
+  <line x1="320" y1="255" x2="460" y2="255" class="l-ink" stroke-width="1"/>
+  <rect x="345" y="205.5" width="30" height="49.5" class="f-other-soft l-other" stroke-width="1.5"/>
+  <rect x="405" y="255" width="30" height="49.5" class="f-other-soft l-other" stroke-width="1.5"/>
+  <text x="360" y="275" class="t s-muted" font-size="12" text-anchor="middle">0</text>
+  <text x="420" y="248" class="t s-muted" font-size="12" text-anchor="middle">1</text>
+  <text x="390" y="325" class="t s-ink" font-size="12" text-anchor="middle">(+0.707, −0.707)</text>
+
+  <text x="490" y="222" class="ts s-ink" font-size="12">same |α|²:</text>
+  <text x="490" y="240" class="ts s-ink" font-size="12">(1/2, 1/2)</text>
+  <text x="490" y="266" class="ts s-ink" font-size="12">different</text>
+  <text x="490" y="284" class="ts s-ink" font-size="12">vectors</text>
+</svg>
+<figcaption>Top: building a <code>Statevector</code> never fails; <code>is_valid()</code> is the separate check. The result for <code>w</code> is the checkpoint. Bottom: the entries of \(|+\rangle\) (teal) and \(|-\rangle\) (amber). Their squared sizes agree entry by entry, but the second entries have opposite signs.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<ul>
+  <li><code>Statevector(list)</code> stores the list as the column of amplitudes, indexed \(0, 1, \dots\) Write \(i\) as <code>1j</code> in Python, e.g. <code>(1+2j)/3</code>.</li>
+  <li><code>.is_valid()</code> returns <code>True</code> when \(\sum_a|\alpha_a|^2 = 1\) (up to a tiny numerical tolerance), otherwise <code>False</code>.</li>
+  <li><code>.draw('text')</code> prints the raw list; <code>.draw('latex')</code> renders Dirac notation; <code>.draw('latex_source')</code> gives the LaTeX code as a string (print it to copy).</li>
+  <li><code>Statevector.from_label(s)</code> builds a named single-qubit state: <code>'0'</code>, <code>'1'</code>, <code>'+'</code>, <code>'-'</code>, and <code>'r'</code> \(= |{+i}\rangle\), <code>'l'</code> \(= |{-i}\rangle\).</li>
+  <li><code>.data</code> is the underlying NumPy array of amplitudes.</li>
+</ul>
+
+<p class="part">Derivation</p>
+<h3>What Qiskit computes for <code>u</code> and <code>v</code></h3>
+<ol>
+  <li><code>u</code>: the entries are \(0.70710678\) each (that is \(1/\sqrt2\)); \(\sum|\alpha|^2 = 0.5 + 0.5 = 1\), so <code>u.is_valid()</code> is <code>True</code>. <code>u.draw('latex')</code> shows \(\tfrac{\sqrt2}{2}|0\rangle + \tfrac{\sqrt2}{2}|1\rangle\): the same number, since \(\tfrac{1}{\sqrt2} = \tfrac{\sqrt2}{2}\).</li>
+  <li><code>v</code>: the source's \(\tfrac{1+2i}{3}|0\rangle - \tfrac23|1\rangle\); Step 2 already gave \(\tfrac59 + \tfrac49 = 1\), so <code>True</code>. Its LaTeX drawing writes the first amplitude as \(\big(\tfrac13 + \tfrac{2i}{3}\big)\), real and imaginary parts separated.</li>
+</ol>
+<h3>\(|+\rangle\) and \(|-\rangle\) are different vectors</h3>
+<p><code>Statevector.from_label('+')</code> gives \((0.7071, 0.7071)\) and <code>from_label('-')</code> gives \((0.7071, -0.7071)\). Comparing them, <code>plus == minus</code> is <code>False</code>: they differ in the sign of entry 1. Yet their squared sizes are identical, \((\tfrac12, \tfrac12)\). Anything that looks only at \(|\alpha_a|^2\) cannot tell them apart.</p>
+
+<p class="part">Verification</p>
+<p>The code box below checks every claim: it prints <code>u.draw('text')</code>, renders <code>v.draw('latex')</code>, runs <code>is_valid()</code> on all three vectors, compares \(|+\rangle\) with \(|-\rangle\), and confirms that <code>from_label('r')</code> equals the \(|{+i}\rangle\) built by hand in Step 3.</p>
+
+<p class="part">What it means</p>
+<p>This is a preview of Sitting 4. A standard-basis measurement gives outcome \(a\) with probability \(|\alpha_a|^2\), so on \(|+\rangle\) and \(|-\rangle\) it gives 0 or 1 with probability \(\tfrac12\) each: it cannot distinguish them. But they are genuinely different states, and a different measurement (or an operation applied first) can tell them apart perfectly. That is the first hint that the signs and phases of amplitudes carry real, usable information.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: <code>Statevector</code> stores amplitudes, <code>is_valid()</code> tests \(\sum_a|\alpha_a|^2 = 1\), <code>draw('latex')</code> shows Dirac notation; equal squared sizes do not make two states equal.</p>
+
+<div class="checkpoint" data-answer="0.5555556" data-tol="0.005" data-alt="false" data-wrong="true">
+  <h3>Checkpoint</h3>
+  <p>Predict <code>w.is_valid()</code> for <code>w = Statevector([1/3, 2/3])</code>. Type the number that <code>is_valid()</code> compares with 1 (the sum of squared sizes), or type <code>True</code> or <code>False</code>.</p>
+  <div class="cp-controls">
+    <label>Σ|α|² or True/False: <input class="cp-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 1 or True"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong><code>False</code>: \(\sum|\alpha|^2 = \tfrac59 \approx 0.556 \ne 1\).</strong></p>
+    <ol>
+      <li>\(\big(\tfrac13\big)^2 + \big(\tfrac23\big)^2 = \tfrac19 + \tfrac49 = \tfrac59\).</li>
+      <li>\(\tfrac59\) is far from 1, so <code>is_valid()</code> returns <code>False</code>. <code>Statevector</code> still stored the list without complaint.</li>
+      <li>To repair it, divide by the norm \(\sqrt{5}/3\): \(\big(\tfrac{1}{\sqrt5}, \tfrac{2}{\sqrt5}\big)\), which is valid.</li>
+    </ol>
+    <p>The trap: \(\tfrac13 + \tfrac23 = 1\) only makes it look like a probability vector (and in fact it is one); the quantum rule squares the sizes first.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 5</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>qiskit_lesson01_colab.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 5: Qiskit&#39;s Statevector</span><span class="se">\n</span><span class="s2">        construct, is_valid(), draw(&#39;latex&#39;), from_label&quot;</span><span class="p">)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)])</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">([(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">w</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;u.draw(&#39;text&#39;):&quot;</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;latex&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;u valid ?&quot;</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(),</span> <span class="s2">&quot;   v valid ?&quot;</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(),</span> <span class="s2">&quot;   w valid ?&quot;</span><span class="p">,</span> <span class="n">w</span><span class="o">.</span><span class="n">is_valid</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;w: sum |entries|^2 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;(= 5/9, not 1)&quot;</span><span class="p">)</span>
+<span class="n">plus</span><span class="p">,</span> <span class="n">minus</span> <span class="o">=</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s2">&quot;+&quot;</span><span class="p">),</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">plus</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;latex&quot;</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">minus</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;latex&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;|+&gt; equals |-&gt; ?&quot;</span><span class="p">,</span> <span class="n">plus</span> <span class="o">==</span> <span class="n">minus</span><span class="p">,</span> <span class="s2">&quot;   |+&gt; data:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">plus</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;  |-&gt; data:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">minus</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;same |entries|^2 ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">plus</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">minus</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span>                      <span class="c1"># &#39;r&#39; is |+i&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;from_label(&#39;r&#39;) =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; = |+i&gt; ?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">ketpi</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 5: Qiskit&#x27;s Statevector
+        construct, is_valid(), draw(&#x27;latex&#x27;), from_label
+============================================================
+u.draw(&#x27;text&#x27;): [0.70710678+0.j,0.70710678+0.j]
+</pre><div class="out out-math">\[(\frac{1}{3} + \frac{2 i}{3}) |0\rangle- \frac{2}{3} |1\rangle\]</div><pre class="out">u valid ? True    v valid ? True    w valid ? False
+w: sum |entries|^2 = 0.5556 (= 5/9, not 1)
+</pre><div class="out out-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\]</div><div class="out out-math">\[\frac{\sqrt{2}}{2} |0\rangle- \frac{\sqrt{2}}{2} |1\rangle\]</div><pre class="out">|+&gt; equals |-&gt; ? False    |+&gt; data: [0.7071+0.j 0.7071+0.j]   |-&gt; data: [ 0.7071+0.j -0.7071+0.j]
+same |entries|^2 ? True
+from_label(&#x27;r&#x27;) = [0.7071+0.j     0.    +0.7071j]  = |+i&gt; ? True
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="consolidation" aria-labelledby="h-consolidation">
+<div class="progress"><span class="plabel">Consolidation</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-consolidation" tabindex="-1">Consolidation</h2>
+
+<h3>Digest of the sitting</h3>
+<ul>
+  <li>A quantum state vector of \(X\) is a column indexed by \(\Sigma\) with complex entries \(\alpha_a\) and \(\sum_a|\alpha_a|^2 = 1\): a unit vector in the Euclidean norm. Compare: a probability vector has \(p_a \ge 0\) and \(\sum_a p_a = 1\).</li>
+  <li>\(|z|^2 = x^2 + y^2 = z\bar z\), never \(z^2\).</li>
+  <li>Qubit examples: \(|0\rangle\), \(|1\rangle\), \(|\pm\rangle = \tfrac{1}{\sqrt2}(|0\rangle \pm |1\rangle)\), \(\tfrac{1+2i}{3}|0\rangle - \tfrac23|1\rangle\). Superposition = linear combination. Normalise a vector by dividing by its norm.</li>
+  <li>\(\langle a|\psi\rangle\) is the entry at \(a\); \(\langle\psi|\) is the conjugate transpose, so \(\langle\psi|\psi\rangle = \sum_a|\alpha_a|^2\).</li>
+  <li>The same rules hold for any \(\Sigma\) (fan switch, decimal digit, suits); Dirac notation needs no ordering of \(\Sigma\).</li>
+  <li>Qiskit: <code>Statevector</code>, <code>is_valid()</code>, <code>draw('latex')</code>, <code>from_label</code>.</li>
+</ul>
+<p><strong>The distinction to keep:</strong> two states can have the same squared sizes \(|\alpha_a|^2\) and still be different vectors (\(|+\rangle\) vs \(|-\rangle\)); the amplitudes carry more than the probabilities.</p>
+
+<h3>Check questions</h3>
+<p>Work them by hand first. The code box below has matching fill-in variables (<code>my_3a</code>, <code>my_3b</code>, <code>my_3c</code>).</p>
+<ol type="a">
+  <li>Find the positive constant \(c\) that makes \(c(1+i)|0\rangle + c(1-2i)|1\rangle\) a quantum state.</li>
+  <li>For the suit state \(|\psi\rangle = \tfrac12|\clubsuit\rangle + \tfrac{i}{2}|\diamondsuit\rangle - \tfrac12|\heartsuit\rangle - \tfrac{i}{2}|\spadesuit\rangle\), what is the coefficient of \(\langle\diamondsuit|\) in \(\langle\psi|\)?</li>
+  <li>What does <code>Statevector([0.5, 0.5]).is_valid()</code> return, True or False, and why?</li>
+</ol>
+
+<details>
+  <summary>Answer key (open after trying)</summary>
+  <h3>(a) \(c = 1/\sqrt7 \approx 0.378\)</h3>
+  <p>\(|1+i|^2 = 1 + 1 = 2\) and \(|1-2i|^2 = 1 + 4 = 5\), so \(\|v\|^2 = 7\) and \(c = 1/\sqrt7\). Check: \(\tfrac27 + \tfrac57 = 1\).</p>
+  <h3>(b) \(-\tfrac{i}{2}\)</h3>
+  <p>\(\langle\psi| = \sum_a\bar\alpha_a\langle a|\). The \(\diamondsuit\) amplitude is \(\tfrac{i}{2}\), and \(\overline{i/2} = -\tfrac{i}{2}\). In full, \(\langle\psi| = \tfrac12\langle\clubsuit| - \tfrac{i}{2}\langle\diamondsuit| - \tfrac12\langle\heartsuit| + \tfrac{i}{2}\langle\spadesuit|\). (Compare \(\langle\diamondsuit|\psi\rangle = +\tfrac{i}{2}\): reading an entry of the ket does not conjugate it.)</p>
+  <h3>(c) False</h3>
+  <p>The entries add to 1, which is the <em>classical</em> rule. The quantum rule squares the sizes first: \(0.25 + 0.25 = 0.5 \ne 1\). The valid state with the same proportions is \((1/\sqrt2, 1/\sqrt2) = |+\rangle\).</p>
+</details>
+
+<h3>Next</h3>
+<p><strong>Next (<a href="sitting4_quantum_measurements.html">Sitting 4: Measuring quantum states</a>):</strong> where the squared sizes \(|\alpha_a|^2\) become probabilities, what happens to the state after a standard-basis measurement, and how Qiskit simulates it.</p>
+
+<details class="codeblock" open><summary><span class="code-tag">Python</span> Check questions in code (fill in your answers, then run)</summary><p class="code-note">Replace each <code>None</code> with your answer (write i as <code>1j</code>) and run. Set the <code>SHOW_ANSWERS_3</code> switch to <code>True</code> to print the key.</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># Check questions for sitting 3: replace None with your answer</span>
+<span class="c1"># (write i as 1j), then run.</span>
+<span class="c1"># ============================================================</span>
+<span class="n">my_3a</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># (a) the constant c making c(1+i)|0&gt; + c(1-2i)|1&gt; a unit vector (positive real)</span>
+<span class="n">my_3b</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># (b) the coefficient of &lt;♦| in &lt;psi|, for the suits state (a complex number)</span>
+<span class="n">my_3c</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># (c) Statevector([0.5, 0.5]).is_valid()  -&gt;  True or False</span>
+
+<span class="n">SHOW_ANSWERS_3</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_check</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">mine</span><span class="p">,</span> <span class="n">ok</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">mine</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">&quot;: not answered&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="s2">&quot;correct&quot;</span> <span class="k">if</span> <span class="n">ok</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;not yet, try again&quot;</span><span class="p">)</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Checking your sitting 3 answers&quot;</span><span class="p">)</span>
+<span class="n">s3_check</span><span class="p">(</span><span class="s2">&quot;(a)&quot;</span><span class="p">,</span> <span class="n">my_3a</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">))</span>
+<span class="n">s3_check</span><span class="p">(</span><span class="s2">&quot;(b)&quot;</span><span class="p">,</span> <span class="n">my_3b</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="o">-</span><span class="mf">0.5</span><span class="n">j</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">))</span>
+<span class="n">s3_check</span><span class="p">(</span><span class="s2">&quot;(c)&quot;</span><span class="p">,</span> <span class="n">my_3c</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">))</span> <span class="ow">and</span>
+         <span class="nb">bool</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">==</span> <span class="n">Statevector</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span><span class="o">.</span><span class="n">is_valid</span><span class="p">())</span>
+
+<span class="k">if</span> <span class="n">SHOW_ANSWERS_3</span><span class="p">:</span>
+    <span class="n">show</span><span class="p">(</span><span class="s2">&quot;Answer key, sitting 3&quot;</span><span class="p">)</span>
+    <span class="n">va</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span><span class="n">j</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(a) |1+i|^2 + |1-2i|^2 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">va</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; -&gt; c = 1/√7 =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    check: norm of c*(1+i, 1-2i) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s3_norm2</span><span class="p">(</span><span class="n">va</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">7</span><span class="p">))),</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">suits_bra</span> <span class="o">=</span> <span class="n">suits</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span>                 <span class="c1"># &lt;psi| entries, order ♣, ♦, ♥, ♠</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(b) &lt;psi| entries (♣, ♦, ♥, ♠) =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">suits_bra</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; -&gt; coefficient of &lt;♦| = -i/2&quot;</span><span class="p">)</span>
+    <span class="n">vc</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(c) entries add to&quot;</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">vc</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="s2">&quot;but sum |entries|^2 =&quot;</span><span class="p">,</span> <span class="n">s3_norm2</span><span class="p">(</span><span class="n">vc</span><span class="o">.</span><span class="n">data</span><span class="p">),</span>
+          <span class="s2">&quot; -&gt; is_valid() =&quot;</span><span class="p">,</span> <span class="n">vc</span><span class="o">.</span><span class="n">is_valid</span><span class="p">())</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Checking your sitting 3 answers
+============================================================
+(a) : not answered
+(b) : not answered
+(c) : not answered
+</pre></details></details>
+</section>
+
+<p class="credit">Source: John Watrous, <em>Basics of Quantum Information</em>, Lesson 1 “Single systems”, IBM Quantum Learning (sections “Quantum information” and “Qiskit implementation”). This page explains the material in its own words, with added derivations, figures and worked numbers.</p>
+
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var panels = Array.prototype.slice.call(document.querySelectorAll('section.step'));
+    if (panels.length < 2) return;
+    var LAST = panels.length - 1;            /* the consolidation panel */
+    var KEY = 'lesson01-sitting3-progress-v1';
+    var unlocked = 0, current = 0;           /* unlocked = highest panel index the learner may open */
+
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved.u === 'number' && typeof saved.c === 'number') {
+        unlocked = Math.max(0, Math.min(LAST, Math.floor(saved.u)));
+        current = Math.max(0, Math.min(unlocked, Math.floor(saved.c)));
+      }
+    } catch (e) {}
+    function save() {
+      try { window.localStorage.setItem(KEY, JSON.stringify({ u: unlocked, c: current })); } catch (e) {}
+    }
+
+    /* small arithmetic parser: numbers, + - * /, parentheses, √ or sqrt */
+    function evaluate(raw) {
+      var s = String(raw).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·]/g, '*')
+                         .replace(/sqrt/g, '√').replace(/\s+/g, '').replace(/°$/, '');
+      if (!s) return null;
+      var i = 0;
+      function peek() { return s.charAt(i); }
+      function num() {
+        var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+        if (!m) throw new Error('bad');
+        i += m[0].length; return parseFloat(m[0]);
+      }
+      function factor() {
+        var c = peek();
+        if (c === '+') { i++; return factor(); }
+        if (c === '-') { i++; return -factor(); }
+        if (c === '√') { i++; return Math.sqrt(factor()); }
+        if (c === '(') { i++; var v = expr(); if (peek() !== ')') throw new Error('bad'); i++; return v; }
+        return num();
+      }
+      function term() {
+        var v = factor();
+        for (;;) {
+          var c = peek();
+          if (c === '*' || c === '/') { i++; var w = factor(); v = (c === '*') ? v * w : v / w; }
+          else if (c === '√' || c === '(') { v = v * factor(); }
+          else return v;
+        }
+      }
+      function expr() {
+        var v = term();
+        for (;;) {
+          var c = peek();
+          if (c === '+' || c === '-') { i++; var w = term(); v = (c === '+') ? v + w : v - w; }
+          else return v;
+        }
+      }
+      try { var v = expr(); return (i === s.length && isFinite(v)) ? v : null; } catch (e) { return null; }
+    }
+
+    /* progress dots and Back / Next controls in every panel */
+    panels.forEach(function (panel, idx) {
+      var dots = panel.querySelector('.dots');
+      if (dots) {
+        panels.forEach(function (_, j) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot' + (j === LAST ? ' final' : '');
+          b.setAttribute('data-go', String(j));
+          b.setAttribute('aria-label', j === LAST ? 'Consolidation' : 'Step ' + (j + 1));
+          b.addEventListener('click', function () { go(j, true); });
+          dots.appendChild(b);
+        });
+      }
+      var nav = document.createElement('div');
+      nav.className = 'stepnav';
+      nav.innerHTML = '<button type="button" class="btn quiet nav-back">← Back</button>' +
+                      '<span class="nav-status" aria-live="polite"></span>' +
+                      (idx < LAST ? '<button type="button" class="btn nav-next">' +
+                        (idx === LAST - 1 ? 'Go to consolidation →' : 'Next step →') + '</button>' : '');
+      panel.appendChild(nav);
+      nav.querySelector('.nav-back').addEventListener('click', function () { go(idx - 1, true); });
+      var nx = nav.querySelector('.nav-next');
+      if (nx) nx.addEventListener('click', function () { go(idx + 1, true); });
+    });
+
+    /* checkpoints: committing (a typed answer or "I've tried it") unlocks the next panel */
+    Array.prototype.slice.call(document.querySelectorAll('.checkpoint')).forEach(function (cp) {
+      var panel = cp.closest('section.step');
+      var idx = panels.indexOf(panel);
+      var input = cp.querySelector('.cp-input');
+      var fb = cp.querySelector('.cp-feedback');
+      var target = parseFloat(cp.getAttribute('data-answer'));
+      var tol = parseFloat(cp.getAttribute('data-tol') || '0.005');
+      var alts = (cp.getAttribute('data-alt') || '').split('|').filter(Boolean).map(function (a) {
+        return a.toLowerCase().replace(/\s+/g, '');
+      });
+      var wrongs = (cp.getAttribute('data-wrong') || '').split('|').filter(Boolean).map(function (a) {
+        return a.toLowerCase().replace(/\s+/g, '');
+      });
+      function say(text, cls) { fb.textContent = text; fb.className = 'cp-feedback' + (cls ? ' ' + cls : ''); }
+      cp.querySelector('.cp-check').addEventListener('click', function () {
+        var raw = input.value;
+        var key = raw.toLowerCase().replace(/\s+/g, '').replace(/−/g, '-');
+        var ok;
+        if (alts.indexOf(key) !== -1) { ok = true; }
+        else if (wrongs.indexOf(key) !== -1) { ok = false; }
+        else {
+          var v = evaluate(raw);
+          if (v === null) {
+            say('Type a number (for example 0.5, 1/2, -1 or (2+√3)/4), or press “I’ve tried it”.', '');
+            return;
+          }
+          ok = Math.abs(v - target) <= tol;
+        }
+        if (ok) say('Correct. Open the working below to compare your reasoning; the next step is now open.', 'ok');
+        else say('Not yet. Your answer is recorded and the next step is open, but first open the working below to see where it differs.', 'no');
+        commit(idx);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); cp.querySelector('.cp-check').click(); }
+      });
+      cp.querySelector('.cp-tried').addEventListener('click', function () {
+        say('Noted. Open the working below and compare it with what you wrote; the next step is now open.', '');
+        commit(idx);
+      });
+    });
+
+    function commit(idx) {
+      if (unlocked < idx + 1) unlocked = Math.min(LAST, idx + 1);
+      save(); render();
+    }
+
+    function go(j, user) {
+      if (j < 0 || j > unlocked || j > LAST) return;
+      current = j; save(); render();
+      if (user) {
+        var top = panels[j].getBoundingClientRect().top + window.pageYOffset - 8;
+        window.scrollTo(0, Math.max(0, top));
+        var h = panels[j].querySelector('h2');
+        if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+      }
+    }
+
+    function render() {
+      panels.forEach(function (panel, idx) {
+        panel.classList.toggle('is-current', idx === current);
+        Array.prototype.slice.call(panel.querySelectorAll('.dot')).forEach(function (d) {
+          var j = parseInt(d.getAttribute('data-go'), 10);
+          d.classList.toggle('is-here', j === current);
+          d.classList.toggle('is-open', j <= unlocked);
+          d.disabled = j > unlocked;
+          if (j === current) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+        });
+        var back = panel.querySelector('.nav-back');
+        if (back) back.disabled = idx === 0;
+        var nx = panel.querySelector('.nav-next');
+        if (nx) nx.disabled = idx >= unlocked;
+        var st = panel.querySelector('.nav-status');
+        if (st) {
+          st.textContent = (idx < LAST && idx >= unlocked)
+            ? 'Answer the checkpoint, or press “I’ve tried it”, to open the next step.'
+            : (idx === LAST ? 'All five steps done.' : '');
+        }
+      });
+    }
+
+    render();
+    root.classList.add('paced');
+  } catch (err) {
+    root.classList.remove('paced');   /* fall back to showing every step */
+  }
+})();
+</script>
+
+<script id="code-copy">
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.copy-code'); if (!b) return;
+  var t = b.parentNode.querySelector('pre.hl').innerText;
+  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); };
+  try { navigator.clipboard.writeText(t).then(done, done); } catch (err) { done(); }
+});
+</script>
+</body>
+</html>
